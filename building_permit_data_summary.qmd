@@ -427,6 +427,248 @@ completed |>
 
 <!-- Plus, we have this problem that Hamilton does not actually have these dwelling units created, so we need to rely on qualitative descriptions of projects in the permit type and structure type variables. -->
 
+## Four Scenarios
+
+The four scenarios combine the choices above: issue date or completed date, 1 to 6 units or any number of units, and a DA with no towers or one where 25% or less of dwellings are in buildings of five or more storeys. @tbl-scenarios counts the respondents and the building permits that fit each one. As elsewhere, permits are those issued or completed between January 2021 and April 2022. The 1-to-6-unit scenarios need a count of dwelling units created, so they use only the cities that record one. The "any units" scenarios only need to know whether a permit adds at least one unit, so Hamilton and St. Catharines, which record no unit counts, are included in scenarios 3 and 4 using their permit categories and work descriptions. Ottawa and St. Catharines have no completed date, so they are not in the completed-date scenarios. Hamilton's permits can only be placed in a DA when they have a postal code, so its permit counts are far from complete (see the caveats). Burlington is left out because its file starts after the survey.
+
+```{r}
+#| label: toronto-address-points
+#| cache: true
+#| echo: false
+# Toronto permits have no coordinates, so they are matched to the City's address
+# points (https://open.toronto.ca/dataset/address-points-municipal-toronto-one-address-repository/).
+# Only the full address and the point are downloaded (~50 MB); the result is cached.
+toronto_address_url<-"https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/0b3756af-9caf-4f0f-ac28-9c6617adede4?fields=ADDRESS_FULL,geometry&format=csv"
+toronto_addresses<-read_csv(toronto_address_url, col_types="cc") |>
+  mutate(lon=as.numeric(str_extract(geometry, "(?<=\\[)-?[0-9.]+")),
+         lat=as.numeric(str_extract(geometry, "-?[0-9.]+(?=\\])"))) |>
+  filter(!is.na(lon), !is.na(lat)) |>
+  select(-geometry) |>
+  st_as_sf(coords=c("lon", "lat"), crs=4326) |>
+  mutate(street_address=str_to_upper(str_squish(ADDRESS_FULL))) |>
+  distinct(street_address, .keep_all=TRUE) |>
+  select(street_address)
+```
+
+```{r}
+#| label: scenario-permits
+#| echo: false
+# One row per permit in the four cities that record units created, keeping
+# permits issued or completed in the window
+scenario_window<-c(as.Date("2021-01-01"), as.Date("2022-05-01"))
+in_window<-function(d) !is.na(d) & d>=scenario_window[1] & d<scenario_window[2]
+scenario_id_variable<-c("Toronto"="permit_num", "Ottawa"="permit_number", "Mississauga"="bp_no", "Kitchener"="permitno")
+city.list[names(scenario_id_variable)] |>
+  imap(\(x, city) x |>
+         mutate(permit_id=as.character(.data[[scenario_id_variable[[city]]]]),
+                issued_date=as.Date(issued_date),
+                # Ottawa has no completed date
+                completed_date=if (city=="Ottawa") as.Date(NA) else as.Date(completed_date),
+                dwelling_units_created=as.numeric(dwelling_units_created),
+                # Ottawa permits are placed in a DA by postal code
+                postal_code=if (city=="Ottawa") str_remove_all(str_to_upper(pc), " ") else NA_character_,
+                # Only Toronto's file records permits that were closed by cancellation
+                status=if (city=="Toronto") status else NA_character_) |>
+         select(permit_id, issued_date, completed_date, dwelling_units_created, permit_type, street_address, postal_code, status)) |>
+  bind_rows(.id="municipality") |>
+  filter(in_window(issued_date) | in_window(completed_date)) |>
+  # Units on demolition permits are left out, as in the Building Permits Issued table
+  mutate(dwelling_units_created=if_else(permit_type %in% c(demolition_permits, "Demolition"), 0, dwelling_units_created)) |>
+  # Ottawa repeats a permit's total units on every address row, so take the largest
+  # value per permit; its rows are also usually on the same street, so the first
+  # address or postal code stands in for the permit's location.
+  # dplyr::first() is spelled out because data.table (loaded by the data import
+  # scripts) masks first(), and its version drops permits with no postal code.
+  group_by(municipality, permit_id) |>
+  summarize(issued_date=dplyr::first(issued_date),
+            completed_date=dplyr::first(completed_date),
+            units=if (all(is.na(dwelling_units_created))) NA_real_ else max(dwelling_units_created, na.rm=TRUE),
+            street_address=dplyr::first(street_address),
+            postal_code=dplyr::first(na.omit(postal_code)),
+            status=dplyr::first(status),
+            .groups="drop") |>
+  mutate(adds_units=units>=1)->scenario_permits
+
+# St. Catharines records neither units created nor a building type, so for the
+# "any units" scenarios, residential permits that add units are identified from
+# the work description: new dwellings (houses, semis, row and townhouse blocks),
+# accessory and secondary units, and conversions to more units
+unit_creation_pattern<-paste0(
+  "accessory (basement |second(ary)? )?(dwelling )?unit|\\badu\\b|secondary (dwelling |suite|unit)|",
+  "additional (dwelling |residential )?unit|garden suite|coach house|",
+  "(create|add|contain) (a |an |one |two |three |four |\\(?\\d+\\)? |third |second |new )*(new |basement |second |additional |residential )*(dwelling|residential|apartment) units?|",
+  "create (a )?(duplex|triplex|fourplex)|to (a |create a )?(duplex|triplex|fourplex|two family|three family|semi)|",
+  "convert.*(duplex|triplex|fourplex|two family|three family|semi|\\d+ (residential |dwelling )?units)")
+not_unit_creation_pattern<-"deconvert|to a single (family|detached)|into a (single|two family)|decrease|existing (basement )?(accessory|secondary) dwelling unit"
+new_dwelling_pattern<-"dwelling|row ?house|townhouse|town house|semi|duplex|triplex|fourplex|apartment|stacked|unit block|single family|\\bhome\\b"
+not_new_dwelling_pattern<-"\\baddition|^(to )?(construct|erect|build) (a |an |new |\\(?\\d+\\)? )*(\\w+ )?(storey |story |level )?(rear |front |side |upper )?(deck|porch|garage|patio|shed|pool|carport|gazebo|balcony|canopy|sunroom|dormer|accessory|retaining|foundation|parking|elevator|ramp|stair|covered|roof|walkout|vestibule|pergola|enclosure)"
+# new_dwellings=FALSE checks only for units created in an existing building
+adds_units_from_text<-function(description, new_dwellings=TRUE) {
+  d<-str_to_lower(str_squish(coalesce(description, "")))
+  creates_unit<-str_detect(d, unit_creation_pattern) & !str_detect(d, not_unit_creation_pattern)
+  new_dwelling<-str_detect(d, "^(to )?(construct|erect|build)") & str_detect(d, new_dwelling_pattern) & !str_detect(d, not_new_dwelling_pattern)
+  if (new_dwellings) creates_unit | new_dwelling else creates_unit
+}
+st_catharines_sf<-read_sf(here("Data/Building_permit_data/St. Cats/Building_Permits_(2010-Present).shp")) |>
+  clean_names() |>
+  mutate(permit_id=paste(folderyear, foldersequ), issued_date=as.Date(issuedate)) |>
+  filter(in_window(issued_date))
+st_catharines_sf |>
+  st_drop_geometry() |>
+  mutate(adds=folderdesc %in% c("Residential", "Change of Use") & adds_units_from_text(folderde_1)) |>
+  group_by(permit_id) |>
+  summarize(issued_date=min(issued_date), adds_units=any(adds), .groups="drop") |>
+  mutate(municipality="St. Catharines", completed_date=as.Date(NA), units=NA_real_)->st_catharines_permits
+
+# Hamilton records no unit counts either, but its work class (permit_type) and
+# permit class (structure_type) show which permits add units: new dwellings,
+# conversions, and alterations or additions whose description creates a unit.
+# Revisions are suffixes on the permit number (-00, -01), so they are combined
+# into one permit. Hamilton permits have no coordinates, so only those with a
+# postal code can be placed in a DA.
+hamilton_residential_classes<-c("Single Family Dwelling", "Semi-Detached Dwelling", "Townhouse", "Townhouses",
+                                "Two Family Dwelling", "Three Family Dwelling", "Multiple Dwelling", "Apartments",
+                                "Mobile Home", "Other Residential")
+earliest<-function(x) if (all(is.na(x))) as.Date(NA) else min(x, na.rm=TRUE)
+latest<-function(x) if (all(is.na(x))) as.Date(NA) else max(x, na.rm=TRUE)
+city.list[["Hamilton"]] |>
+  mutate(permit_id=str_remove(permitnumb, "-\\d{2}$"),
+         issued_date=as.Date(issued_date),
+         completed_date=as.Date(completed_date),
+         postal_code=str_remove_all(str_to_upper(originalzi), " "),
+         adds=(permit_type=="New Construction" & structure_type %in% hamilton_residential_classes) |
+           permit_type %in% c("Convert Single to Multiple", "Convert NR to Res.") |
+           (permit_type %in% c("Convert Multiple to Multiple", "Alteration", "Addition") &
+              adds_units_from_text(descriptio, new_dwellings=FALSE))) |>
+  group_by(permit_id) |>
+  summarize(issued_date=earliest(issued_date),
+            completed_date=latest(completed_date),
+            adds_units=any(adds %in% TRUE),
+            postal_code=dplyr::first(na.omit(postal_code)),
+            .groups="drop") |>
+  filter(in_window(issued_date) | in_window(completed_date)) |>
+  mutate(municipality="Hamilton", units=NA_real_)->hamilton_permits
+scenario_permits<-bind_rows(scenario_permits, st_catharines_permits, hamilton_permits)
+
+# Place each permit in a 2021 DA
+da_boundaries<-select(da.2021.1, DA2021)
+# Toronto: address points, after the same clean-up used for the maps (address
+# ranges, letter suffixes and split "MC" names)
+toronto_permit_points<-scenario_permits |>
+  filter(municipality=="Toronto") |>
+  mutate(match_address=street_address |>
+           str_replace("^(\\d+)-\\d+ ", "\\1 ") |>
+           str_replace("^(\\d+) ([A-Z]) ", "\\1\\2 ") |>
+           str_replace(" MC ", " MC")) |>
+  inner_join(toronto_addresses, by=c("match_address"="street_address")) |>
+  st_as_sf() |>
+  select(municipality, permit_id)
+# Mississauga, Kitchener and St. Catharines: the points in the permit shapefiles
+mississauga_permit_points<-mississauga_sf |>
+  transmute(municipality="Mississauga", permit_id=as.character(BP_NO)) |>
+  semi_join(scenario_permits, by=c("municipality", "permit_id")) |>
+  distinct(permit_id, .keep_all=TRUE)
+kitchener_permit_points<-kitchener_sf |>
+  transmute(municipality="Kitchener", permit_id=as.character(PERMITNO)) |>
+  semi_join(scenario_permits, by=c("municipality", "permit_id")) |>
+  distinct(permit_id, .keep_all=TRUE)
+st_catharines_permit_points<-st_catharines_sf |>
+  transmute(municipality="St. Catharines", permit_id) |>
+  distinct(permit_id, .keep_all=TRUE)
+list(toronto_permit_points, mississauga_permit_points, kitchener_permit_points, st_catharines_permit_points) |>
+  map(\(x) {
+    x<-st_transform(x, st_crs(da_boundaries))
+    st_geometry(x)<-"geometry"
+    x
+  }) |>
+  bind_rows() |>
+  st_join(da_boundaries, join=st_within) |>
+  st_drop_geometry() |>
+  filter(!is.na(DA2021)) |>
+  distinct(municipality, permit_id, .keep_all=TRUE)->point_das
+# Ottawa and Hamilton: the DA linked to the permit's postal code in the PCCF
+postal_code_das<-scenario_permits |>
+  filter(municipality %in% c("Ottawa", "Hamilton"), !is.na(postal_code)) |>
+  inner_join(distinct(pccf.24, postal.code, .keep_all=TRUE) |> select(postal.code, DA2021),
+             by=c("postal_code"="postal.code")) |>
+  select(municipality, permit_id, DA2021)
+
+# Add each permit's DA and the DA's tower share
+scenario_permits |>
+  left_join(bind_rows(mutate(point_das, DA2021=as.numeric(DA2021)),
+                      mutate(postal_code_das, DA2021=as.numeric(DA2021))),
+            by=c("municipality", "permit_id")) |>
+  left_join(select(on_statscan_da, DA2021, tower_share=apartment_in_building_plus_5_pct_da), by="DA2021")->scenario_permits
+```
+
+```{r}
+#| label: tbl-scenarios
+#| tbl-cap: "Respondents and building permits in each scenario"
+#| echo: false
+# Toronto permits that were cancelled, refused, abandoned or superseded are
+# closed but were never built, so they do not count as completed
+not_built<-c("Cancelled", "Refused", "Abandoned", "Superseded")
+scenarios<-tribble(
+  ~scenario, ~date_used, ~min_units, ~max_units, ~max_tower_share, ~cities,
+  1, "issued", 1, 6, 0, c("Toronto", "Ottawa", "Mississauga", "Kitchener"),
+  2, "completed", 1, 6, 0, c("Toronto", "Mississauga", "Kitchener"),
+  3, "issued", 1, Inf, 0.25, c("Toronto", "Ottawa", "Mississauga", "Kitchener", "Hamilton", "St. Catharines"),
+  4, "completed", 1, Inf, 0.25, c("Toronto", "Mississauga", "Kitchener", "Hamilton"))
+scenario_results<-scenarios |>
+  rowwise() |>
+  mutate(
+    # Permits in the scenario's cities, dated in the window, adding the right number of units
+    eligible=list(scenario_permits |>
+                    filter(municipality %in% cities,
+                           in_window(if (date_used=="issued") issued_date else completed_date),
+                           date_used=="issued" | !status %in% not_built,
+                           # "Any units" only needs to know that a permit adds units, which
+                           # St. Catharines' descriptions can tell us; a 1-to-6 limit needs a count
+                           if (is.infinite(max_units)) adds_units %in% TRUE else units>=min_units & units<=max_units)),
+    permits=sum(eligible$tower_share<=max_tower_share, na.rm=TRUE),
+    # Permits that could not be placed in a DA (or whose DA has no tower share)
+    permits_unplaced=sum(is.na(eligible$tower_share)),
+    permits_eligible=nrow(eligible),
+    respondents=sum(on22$CSDNAME2021 %in% cities & on22$apartment_in_building_plus_5_pct_da<=max_tower_share, na.rm=TRUE)) |>
+  ungroup() |>
+  select(-eligible)
+scenario_results |>
+  transmute(Scenario=scenario,
+            `Permit date`=str_to_sentence(date_used),
+            `Units added`=if_else(is.infinite(max_units), "Any (1 or more)", paste(min_units, "to", max_units)),
+            `Tower share of DA`=if_else(max_tower_share==0, "None (0%)", "25% or less"),
+            Cities=map_chr(cities, \(x) paste(x, collapse=", ")),
+            Respondents=scales::comma(respondents),
+            `Building permits`=scales::comma(permits)) |>
+  knitr::kable(align="cllllrr")
+```
+
+### Scenario 1
+
+Building permits **issued** in the window that add **1 to 6 units**, in DAs with **no towers**. This covers Toronto, Ottawa, Mississauga and Kitchener: `r scales::comma(scenario_results$respondents[1])` respondents live in zero-tower DAs in these cities, and `r scales::comma(scenario_results$permits[1])` permits fit the scenario.
+
+### Scenario 2
+
+Building permits **completed** in the window that add **1 to 6 units**, in DAs with **no towers**. This covers Toronto, Mississauga and Kitchener: `r scales::comma(scenario_results$respondents[2])` respondents and `r scales::comma(scenario_results$permits[2])` permits.
+
+### Scenario 3
+
+Building permits **issued** in the window that add **any number of units**, in DAs where **25% or less** of dwellings are in buildings of five or more storeys. This covers Toronto, Ottawa, Mississauga, Kitchener, Hamilton and St. Catharines: `r scales::comma(scenario_results$respondents[3])` respondents and `r scales::comma(scenario_results$permits[3])` permits.
+
+### Scenario 4
+
+Building permits **completed** in the window that add **any number of units**, in DAs where **25% or less** of dwellings are in buildings of five or more storeys. This covers Toronto, Mississauga, Kitchener and Hamilton: `r scales::comma(scenario_results$respondents[4])` respondents and `r scales::comma(scenario_results$permits[4])` permits.
+
+### Caveats
+
+- **"Adding units" means units created on the permit, not a net gain.** A permit for a new single house counts as adding one unit, whether it is a new house in a subdivision or a one-for-one replacement of a demolished house. The scenarios therefore include a lot of new low-density construction, especially in Ottawa and Kitchener, alongside infill. Using the densification flow chart instead (which nets out demolitions at the same address) would give smaller, cleaner counts, but it has only been applied to completed permits.
+- **Counting permits in DAs, not respondents exposed to them.** The permit counts are permits located anywhere in a qualifying DA in these cities, not permits near a respondent. Linking each respondent to the projects in their own (or a neighbouring) DA is the next step, and it will give the number of "treated" respondents.
+- **Not every permit can be placed in a DA.** Across the four scenarios, between `r scales::percent(min(scenario_results$permits_unplaced/scenario_results$permits_eligible), accuracy=1)` and `r scales::percent(max(scenario_results$permits_unplaced/scenario_results$permits_eligible), accuracy=1)` of the permits that meet the date and unit conditions could not be placed in a DA, mostly Hamilton permits with no postal code, Toronto permits whose address does not match an address point and Ottawa permits with no postal code. They are left out of the counts.
+- **Most Hamilton permits are missing.** Hamilton's permits have no coordinates, so they are placed by postal code, and only `r scales::percent(mean(!is.na(scenario_permits$DA2021[scenario_permits$municipality=="Hamilton" & scenario_permits$adds_units])), accuracy=1)` of the Hamilton permits that add units have one. Hamilton's permit counts in scenarios 3 and 4 are therefore a small fraction of the real total, and the permits that do have a postal code may not be typical. Hamilton's respondents are counted in full, so they have far fewer permits per respondent than the other cities. Matching Hamilton's street addresses to the City's address points would fill the gap.
+- **Hamilton and St. Catharines permits are classified from categories and descriptions.** In Hamilton, a permit counts as adding units if it is new construction of a dwelling, a conversion to more units, or an alteration or addition whose description creates a unit. In St. Catharines, which has only a broad permit category, a residential permit counts if its description describes a new dwelling (a house, semi, or row or townhouse block), an accessory or secondary unit, or a conversion to more units; additions, decks, repairs and foundation-only permits are not counted. Keyword rules will misclassify some permits, so these counts are less precise than those based on recorded units.
+- **Ottawa and Hamilton locations are approximate.** Permits placed by postal code can be put in the wrong DA, because a postal code can cross DA boundaries.
+- **Completed Toronto permits exclude those closed without being built** (cancelled, refused, abandoned or superseded). Permits closed as "dormant" are kept.
+
 ## Building Permits Issued
 
 The analysis so far uses the date a permit was completed, which limits us to the four cities that record one. All seven cities record the date a permit was issued, so @tbl-permits-issued counts the permits each city issued over the same window (January 2021 to April 2022), alongside the permits completed in that window where a completed date exists.
