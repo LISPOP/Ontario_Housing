@@ -98,8 +98,8 @@ ul.task-list li input[type="checkbox"] {
 # ℹ 177 more rows</code></pre>
 </div>
 </div>
-<p>We looked for building permit data down to St.&nbsp;Catharine’s and found good data for Toronto, Ottawa, Mississauga, Hamilton, Burlington, St.&nbsp;Catharine’s and Kitchener. If we took those municipalities, we would have 871 cases, essentially stretching across the GTHA plus Kitchener. We found good building permit data for Toronto, Ottawa, Mississauga, Hamilton, Burlington, St.&nbsp;Catharine’s and Kitchener. If we took those municipalities, we would have 871 cases, essentially stretching across the GTHA plus Kitchener.</p>
-<p>However, it’s more complicated. There are four major decisions to make. Lurking behind all of these are sample size questions, because we only have so many building permits from so many municipalities and we only have so many respondents and they have to match up.</p>
+<p>We looked for building permit data down to St.&nbsp;Catharine’s on that list and found good data for Toronto, Ottawa, Mississauga, Hamilton, Burlington, St.&nbsp;Catharine’s, Kitchener, Vaughan and Markham. I stopped the search at St.&nbsp;Catharine’s only because the sample size in the remaining municipalities gets so small we lose a lot of power, but there’s a fixed amount of work digging up building permit data. Later, to add respondents, we also added Brampton, Cambridge and Waterloo, which publish their permits as open data. If we took those municipalities, we would have 1073 potential respondents, essentially stretching across southern Ontario.</p>
+<p>Turning to the building permit data, it gets pretty complicated pretty quickly. The cities’ building permit files are quite varied with different variables. There are four major decisions to make. Lurking behind all of these are sample size questions, because we only have so many building permits from so many municipalities and we only have so many respondents and they have to match up.</p>
 </section>
 <section id="which-municipalities-to-we-use" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="which-municipalities-to-we-use">Which municipalities to we use?</h2>
@@ -116,15 +116,20 @@ Table&nbsp;1: Map of variables
 <div aria-describedby="tbl-variable-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 11%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -137,6 +142,11 @@ Table&nbsp;1: Map of variables
 <th>Kitchener</th>
 <th>St.&nbsp;Catharines</th>
 <th>Burlington</th>
+<th>Vaughan</th>
+<th>Markham</th>
+<th>Brampton</th>
+<th>Cambridge</th>
+<th>Waterloo</th>
 </tr>
 </thead>
 <tbody>
@@ -150,6 +160,11 @@ Table&nbsp;1: Map of variables
 <td><code>Permit Type</code></td>
 <td><code>FOLDERDESC</code></td>
 <td><code>FOLDERTYPE</code></td>
+<td>End of <code>Permit Number</code> (e.g., <code>-A</code>, <code>-SS</code>)</td>
+<td>—</td>
+<td>—</td>
+<td><code>FOLDERDESC</code></td>
+<td><code>PERMITDESC</code></td>
 </tr>
 <tr class="even">
 <td>Structure Type</td>
@@ -160,6 +175,11 @@ Table&nbsp;1: Map of variables
 <td><code>PERMITCLAS</code></td>
 <td><code>Sub Work Type</code></td>
 <td>—</td>
+<td><code>SUBDESC</code></td>
+<td><code>Type of Building</code></td>
+<td><code>Type of Building</code></td>
+<td><code>SUBDESC</code></td>
+<td><code>SUBDESC</code></td>
 <td><code>SUBDESC</code></td>
 </tr>
 <tr class="odd">
@@ -172,6 +192,11 @@ Table&nbsp;1: Map of variables
 <td><code>Work Type</code></td>
 <td><code>FOLDERDE_1</code></td>
 <td><code>WORKDESC</code></td>
+<td><code>Type of Work</code></td>
+<td><code>Type of work</code></td>
+<td><code>WORKDESC</code></td>
+<td><code>WORKDESC</code></td>
+<td><code>WORKDESC</code></td>
 </tr>
 <tr class="even">
 <td>Issued Date</td>
@@ -181,6 +206,11 @@ Table&nbsp;1: Map of variables
 <td><code>ISSUE_DATE</code></td>
 <td><code>ISSUEDDATE</code></td>
 <td><code>Issue Date</code></td>
+<td><code>ISSUEDATE</code></td>
+<td><code>ISSUEDATE</code></td>
+<td><code>Issued</code></td>
+<td>Month of the report only</td>
+<td><code>ISSUEDATE</code></td>
 <td><code>ISSUEDATE</code></td>
 <td><code>ISSUEDATE</code></td>
 </tr>
@@ -194,6 +224,11 @@ Table&nbsp;1: Map of variables
 <td><code>Final Date</code></td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>FINALDATE</code></td>
+<td>—</td>
 </tr>
 <tr class="even">
 <td>Street Address</td>
@@ -205,11 +240,21 @@ Table&nbsp;1: Map of variables
 <td><code>Foldername</code></td>
 <td><code>PROPERTYNA</code></td>
 <td><code>ADDRESS</code></td>
+<td><code>Project Address</code></td>
+<td><code>Construction Location</code></td>
+<td><code>ADDRESS</code></td>
+<td><code>HOUSE_NUMBER</code><br><code>STREET_NAME</code></td>
+<td><code>ADDRESS</code></td>
 </tr>
 <tr class="odd">
 <td>Current Use</td>
 <td>How the building or property is used before the work.</td>
 <td><code>CURRENT_USE</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -227,6 +272,11 @@ Table&nbsp;1: Map of variables
 <td><code>Permit Description</code></td>
 <td><code>FOLDERDE_1</code></td>
 <td><code>SUBDESC</code></td>
+<td><code>Project Description</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>DESCRIPTN</code></td>
 </tr>
 <tr class="odd">
 <td>Postal Code</td>
@@ -237,6 +287,11 @@ Table&nbsp;1: Map of variables
 <td><code>ORIGINALZI</code></td>
 <td>—</td>
 <td><code>PROPPOSTAL</code></td>
+<td>—</td>
+<td>In <code>Project Address</code></td>
+<td>In <code>Construction Location</code> (often missing)</td>
+<td>In <code>ADDRESS</code></td>
+<td>—</td>
 <td>—</td>
 </tr>
 <tr class="even">
@@ -249,6 +304,11 @@ Table&nbsp;1: Map of variables
 <td><code>Units Created</code></td>
 <td>—</td>
 <td><code>RESUNITS</code></td>
+<td><code>Units Created</code></td>
+<td><code>Dwelling Units Created/Lost</code></td>
+<td><code>DWELLINGS</code>, <code>SECOND_UNIT</code></td>
+<td><code>PROP_NEW_UNITS</code>, <code>NEW_SS_SUITE</code></td>
+<td><code>UNITS</code></td>
 </tr>
 <tr class="odd">
 <td>Status</td>
@@ -260,6 +320,11 @@ Table&nbsp;1: Map of variables
 <td><code>Permit Status</code></td>
 <td><code>STATUSDESC</code></td>
 <td><code>FOLDERSTAT</code></td>
+<td>—</td>
+<td>—</td>
+<td><code>STATUSDESC</code></td>
+<td><code>STATUSDESC</code></td>
+<td><code>STATUS</code></td>
 </tr>
 </tbody>
 </table>
@@ -271,16 +336,25 @@ Table&nbsp;1: Map of variables
 </section>
 <section id="decision-1.-do-we-use-building-permit-issue-date-or-building-permit-data" class="level2">
 <h2 class="anchored" data-anchor-id="decision-1.-do-we-use-building-permit-issue-date-or-building-permit-data">Decision 1. Do we use building permit issue date or building permit data?</h2>
-<p>Some municipalities track the former, fewer track both. Advantages of using building issue date are that we have more municipalities and it might meaningfully spur NIMBY-ism. Disadvantages include that not all building permits are ever completed, and they may not be noticed in the neighbourhood and thus may not spur any kind of attitude change.</p>
+<p>Some municipalities track the former, fewer track both. Advantages of using building issue date are that we have more municipalities that track only that and it might meaningfully spur NIMBY-ism. Neighbours might notice the potential threat and be mobilized. Disadvantages include that not all building permits are ever completed, and they may not be noticed in the neighbourhood and thus may not spur any kind of attitude change. Plus, fewer municipalities have completion dates, so sample size lower.</p>
 </section>
 <section id="decision-2.-how-do-we-measure-densification" class="level2">
 <h2 class="anchored" data-anchor-id="decision-2.-how-do-we-measure-densification">Decision 2. How do we measure densification?</h2>
-<p>Some city variables have a variable that measures units created, but not all (e.g.&nbsp;Hamilton does not). PLus, municipalities have other variables that differently capture what the building permit is meant to do. How do we combine these to come up with some kind of measure of projects that can be called densification.</p>
+<p>Some city variables have a variable that measures units created, but not all (e.g.&nbsp;Hamilton does not). This potentially permits us a clean, quantitative measure of densification, but it’s not always teh case. Adding 1 unit might mean a single-detached home, if it is on an empty plot of land. However, adding one unit to an existing home, is very definitely densificaiton. Thankfully, municipalities have other variables that differently capture what the building permit is meant to do. For example, some municipalities track demolitions, so we can track a project where a unit is added in an internal neighbourhood, but there was also a demolition. we could exclude that from densification. And even in municipalities where there is no demolition tracked, we can combine the numeric <code>units created</code> variable with a description of the building permit (run through Claude) to deem a project densificaiton. For example, some variables summarize projects as being “rear-yeard suite” or “second-suite”.</p>
 </section>
 <section id="decision-3-do-we-define-densification-in-a-relative-way-relative-to-the-repsondents-dissemination-area" class="level2">
 <h2 class="anchored" data-anchor-id="decision-3-do-we-define-densification-in-a-relative-way-relative-to-the-repsondents-dissemination-area">Decision 3 Do we define densification in a relative way, relative to the repsondent’s dissemination area?</h2>
-<p>Related to questio two, we have at our hand the density of each respondent’s built environment (e.g.&nbsp;percent of the respondent’s dissemination area that is buildings larger than five stories). So, some of our respondents live in single-family home DAs, some live in areas that are almost all towers. Do we care about public opinion about a tower dweller living in a neighbourhood when another tower goes up? Do we care about a person living in a moderately dense neighbourhood feels about densification when a tower goes up? My thought was that it might make sense to take the clean case of a respondent who lives in a zero-tower neighbourhood and then has a moderate densification project (1 to 6 units). Then, by definition, you have respondents who are facing more densification than previously. Plus, this is clearly a public policy concern as that is where densification has to happen the most and where it meets the most objections. It basically sets the tower question aside, but this does come at the cost of sample size.</p>
-<p>The building permit data includes information on everything from decks, to small conversions adding suites to large towers.</p>
+<p>Related to question two, we have the density of each respondent’s built environment (e.g.&nbsp;percent of the respondent’s dissemination area that is buildings larger than five stories). So, some of our respondents live in purely single-family home DAs, some live in areas that are almost all towers. Do we care about public opinion about a resident of an all or nearly all tower development when another tower goes up? Do we care about a person living in a moderately dense neighbourhood feels about densification when a tower goes up? My thought was that it might make sense to take the clean case of a respondent who lives in a zero-tower neighbourhood. Then, by definition, you have respondents who are facing more densification than previously. BPlus, this is clearly a public policy concern as that is where densification has to happen the most and where it meets the most objections. It basically sets the tower question aside, but this does come at the cost of sample size. But perhaps there is a way to deem someone to experience densification when a tower goes up in a dissemination area that is only moderately populated by towers? But what would that cut-off be? Is there a way in which we could implement a rule where buy a respondent is treated to densification if a proposed building project is of such a type such that it represents .</p>
+<p>Like, we do not care if there is a respondent in a tower-dominant district and there is a laneway suite added to that dissemination area, do we? But we might care if there was a respondent in a tower-dominant district who has had another tower proposed. To give a sense of the issue</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="building_permit_data_summary_files/figure-html/histogram-densification-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="decision-4-which-time-frame-do-we-use" class="level2">
 <h2 class="anchored" data-anchor-id="decision-4-which-time-frame-do-we-use">Decision 4 Which time frame do we use?</h2>
@@ -381,9 +455,54 @@ Table&nbsp;2: Respondents and building permit data by city
 <td style="text-align: right;">—</td>
 </tr>
 <tr class="even">
+<td>Vaughan</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: right;">3,245</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td>Markham</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: right;">1,491</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td>Brampton</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: right;">21,127</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td>Cambridge</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: right;">1,629</td>
+<td style="text-align: right;">1,300</td>
+</tr>
+<tr class="even">
+<td>Waterloo</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: right;">1,425</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
 <td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>871</strong></td>
-<td style="text-align: right;"><strong>420</strong></td>
+<td style="text-align: right;"><strong>1,073</strong></td>
+<td style="text-align: right;"><strong>561</strong></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: right;"></td>
@@ -397,43 +516,670 @@ Table&nbsp;2: Respondents and building permit data by city
 <section id="issue-date-or-completed-date" class="level3">
 <h3 class="anchored" data-anchor-id="issue-date-or-completed-date">1. Issue date or completed date</h3>
 <ul>
-<li><strong>Completed date:</strong> four cities (Toronto, Mississauga, Hamilton and Kitchener), with 684 respondents, 293 of them zero-tower.</li>
-<li><strong>Issue date:</strong> six cities have permits issued in the window, with 844 respondents, 397 of them zero-tower. Nearly all of the gain is Ottawa (133 respondents, 84 zero-tower). St.&nbsp;Catharines adds 27 (20 zero-tower), but it records neither units created nor structure type. Burlington adds nothing either way, because its file starts in June 2022, after the survey.</li>
-<li><strong>Not every issued permit is finished.</strong> Of the permits issued in the window, 91% in Mississauga and 82% in Kitchener had been completed by the time the files were downloaded. In Hamilton, whose completion dates only run to January 2024, the figure is 66%. Toronto’s rate is unknown because its file only includes permits that have been closed.</li>
+<li><strong>Completed date:</strong> five cities (Toronto, Mississauga, Hamilton, Kitchener and Cambridge), with 704 respondents, 309 of them zero-tower.</li>
+<li><strong>Issue date:</strong> eleven cities have permits issued in the window, with 1,046 respondents, 538 of them zero-tower. Most of the gain is Ottawa (133 respondents, 84 zero-tower), Brampton (77, 53), Markham (47, 33), Vaughan (38, 26) and Waterloo (20, 13), none of which records a completed date. Markham’s reports give only the month a permit was issued. St.&nbsp;Catharines adds 27 (20 zero-tower), but it records neither units created nor structure type. Burlington adds nothing either way, because its file starts in June 2022, after the survey.</li>
+<li><strong>Not every issued permit is finished.</strong> Of the permits issued in the window, 91% in Mississauga, 82% in Kitchener and 80% in Cambridge had been completed by the time the files were downloaded. In Hamilton, whose completion dates only run to January 2024, the figure is 66%. Toronto’s rate is unknown because its file only includes permits that have been closed.</li>
 <li><strong>“Completed” does not always mean built.</strong> In Toronto, the completed date is the date the permit was closed, and that includes cancelled permits. Of the 2,567 Toronto permits creating at least one unit that closed in the window, 407 (16%) were cancelled. The flow chart does not currently drop them.</li>
-<li><strong>The two dates pick up different stages of a project.</strong> For permits adding 1 to 6 units that were completed in the window, the median time from issue to completion was about 8 months in Mississauga (254 days), 21 months in Toronto (635 days, closed permits only) and 23 months in Kitchener (693 days). Most were issued before 2021: 1,694 of 2,108 in Toronto, 443 of 761 in Mississauga and 1,317 of 1,517 in Kitchener. So a project completed shortly before the survey has usually been under construction, and visible to neighbours, for a year or more. A project issued shortly before the survey was mostly still under construction, or not yet started, when respondents took the survey.</li>
+<li><strong>The two dates pick up different stages of a project.</strong> For permits adding at least one unit that were completed in the window (leaving out demolitions, and Toronto permits closed without being built), the median time from issue to completion was about 9 months in Mississauga (266 days), 12 months in Cambridge (379 days), 21 months in Toronto (635 days, closed permits only) and 23 months in Kitchener (696 days). Most were issued before 2021: 1,737 of 2,160 in Toronto, 427 of 702 in Mississauga, 1,327 of 1,527 in Kitchener and 181 of 258 in Cambridge. So a project completed shortly before the survey has usually been under construction, and visible to neighbours, for a year or more. A project issued shortly before the survey was mostly still under construction, or not yet started, when respondents took the survey.</li>
 </ul>
-<p><strong>The trade-off:</strong> the issue date adds Ottawa, about 160 respondents in total, and captures the moment neighbours may first react. The completed date marks a project that has actually changed the neighbourhood, but in Toronto it needs cancelled permits removed, and it limits us to four cities.</p>
+<p><strong>The trade-off:</strong> the issue date adds Ottawa, Brampton, Markham, Vaughan, Waterloo and St.&nbsp;Catharines, about 340 respondents in total, and captures the moment neighbours may first react. The completed date marks a project that has actually changed the neighbourhood, but in Toronto it needs cancelled permits removed, and it limits us to five cities.</p>
 </section>
 <section id="measuring-densification" class="level3">
 <h3 class="anchored" data-anchor-id="measuring-densification">2. Measuring densification</h3>
+<p>A strictly quantitative approach defines densification using only the number of dwelling units created and lost, as recorded on the permits. Nothing is inferred from permit categories or work descriptions.</p>
+<p>Units created on its own is not enough. A new house that replaces a demolished house creates one unit on paper but adds nothing to the neighbourhood. Teardowns of this kind are common: most residential demolition permits remove a single detached house. So the measure has to be the net change in units at an address: the units created on all permits at the address, minus the units removed by any demolition there. An address counts if its net gain is at least one unit. A one-for-one replacement nets to zero and drops out.</p>
+<p>This needs a city to record units created, units lost on demolition permits, and the date we choose (issued or completed). <a href="#tbl-units-created-cities" class="quarto-xref">Table&nbsp;3</a> shows which cities record each.</p>
+<div id="tbl-units-created-cities" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-units-created-cities-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Permit dates, units created and units lost by city
+</figcaption>
+<div aria-describedby="tbl-units-created-cities-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>City</th>
+<th style="text-align: center;">Issued date</th>
+<th style="text-align: center;">Completed date</th>
+<th style="text-align: center;">Units created</th>
+<th style="text-align: center;">Units lost on demolitions</th>
+<th style="text-align: center;">Net count possible</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Toronto</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="even">
+<td>Ottawa</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Issue date only</td>
+</tr>
+<tr class="odd">
+<td>Mississauga</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="even">
+<td>Hamilton</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="odd">
+<td>Kitchener</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="even">
+<td>St.&nbsp;Catharines</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="odd">
+<td>Burlington</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td>Vaughan</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No, but demolitions are recorded</td>
+<td style="text-align: center;">Issue date only, taking each demolished house as one unit</td>
+</tr>
+<tr class="odd">
+<td>Markham</td>
+<td style="text-align: center;">Month only</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Issue date only, taking each new custom house as a rebuild</td>
+</tr>
+<tr class="even">
+<td>Brampton</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes, except on apartment buildings</td>
+<td style="text-align: center;">No, but demolitions are recorded</td>
+<td style="text-align: center;">Issue date only, taking each demolished house as one unit</td>
+</tr>
+<tr class="odd">
+<td>Cambridge</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No, but the type of building demolished is recorded</td>
+<td style="text-align: center;">Yes, taking the units lost from the type of building</td>
+</tr>
+<tr class="even">
+<td>Waterloo</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No, but the type of building demolished is recorded</td>
+<td style="text-align: center;">Issue date only, taking the units lost from the type of building</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The cities record units lost in different ways:</p>
 <ul>
-<li><strong>Units created are recorded</strong> in Toronto, Ottawa, Mississauga and Kitchener (and Burlington, which has no permits in the window). Hamilton and St.&nbsp;Catharines do not record them, so their projects can only be classified from the permit category and the work description.</li>
-<li><strong>Densification projects found by the flow chart</strong> (addresses, completed in the window): Toronto 933, Mississauga 545, Kitchener 387 and Hamilton 250.</li>
-<li><strong>Each city reaches “densification” through a different variable.</strong> In Mississauga, 532 of the 545 projects come from the permit type (a unit added to an existing building). In Toronto and Kitchener, most come from the structure type (a multi-unit or added-suite building). Hamilton’s projects are almost all conversions (236 of 250), and because Hamilton has no unit counts, the 1-to-6-unit limit cannot be applied there. “Convert Multiple to Multiple” may include large projects.</li>
-<li><strong>Many projects are unclassified.</strong> New construction with no demolition at the same address is marked “Unclear”. These may be new subdivisions on vacant land rather than infill: Kitchener has 1,033 such addresses (more than its 387 densification projects), Hamilton 756, Toronto 261 and Mississauga 124. How they are treated changes the Kitchener and Hamilton counts a lot.</li>
-<li><strong>Projects with more than 6 units are rare:</strong> 69 in Toronto, 28 in Kitchener and 11 in Mississauga.</li>
-<li>The flow chart has only been applied to completed permits. Using the issue date would mean extending it to Ottawa (which has unit counts) and St.&nbsp;Catharines (which would rely on its permit categories).</li>
+<li><strong>Toronto</strong> has a separate units-lost variable (<code>DWELLING_UNITS_LOST</code>), filled in on almost every demolition permit.</li>
+<li><strong>Kitchener</strong> has a separate units-lost variable (<code>Units Lost</code>), and also a net-units variable that equals units created minus units lost.</li>
+<li><strong>Ottawa</strong> records demolitions as negative values in its units variable (<code>D.U.</code>): a permit to demolish a single house has −1.</li>
+<li><strong>Mississauga</strong> records the units a demolition removes in the same variable as units created (<code>RES_UNITS</code>), so a demolition permit for a detached house has 1. These have to be subtracted, not added. Mississauga also flags new-building permits that involve a demolition (<code>DEMO</code>), which can be used as a check.</li>
+<li><strong>Vaughan</strong> records “Residential Demolition” as a type of work but no units lost. 88 of its 93 demolitions of a dwelling in 2021 and 2022 are single detached houses, so each is taken as the loss of one unit.</li>
+<li><strong>Markham</strong> has a units-lost column, but it is 0 on every permit in 2021 and 2022. Its reports count demolished dwellings only as a monthly total by type of dwelling, with no addresses, so a demolition cannot be matched to a new house at the same address. The totals do suggest where the teardowns are: from January 2021 to April 2022, Markham’s reports count 75 single detached houses demolished (and no other dwellings), and over the same months it issued permits for 76 new “Detached House Custom” buildings, the category used for one-off houses rather than builders’ subdivision homes. So each new custom house is taken as rebuilding a demolished house, with one unit lost.</li>
+<li><strong>Brampton</strong> records “Residential Demolition” permits but no units lost, so each is taken as the loss of one unit. It records dwellings only on permits for new buildings, and not on apartment buildings.</li>
+<li><strong>Cambridge</strong> and <strong>Waterloo</strong> record no units lost, but their demolition permits name the type of building demolished, so the units lost are taken from it: one for a house, two for a duplex, three for a triplex and four for a fourplex. A multi-unit building is taken as one, which understates its loss.</li>
+<li><strong>Hamilton</strong> and <strong>Burlington</strong> have demolition permits but record no units on them. St.&nbsp;Catharines has no demolition category; demolitions appear only in the work description.</li>
 </ul>
-<p><strong>The trade-off:</strong> a rule based on units created is consistent and easy to defend, but it drops Hamilton and St.&nbsp;Catharines. A rule based on permit and structure categories covers every city, but each city needs its own mapping, so the measure means something slightly different from city to city.</p>
+<p>What this offers:</p>
+<ul>
+<li><strong>The same cities as a gross count.</strong> Every city that records units created also records units lost, or at least which permits are demolitions (Vaughan), except Burlington, which adds nothing because its file starts in June 2022, after the survey, and Markham, where a net count rests on the custom-house assumption above. Using the issue date, Toronto, Ottawa, Mississauga, Kitchener, Vaughan, Brampton, Cambridge and Waterloo give 903 respondents, 446 of them zero-tower, and Markham adds 47 more (33 zero-tower). Using the completed date, Toronto, Mississauga, Kitchener and Cambridge give 635 respondents, 270 of them zero-tower.</li>
+<li><strong>Hamilton and St.&nbsp;Catharines drop out either way,</strong> because neither records units created or lost. Hamilton has a completed date, so it is the main loss on the completed-date side (69 respondents, 39 zero-tower).</li>
+<li><strong>The measure means the same thing in every city,</strong> because it rests on the net gain at the address alone.</li>
+</ul>
+<p>What it still needs:</p>
+<ul>
+<li><strong>The demolition must be matched to the new construction at the same address, at any date.</strong> A house is usually demolished well before its replacement is issued or completed, so the demolition permit will often fall outside the window. The match has to search the city’s full file.</li>
+<li><strong>Address matching has gaps.</strong> When a lot is severed, a demolished house can be replaced by two houses with new street numbers. Neither new address has a demolition, so both look like new units, and the old address shows only a loss.</li>
+<li><strong>A net gain is not always infill.</strong> New homes on vacant land, such as a new subdivision, have no demolition to subtract, so they count in full even though they do not densify an existing neighbourhood. Telling these apart needs the permit’s location.</li>
+</ul>
+<p><strong>The trade-off:</strong> a net count of units created minus units lost is consistent across cities, precise and easy to defend, and it removes one-for-one replacements, the most obvious false positive. It keeps the cities with most of the respondents, but it drops Hamilton and St.&nbsp;Catharines and limits the completed-date version to three cities. On its own it still cannot tell infill from new construction on vacant land.</p>
+<section id="a.-separating-densification-from-growth-at-the-edge-of-the-city" class="level4">
+<h4 class="anchored" data-anchor-id="a.-separating-densification-from-growth-at-the-edge-of-the-city">2a. Separating densification from growth at the edge of the city</h4>
+<p>A net gain in units is still not the same as densification. A new subdivision at the edge of a city adds hundreds of homes, but it does not make an existing neighbourhood any denser; it builds a new one. The question is how to tell the two apart. Unlike the rest of this summary, the numbers in this sub-section are calculated here. They cover every address with a net gain of at least one unit, of any size, from a secondary suite to an apartment tower.</p>
+<p>There are two kinds of evidence. The first is <strong>what the permit does.</strong> Some permits are densification by definition: a unit added to a building that is already there, or a demolished building replaced by more units. The second is <strong>where the permit is.</strong> A new building on a lot with no demolition could be a house on a vacant lot in an established neighbourhood, a tower on a former parking lot or industrial site, or one of hundreds of houses on former farmland. The permit alone cannot say which; only its location can.</p>
+<p>The permits give the first kind of evidence directly. For the second, this sub-section uses the province’s own line between the two. The Growth Plan for the Greater Golden Horseshoe draws a <strong>built boundary</strong> around the urban area that was already built up in 2006 (<a href="https://data.ontario.ca/en/dataset/built-boundary-for-the-growth-plan-for-the-greater-golden-horseshoe-2006">Ontario Data Catalogue</a>). New housing inside it counts as “intensification” and new housing outside it as “designated greenfield”, and municipalities report their progress against intensification targets on that basis. The boundary is fixed in time, so it does not move as new subdivisions are built. It covers every city here except Ottawa, which is outside the Greater Golden Horseshoe.</p>
+<p>Each address with a net gain is put in one of four groups, in this order:</p>
+<ol type="1">
+<li><strong>Unit added to an existing building.</strong> At least one permit at the address adds a unit to a building that is already there, such as a secondary suite or a conversion, or adds a laneway or coach house on the same lot. This comes from the permit category: “Small Residential Projects” and “Building Additions/Alterations” in Toronto, the alteration and addition scopes in Mississauga, the “Addition to Building” work type in Kitchener, the “Change of Use - Two Unit Dwelling” permits in Brampton, additional residential units in Cambridge, interior work and additions that create a unit in Waterloo, second-suite permits (permit numbers ending in “-SS”) in Vaughan, unit-creating permits in Markham that are not for a new building (finished basements, below-grade entrances and similar work) or that build a garage or accessory building with a dwelling unit and, in Ottawa, descriptions of interior alterations, conversions, secondary units and coach houses. These are infill by definition.</li>
+<li><strong>Teardown replaced by more units.</strong> There is a demolition at the address, at any date in the file, and the new construction still leaves a net gain.</li>
+<li><strong>New building inside the built boundary.</strong> A new building with no demolition at the address, on land that was already within the built-up area in 2006: a house on a vacant or severed lot, or an apartment building on a former parking lot, plaza or industrial site.</li>
+<li><strong>New building outside the built boundary.</strong> A new building with no demolition, on land outside the 2006 built-up area. This is growth at the edge of the city.</li>
+</ol>
+<p>Groups 1 and 2 are densification wherever they are, including a secondary suite added to a house in a subdivision built after 2006. Groups 1 to 3 together are the estimate of densification.</p>
+<p>To place an address, it is matched to a point: the City of Toronto’s address points, the points in the Mississauga, Kitchener, Brampton and Waterloo permit files, a point inside each Cambridge permit’s parcel, and York Region’s address points for Markham and Vaughan (matched as described in the scenarios below). An address is placed only if all its points fall on the same side of the boundary. New buildings in Ottawa, and the few addresses elsewhere that do not match a point, are shown as “location unknown” and left out of the shares.</p>
+<p>The built boundary can be checked in Vaughan, whose type of work flags repeat designs and model homes (“New (Repeat Housing)”), which builders use in subdivisions. By issue date, 83% of Vaughan’s new buildings outside the boundary carry the flag, compared with 48% of those inside it.</p>
+<div class="cell">
+<div id="tbl-infill-estimate" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-infill-estimate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Addresses with a net gain in units, January 2021 to April 2022, by kind of project
+</figcaption>
+<div aria-describedby="tbl-infill-estimate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 7%">
+<col style="width: 11%">
+<col style="width: 10%">
+<col style="width: 12%">
+<col style="width: 13%">
+<col style="width: 9%">
+<col style="width: 14%">
+<col style="width: 3%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Date</th>
+<th style="text-align: left;">City</th>
+<th style="text-align: right;">Addresses with a net gain</th>
+<th style="text-align: right;">1. Unit added to an existing building</th>
+<th style="text-align: right;">2. Teardown replaced by more units</th>
+<th style="text-align: right;">3. New building inside the built boundary</th>
+<th style="text-align: right;">4. New building outside the built boundary</th>
+<th style="text-align: right;">New building, location unknown</th>
+<th style="text-align: right;">Densification share of addresses (groups 1 to 3)</th>
+<th style="text-align: right;">Net units</th>
+<th style="text-align: right;">Densification share of net units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Issued</td>
+<td style="text-align: left;">Toronto</td>
+<td style="text-align: right;">1,113</td>
+<td style="text-align: right;">830</td>
+<td style="text-align: right;">171</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">13,958</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Issued</td>
+<td style="text-align: left;">Ottawa</td>
+<td style="text-align: right;">4,522</td>
+<td style="text-align: right;">321</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">4,142</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">13,410</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Issued</td>
+<td style="text-align: left;">Mississauga</td>
+<td style="text-align: right;">850</td>
+<td style="text-align: right;">722</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">7,877</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Issued</td>
+<td style="text-align: left;">Kitchener</td>
+<td style="text-align: right;">1,558</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">113</td>
+<td style="text-align: right;">896</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">42%</td>
+<td style="text-align: right;">3,723</td>
+<td style="text-align: right;">58%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Issued</td>
+<td style="text-align: left;">Vaughan</td>
+<td style="text-align: right;">1,019</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">750</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">26%</td>
+<td style="text-align: right;">3,416</td>
+<td style="text-align: right;">78%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Issued</td>
+<td style="text-align: left;">Markham</td>
+<td style="text-align: right;">914</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">385</td>
+<td style="text-align: right;">468</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">47%</td>
+<td style="text-align: right;">5,282</td>
+<td style="text-align: right;">76%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Issued</td>
+<td style="text-align: left;">Brampton</td>
+<td style="text-align: right;">10,272</td>
+<td style="text-align: right;">8,421</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">1,694</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">84%</td>
+<td style="text-align: right;">10,290</td>
+<td style="text-align: right;">84%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Issued</td>
+<td style="text-align: left;">Cambridge</td>
+<td style="text-align: right;">288</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">116</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">703</td>
+<td style="text-align: right;">74%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Issued</td>
+<td style="text-align: left;">Waterloo</td>
+<td style="text-align: right;">309</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">49%</td>
+<td style="text-align: right;">1,652</td>
+<td style="text-align: right;">89%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Completed</td>
+<td style="text-align: left;">Toronto</td>
+<td style="text-align: right;">1,424</td>
+<td style="text-align: right;">832</td>
+<td style="text-align: right;">227</td>
+<td style="text-align: right;">339</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">15,765</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Completed</td>
+<td style="text-align: left;">Mississauga</td>
+<td style="text-align: right;">658</td>
+<td style="text-align: right;">537</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">3,024</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Completed</td>
+<td style="text-align: left;">Kitchener</td>
+<td style="text-align: right;">1,423</td>
+<td style="text-align: right;">371</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">168</td>
+<td style="text-align: right;">878</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">38%</td>
+<td style="text-align: right;">2,956</td>
+<td style="text-align: right;">63%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Completed</td>
+<td style="text-align: left;">Cambridge</td>
+<td style="text-align: right;">212</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">555</td>
+<td style="text-align: right;">43%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<ul>
+<li><strong>No new building in Toronto or Mississauga is outside the built boundary,</strong> so all their net gains count as densification. Most of it, by number of addresses, is units added to existing buildings, such as secondary suites, but most of the units are in apartment buildings.</li>
+<li><strong>Kitchener, Vaughan, Markham, Cambridge and Waterloo are split.</strong> By issue date, 42% of Kitchener’s addresses with a known location, 26% of Vaughan’s, 47% of Markham’s, 60% of Cambridge’s and 49% of Waterloo’s count as densification. The rest are new buildings outside the boundary. Without this step, a count of units created, or of net gain, would treat thousands of new suburban homes in these cities as densification.</li>
+<li><strong>Brampton’s net gains are mostly second units.</strong> 82% of Brampton’s addresses are a second unit added to an existing house, and 84% count as densification in all. Brampton issued far more second-unit permits in the window than any other city.</li>
+<li><strong>Counting units rather than addresses raises the share.</strong> By issue date, 58% of Kitchener’s net units, 78% of Vaughan’s, 76% of Markham’s, 74% of Cambridge’s and 89% of Waterloo’s are densification. The apartment buildings that hold most of the units are mostly inside the boundary, in places such as the Vaughan Metropolitan Centre, Markham Centre and the centre of Kitchener, while the edge of the city is mostly houses and townhouses.</li>
+<li><strong>Most of Vaughan’s group 1 is second suites,</strong> most of them a basement unit in an existing house.</li>
+<li><strong>Teardowns with a net gain are rare outside Toronto.</strong> Most teardowns replace one house with one house, net to zero and so are not in the table at all.</li>
+<li><strong>Ottawa cannot be split this way.</strong> Its groups 1 and 2 are densification, but its 4,142 new buildings with no demolition cannot be placed on either side of a line. Ottawa would need its own boundary.</li>
+</ul>
+<p>Caveats:</p>
+<ul>
+<li><strong>Inside the boundary is not always an established neighbourhood.</strong> The 2006 built-up area includes large pieces of land that were vacant or used for something else, and some of them have since been built as subdivisions. In Markham, 93% of the new buildings inside the boundary are on a street with at least two other new buildings, most of them on a former golf course (Jinnah Avenue and York Downs Boulevard). In Vaughan the figure is 84% (e.g., Virro Court and Coldwell Bay Circle), and about half of Vaughan’s new buildings inside the boundary are builders’ repeat designs. The province counts these as intensification, but for a respondent living next to them they may look more like a new subdivision than like their neighbourhood getting denser.</li>
+<li><strong>The boundary is from 2006.</strong> Subdivisions built between 2006 and 2021 are outside it, so a new house on a vacant lot in a 2010 subdivision counts as growth at the edge. Units added to existing buildings there still count as densification (group 1).</li>
+<li><strong>Toronto’s group 3 probably includes many replacements.</strong> Toronto has little vacant land, so a new house with no demolition found is more likely a teardown whose demolition permit closed before 2017, when the file starts, or was recorded at a slightly different address. These houses are counted as a net gain of one unit when the real gain is probably zero.</li>
+<li><strong>Mississauga often records the demolition on the new-building permit itself</strong> (<code>DEMO</code> = Y) rather than as a separate permit. These are treated as the loss of one unit, since nearly all of them are detached houses.</li>
+<li><strong>Ottawa’s 2020 file is loaded</strong> so that houses demolished in 2020 can be matched to houses built on the same lot in 2021 and 2022. Demolitions before 2020 are missed.</li>
+<li><strong>Addresses have to match exactly.</strong> A house demolished on a lot that is then severed is often replaced by houses with new street numbers, which are then counted as new buildings with no demolition.</li>
+<li><strong>Vaughan’s demolitions are taken as one unit each, and only 2021 and 2022 are loaded.</strong> Vaughan records which permits are demolitions but not how many units they remove, so each demolished dwelling counts as one unit lost. Its permits come from monthly PDF reports, and only the 2021 and 2022 reports have been parsed, so a house demolished before 2021 and replaced in the window is counted as a new building with no demolition. Vaughan’s units are counted only on permits for new dwellings and second suites, because some of its other permits (fire alarms, plumbing, commercial fit-ups) record units that are not homes.</li>
+<li><strong>Markham’s teardowns are estimated, not observed.</strong> Markham lists no demolitions permit by permit, so every new custom house (“Detached House Custom”) is taken as rebuilding a demolished house, so it nets to zero and drops out. New houses built with an accessory unit are a separate building type (“Detached House with Accessory Dwelling Unit”) and still count. The match holds in total (75 houses demolished and 76 custom houses permitted from January 2021 to April 2022) but not house by house. Some custom houses will be on vacant or severed lots, and some demolished houses will not yet have been rebuilt or will be replaced by a builder’s house. Markham’s reports also list only major projects, so accessory units built for less than $50,000 may be missing from group 1.</li>
+<li><strong>Brampton’s apartment buildings are missing.</strong> Brampton records dwellings only on permits for houses and townhouses, so its apartment and stacked townhouse permits have no unit count and do not appear in the table. Its second units are counted once: each has a building permit and, later, a registration (“Creating Second Unit”), and only the building permit counts. About 7% of Brampton’s second-unit permits issued in the window were later revoked.</li>
+<li><strong>Cambridge lists a permit once for each lot it covers,</strong> such as each unit of a townhouse block, and its units are added up over those lots. A permit with no street address (a few large projects) cannot be placed and is left out.</li>
+</ul>
+</section>
+<section id="b.-a-qualitative-assessment-for-cities-without-unit-counts" class="level4">
+<h4 class="anchored" data-anchor-id="b.-a-qualitative-assessment-for-cities-without-unit-counts">2b. A qualitative assessment for cities without unit counts</h4>
+<p>Hamilton and St.&nbsp;Catharines record no unit counts, so their permits can only be classified from the permit categories and the work descriptions. This sub-section shows what that looks like, using the same four groups as <a href="#tbl-infill-estimate" class="quarto-xref">Table&nbsp;4</a> so that the cities can be compared. Its numbers are also calculated here.</p>
+<p><a href="#tbl-qualitative-rules" class="quarto-xref">Table&nbsp;5</a> sets out the rules. In Hamilton, the work class and permit class do most of the work. St.&nbsp;Catharines has only a broad permit category, so the work description does nearly all of it.</p>
+<div style="font-size: 85%;">
+<div id="tbl-qualitative-rules" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-qualitative-rules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Rules for classifying permits without unit counts
+</figcaption>
+<div aria-describedby="tbl-qualitative-rules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What the permit does</th>
+<th>Hamilton</th>
+<th>St.&nbsp;Catharines</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Adds a unit to an existing building</td>
+<td>Work class “Convert Single to Multiple”, “Convert Multiple to Multiple” or “Convert NR to Res.”, or an “Alteration” or “Addition” whose description creates a secondary, accessory or additional dwelling unit</td>
+<td>A Residential, Secondary Buildings or Change of Use permit whose description creates an accessory, secondary or basement unit, a garden suite or coach house, or a duplex or more units</td>
+</tr>
+<tr class="even">
+<td>Puts up a new dwelling</td>
+<td>Work class “New Construction” with a residential permit class (single, semi-detached, two- or three-family dwelling, townhouse, multiple dwelling or apartment)</td>
+<td>A Residential permit whose description begins “construct” (or “erect”, “build”, “proposed”) a house, semi, townhouse, row, duplex or apartment; foundation-only permits and garages, decks and the like are left out</td>
+</tr>
+<tr class="odd">
+<td>Demolishes a building</td>
+<td>Work class “Full Demolition”, “Demolish Sgle. Fam.”, “Demolish Multiple Family” or “Demolition Control”</td>
+<td>A residential permit whose description begins “demolish” a dwelling, house or building</td>
+</tr>
+<tr class="even">
+<td>Holds more than one unit</td>
+<td>Permit class semi-detached, two- or three-family dwelling, townhouse(s), multiple dwelling or apartments</td>
+<td>The description mentions a semi, duplex, triplex, fourplex, row or townhouse, stacked units, an apartment or a number of units</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+<p>Without unit counts, a net gain cannot be calculated. Instead, a new building at an address with a demolition counts as a teardown replaced by more units (group 2) only if it holds more than one unit, such as a semi-detached pair or a two-family dwelling. A single house replacing a demolished one is a replacement and is left out, as a net gain of zero would be in <a href="#tbl-infill-estimate" class="quarto-xref">Table&nbsp;4</a>. Groups 3 and 4 use the same street test.</p>
+<div class="cell">
+<div id="tbl-qualitative-estimate" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-qualitative-estimate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: Addresses adding units in Hamilton and St.&nbsp;Catharines, January 2021 to April 2022, by kind of project
+</figcaption>
+<div aria-describedby="tbl-qualitative-estimate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 3%">
+<col style="width: 5%">
+<col style="width: 8%">
+<col style="width: 14%">
+<col style="width: 13%">
+<col style="width: 14%">
+<col style="width: 16%">
+<col style="width: 12%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Date</th>
+<th style="text-align: left;">City</th>
+<th style="text-align: right;">Addresses adding units</th>
+<th style="text-align: right;">1. Unit added to an existing building</th>
+<th style="text-align: right;">2. Teardown replaced by more units</th>
+<th style="text-align: right;">3. New building, 1 or 2 on the street</th>
+<th style="text-align: right;">4. New building, 3 or more on the street</th>
+<th style="text-align: right;">Estimated infill (groups 1 to 3)</th>
+<th style="text-align: right;">Replacement (left out)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Issued</td>
+<td style="text-align: left;">Hamilton</td>
+<td style="text-align: right;">1,417</td>
+<td style="text-align: right;">387</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">884</td>
+<td style="text-align: right;">38%</td>
+<td style="text-align: right;">116</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Issued</td>
+<td style="text-align: left;">St.&nbsp;Catharines</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">86%</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Completed</td>
+<td style="text-align: left;">Hamilton</td>
+<td style="text-align: right;">1,030</td>
+<td style="text-align: right;">260</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">661</td>
+<td style="text-align: right;">36%</td>
+<td style="text-align: right;">107</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<ul>
+<li><strong>Hamilton looks like Ottawa and Kitchener.</strong> Most of its new homes are on streets with several others, so only 38% of its addresses by issue date look like infill. Most of that infill is conversions of existing houses (27% of all addresses), such as a single house converted to a two-family dwelling or given a secondary unit.</li>
+<li><strong>St.&nbsp;Catharines looks like Toronto and Mississauga.</strong> 86% of its addresses look like infill, most of them accessory dwelling units in basements. But it has few addresses in all.</li>
+</ul>
+<p><a href="#tbl-qualitative-examples" class="quarto-xref">Table&nbsp;7</a> shows what the classification looks like in practice: one randomly chosen address from each group in each city, with the description of its permit.</p>
+<div class="cell">
+<div id="tbl-qualitative-examples" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-qualitative-examples-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7: Examples of classified permits in Hamilton and St.&nbsp;Catharines (issued January 2021 to April 2022)
+</figcaption>
+<div aria-describedby="tbl-qualitative-examples-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 9%">
+<col style="width: 64%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">City</th>
+<th style="text-align: left;">Address</th>
+<th style="text-align: left;">Permit description</th>
+<th style="text-align: left;">Group</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hamilton</td>
+<td style="text-align: left;">212 SPRING CREEK</td>
+<td style="text-align: left;">To convert the existing single family dwelling to contain a secondary dwelling unit.</td>
+<td style="text-align: left;">1. Unit added to an existing building</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hamilton</td>
+<td style="text-align: left;">49 EDENROCK</td>
+<td style="text-align: left;">To reconstruct a 3-storey, 120.91m2 single family dwelling townhouse unit of an 8-unit townhouse block on the existing foundation due to …</td>
+<td style="text-align: left;">2. Teardown replaced by more units</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hamilton</td>
+<td style="text-align: left;">3417 TYNESIDE</td>
+<td style="text-align: left;">To construct a 1-storey, 321m2 single family dwelling. Model: Custom / Custom Elevation / 4 bedrooms. To install a 25mm Water service lin…</td>
+<td style="text-align: left;">3. New building, 1 or 2 on the street</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hamilton</td>
+<td style="text-align: left;">51 FAIREY</td>
+<td style="text-align: left;">REPEAT PERMIT (187 PROVIDENT WAY) To construct a 2-storey, 259.85 m2 single family dwelling. Model: 40-03 / Elevation B To install 21mm W…</td>
+<td style="text-align: left;">4. New building, 3 or more on the street</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hamilton</td>
+<td style="text-align: left;">17 CHURCH</td>
+<td style="text-align: left;">To construct a 2 storey, 372.1m2 single family dwelling. (Custom - 5 Bedroom) To finish 131.1m2 of the basement floor. To construct a 14….</td>
+<td style="text-align: left;">Replacement (left out)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">St.&nbsp;Catharines</td>
+<td style="text-align: left;">30 WOODCREST DRIVE</td>
+<td style="text-align: left;">Construct Rear Deck and Alter Interior of Basement to Create an Accessory Dwelling Unit</td>
+<td style="text-align: left;">1. Unit added to an existing building</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">St.&nbsp;Catharines</td>
+<td style="text-align: left;">151 MOFFATT STREET</td>
+<td style="text-align: left;">To Construct a 3 Unit Townhouse Block ( to be known as 151, 153A, 153B)</td>
+<td style="text-align: left;">2. Teardown replaced by more units</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">St.&nbsp;Catharines</td>
+<td style="text-align: left;">61/B JARROW ROAD</td>
+<td style="text-align: left;">Construct Detached Dwelling w/ Cov’d Deck/Porch, Finished Basement (To be known as 61.5 B Jarrow Road)</td>
+<td style="text-align: left;">3. New building, 1 or 2 on the street</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">St.&nbsp;Catharines</td>
+<td style="text-align: left;">35 BROMLEY DRIVE</td>
+<td style="text-align: left;">Construct Two Storey Detached Dwelling w/ Unfinished Basement (Model Carson-Upgrade Side)</td>
+<td style="text-align: left;">4. New building, 3 or more on the street</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">St.&nbsp;Catharines</td>
+<td style="text-align: left;">166 DALHOUSIE AVENUE</td>
+<td style="text-align: left;">Construct a Detached Dwelling with a Finished Basement and Front and Rear Decks</td>
+<td style="text-align: left;">Replacement (left out)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Caveats:</p>
+<ul>
+<li><strong>Keyword rules misclassify some permits.</strong> Descriptions are written by many people with no fixed wording. “Alter interior of basement to create an accessory dwelling unit”, “Add a kitchen in the basement to create an accessory dwelling unit” and “Create a dwelling unit” all mean the same thing, and a rule written for one can miss another.</li>
+<li><strong>Replacements can only be identified by building type.</strong> A semi-detached pair replacing a demolished house counts as a gain, but whether it adds one unit or two cannot be told.</li>
+<li><strong>Hamilton’s addresses have no street type</strong> (“350 KING E”), so a Street and an Avenue with the same name are treated as one street in the street test.</li>
+</ul>
+</section>
 </section>
 <section id="densification-and-neighbourhood-density" class="level3">
 <h3 class="anchored" data-anchor-id="densification-and-neighbourhood-density">3. Densification and neighbourhood density</h3>
 <ul>
-<li><strong>Restricting to zero-tower respondents keeps 420 of 871 (48%)</strong> in the seven cities, and 293 of 684 (43%) in the four completed-date cities. Another 51 respondents have no tower-share value for their DA.</li>
-<li><strong>The restriction falls hardest on Toronto:</strong> 172 of 481 Toronto respondents (36%) are zero-tower, compared with 60% to 89% in the other cities. After the restriction, Toronto drops from 55% of the sample to 41%, even though most densification projects are in Toronto.</li>
-<li><strong>The exact cut-off barely matters.</strong> Relaxing “zero” to “less than 10%” adds only 24 respondents (444 instead of 420), because respondents mostly live either in DAs with no towers or in DAs that are mostly towers.</li>
-<li><strong>Still unknown:</strong> how many zero-tower respondents have a 1-to-6-unit project in their neighbourhood. That depends on linking permit locations to respondents’ DAs, which has not been done yet. It is the number that sets the size of the “treated” group. Hamilton’s permit file has no locations, and Toronto permits have to be matched to address points.</li>
+<li><strong>Restricting to zero-tower respondents keeps 561 of 1,073 (52%)</strong> in the twelve cities, and 309 of 704 (44%) in the five completed-date cities. Another 62 respondents have no tower-share value for their DA.</li>
+<li><strong>The restriction falls hardest on Toronto:</strong> 172 of 481 Toronto respondents (36%) are zero-tower, compared with 60% to 89% in the other cities. After the restriction, Toronto drops from 45% of the sample to 31%, even though many densification projects are in Toronto.</li>
+<li><strong>The exact cut-off barely matters.</strong> Relaxing “zero” to “less than 10%” adds only 33 respondents (594 instead of 561), because respondents mostly live either in DAs with no towers or in DAs that are mostly towers.</li>
+<li><strong>Still unknown:</strong> how many zero-tower respondents have a densification project in their neighbourhood. That depends on linking permit locations to respondents’ DAs, which has not been done yet. It is the number that sets the size of the “treated” group. Toronto, Hamilton, Markham and Vaughan permits have street addresses but no coordinates, so they are matched to address points from each city or, for Markham and Vaughan, York Region (see the proposal below).</li>
 </ul>
 <p><strong>The trade-off:</strong> the zero-tower restriction gives a clean case (every nearby project is new density for these respondents) that matches where densification meets the most opposition. It costs about half the sample and most of Toronto, and it means we can say nothing about how residents of denser neighbourhoods react to new projects.</p>
 </section>
 <section id="time-frame" class="level3">
 <h3 class="anchored" data-anchor-id="time-frame">4. Time frame</h3>
-<p>Densification projects (addresses) by how long before the survey their last permit was completed:</p>
+<p>Densification projects (addresses in groups 1 to 3 of <a href="#tbl-infill-estimate" class="quarto-xref">Table&nbsp;4</a> and, for Hamilton, <a href="#tbl-qualitative-estimate" class="quarto-xref">Table&nbsp;6</a>) by how long before the survey their last permit was completed:</p>
 <div id="tbl-tradeoff-window" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tradeoff-window-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3: Densification projects by time before the survey
+Table&nbsp;8: Densification projects by time before the survey
 </figcaption>
 <div aria-describedby="tbl-tradeoff-window-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -454,33 +1200,39 @@ Table&nbsp;3: Densification projects by time before the survey
 <tbody>
 <tr class="odd">
 <td>Toronto</td>
-<td style="text-align: right;">344</td>
-<td style="text-align: right;">701</td>
-<td style="text-align: right;">933</td>
+<td style="text-align: right;">513</td>
+<td style="text-align: right;">1,031</td>
+<td style="text-align: right;">1,398</td>
 </tr>
 <tr class="even">
 <td>Mississauga</td>
-<td style="text-align: right;">204</td>
-<td style="text-align: right;">408</td>
-<td style="text-align: right;">545</td>
+<td style="text-align: right;">244</td>
+<td style="text-align: right;">492</td>
+<td style="text-align: right;">658</td>
 </tr>
 <tr class="odd">
 <td>Kitchener</td>
-<td style="text-align: right;">160</td>
-<td style="text-align: right;">304</td>
-<td style="text-align: right;">387</td>
+<td style="text-align: right;">205</td>
+<td style="text-align: right;">459</td>
+<td style="text-align: right;">545</td>
 </tr>
 <tr class="even">
 <td>Hamilton</td>
-<td style="text-align: right;">92</td>
-<td style="text-align: right;">190</td>
-<td style="text-align: right;">250</td>
+<td style="text-align: right;">139</td>
+<td style="text-align: right;">277</td>
+<td style="text-align: right;">369</td>
 </tr>
 <tr class="odd">
+<td>Cambridge</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">105</td>
+</tr>
+<tr class="even">
 <td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>800</strong></td>
-<td style="text-align: right;"><strong>1,603</strong></td>
-<td style="text-align: right;"><strong>2,115</strong></td>
+<td style="text-align: right;"><strong>1,144</strong></td>
+<td style="text-align: right;"><strong>2,343</strong></td>
+<td style="text-align: right;"><strong>3,075</strong></td>
 </tr>
 </tbody>
 </table>
@@ -489,7 +1241,7 @@ Table&nbsp;3: Densification projects by time before the survey
 </div>
 <ul>
 <li><strong>The count grows roughly in proportion to the window:</strong> six months gives half as many projects as twelve.</li>
-<li><strong>The window interacts with the choice of date.</strong> Because a typical project takes 8 to 23 months from issue to completion, a “6 months before the survey, completed date” project was usually under construction for a year or more before that. A short completion window does not mean a short exposure.</li>
+<li><strong>The window interacts with the choice of date.</strong> Because a typical project takes 9 to 23 months from issue to completion, a “6 months before the survey, completed date” project was usually under construction for a year or more before that. A short completion window does not mean a short exposure.</li>
 <li><strong>Sixteen months is the longest window the current code loads.</strong> The Toronto and Hamilton files go back to 2017, so longer windows are possible for the completed-date cities. Only Ottawa’s 2021 and 2022 files are loaded (the 2020 file is commented out), so a longer issue-date window would need that file.</li>
 </ul>
 <p><strong>The trade-off:</strong> a longer window gives more projects and so more treated respondents. But it also includes projects whose effect may have faded, and respondents who moved in after a project was built and so never experienced it as a change.</p>
@@ -551,7 +1303,7 @@ Table&nbsp;3: Densification projects by time before the survey
 <!-- ggsave(here("Plots/units_created_distribution.png"), width=9, height=4) -->
 <!-- ``` -->
 <!-- One problem in the data-set is that there are sometimes more than one building permit issued for for developments that include multiple dwellings at the same address; think a new duplex on a block. So, we need to calculate how many new units are created at unique addresses. -->
-<!-- Then we can filter out building permits that are for larger towers and that actually don't create any new dwellings at an address. I'm going to define mild densification as building permits that add between 1 and 6 units at the same address. -->
+<!-- Then we can filter out building permits that actually don't create any new dwellings at an address. -->
 <!-- These are 100 random samples in the Toronto, Mississauga and Kitchener datasets showing these projects. -->
 <!-- ```{r} -->
 <!-- #| label: units-by-address-permit-type -->
@@ -560,21 +1312,907 @@ Table&nbsp;3: Densification projects by time before the survey
 <!--   group_by(municipality, street_address, permit_type) |> -->
 <!--   summarize(dwelling_units_created=sum(dwelling_units_created, na.rm=TRUE), .groups="drop")->units_by_address_permit_type -->
 <!-- units_by_address_permit_type |>  -->
-<!--   filter(dwelling_units_created>0&dwelling_units_created<6) |>  -->
+<!--   filter(dwelling_units_created>0) |>  -->
 <!--   slice_sample(n=100) |> knitr::kable() -->
 <!-- ``` -->
 <!-- So you can see that in these cities, there are some building permits for new houses; we're going to have to be more particular about identifying densification. -->
 <!-- Plus, we have this problem that Hamilton does not actually have these dwelling units created, so we need to rely on qualitative descriptions of projects in the permit type and structure type variables. -->
 </section>
 </section>
+<section id="proposal-measuring-exposure-to-densification" class="level2">
+<h2 class="anchored" data-anchor-id="proposal-measuring-exposure-to-densification">Proposal: Measuring Exposure to Densification</h2>
+<p>This section replaces the four scenarios. Instead of combining fixed cut-offs (a range of units, a tower share for the DA), it defines densification from the respondent’s point of view: <strong>a project counts as densification for a respondent if it adds homes, in an established neighbourhood, in a form denser than the respondent’s own neighbourhood.</strong> Each part of the rule removes a different false positive: one-for-one replacements, new subdivisions, and projects that add nothing new to an already dense area. A first version of all four steps is built at the end of this section, with provisional choices where the sketch leaves a question open.</p>
+<section id="step-1.-the-project-adds-homes" class="level3">
+<h3 class="anchored" data-anchor-id="step-1.-the-project-adds-homes">Step 1. The project adds homes</h3>
+<p>The address has a net gain of at least one unit: units created on all permits at the address, minus units lost on any demolition there, at any date. This is the measure in section 2 and <a href="#tbl-infill-estimate" class="quarto-xref">Table&nbsp;4</a>, with no upper limit on the number of units. For Hamilton and St.&nbsp;Catharines, which record no units, a project adds homes if its permit category or description shows a new dwelling or a unit added to an existing building, and a single house replacing a demolished one is left out (<a href="#tbl-qualitative-estimate" class="quarto-xref">Table&nbsp;6</a>).</p>
+</section>
+<section id="step-2.-the-project-is-in-an-established-neighbourhood" class="level3">
+<h3 class="anchored" data-anchor-id="step-2.-the-project-is-in-an-established-neighbourhood">Step 2. The project is in an established neighbourhood</h3>
+<p>The project is inside the provincial built boundary of 2006 (sub-section 2a), so it is on land that was already part of the built-up area. Two additions are needed:</p>
+<ul>
+<li><strong>Leave out new subdivisions inside the boundary.</strong> Some land inside the 2006 boundary was vacant and has since been built as a subdivision, such as the former golf course in Markham. A rule is needed to leave these out, for example a cluster of new buildings on the same street or within a short distance of each other. Units added to existing buildings (group 1 in <a href="#tbl-infill-estimate" class="quarto-xref">Table&nbsp;4</a>) and teardowns replaced by more units (group 2) always count.</li>
+<li><strong>Find a line for Ottawa.</strong> Ottawa is outside the Greater Golden Horseshoe, so it has no built boundary. Its 133 respondents can only be kept if an equivalent line is found.</li>
+</ul>
+</section>
+<section id="step-3.-the-project-is-denser-than-the-respondents-neighbourhood" class="level3">
+<h3 class="anchored" data-anchor-id="step-3.-the-project-is-denser-than-the-respondents-neighbourhood">Step 3. The project is denser than the respondent’s neighbourhood</h3>
+<p>Building forms are ranked from least to most dense:</p>
+<div id="tbl-form-ranking" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-form-ranking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9: Ranking of building forms
+</figcaption>
+<div aria-describedby="tbl-form-ranking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 42%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Rank</th>
+<th>Building form</th>
+<th>Examples of permit categories</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td>Detached house</td>
+<td>Toronto “SFD - Detached”; Mississauga “DETACHED DWELLING”; Vaughan “Single Detached Dwelling”</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td>Semi-detached house or row house</td>
+<td>Semi-detached and townhouse categories in every city</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td>Added unit or low-rise multi-unit building</td>
+<td>Secondary suites, laneway and garden suites, duplexes to sixplexes, apartment buildings under five storeys</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td>Apartment building of five or more storeys</td>
+<td>Toronto “Apartment Building”; Vaughan “Condo. Apartment Building”</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Each project gets the rank of its building form, from the permit’s structure type (or, in St.&nbsp;Catharines, its description). Each respondent’s DA gets the rank of its most common form, from the census variables already used in this document: the shares of dwellings that are single-detached houses, semi-detached and row houses, apartments in duplexes, apartments in buildings under five storeys, and apartments in buildings of five or more storeys. A project counts if its rank is higher than the DA’s. The difference in ranks measures how big a change it is: a secondary suite in a DA of detached houses is a step of two, and a tower in the same DA is a step of three. A laneway suite or another tower in a DA that is mostly towers does not count.</p>
+<p>This keeps every respondent in the analysis, not only those in zero-tower DAs, because what counts as densification depends on each respondent’s own neighbourhood. It also answers the question in Decision 3 directly, without choosing a tower-share cut-off.</p>
+</section>
+<section id="step-4.-the-respondent-is-exposed" class="level3">
+<h3 class="anchored" data-anchor-id="step-4.-the-respondent-is-exposed">Step 4. The respondent is exposed</h3>
+<p>A respondent is exposed if a qualifying project is in their own DA. Projects in neighbouring DAs do not count, even when they are close by. The default date is the permit’s issue date, which keeps Ottawa, Markham, Vaughan and St.&nbsp;Catharines in and matches the idea that neighbours react when a project is first proposed. The completed date can be used as a check in the four cities that record it. The default window is January 2021 to April 2022, the window used throughout this document (Decision 4).</p>
+<p>The result is a set of variables for each respondent:</p>
+<ul>
+<li><strong>Exposed:</strong> at least one qualifying project in their DA.</li>
+<li><strong>Number of projects</strong> and <strong>net units</strong> they add.</li>
+<li><strong>Largest step in form:</strong> the biggest difference in rank among the projects, as a measure of how big the change was.</li>
+</ul>
+</section>
+<section id="what-each-city-can-provide" class="level3">
+<h3 class="anchored" data-anchor-id="what-each-city-can-provide">What each city can provide</h3>
+<div id="tbl-proposal-coverage" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-proposal-coverage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10: What each city’s permits can provide for the proposal
+</figcaption>
+<div aria-describedby="tbl-proposal-coverage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>City</th>
+<th style="text-align: right;">Respondents</th>
+<th>Step 1: net units</th>
+<th style="text-align: center;">Step 2: built boundary</th>
+<th>Step 3: building form</th>
+<th>Placed by</th>
+<th>Dates</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Toronto</td>
+<td style="text-align: right;">481</td>
+<td>Recorded</td>
+<td style="text-align: center;">Yes</td>
+<td><code>STRUCTURE_TYPE</code></td>
+<td>City address points</td>
+<td>Issued and completed</td>
+</tr>
+<tr class="even">
+<td>Ottawa</td>
+<td style="text-align: right;">133</td>
+<td>Recorded</td>
+<td style="text-align: center;">No</td>
+<td><code>BLG TYPE</code></td>
+<td>Postal code</td>
+<td>Issued</td>
+</tr>
+<tr class="odd">
+<td>Mississauga</td>
+<td style="text-align: right;">100</td>
+<td>Recorded</td>
+<td style="text-align: center;">Yes</td>
+<td><code>BLDG_TYPE</code></td>
+<td>Points in the permit file</td>
+<td>Issued and completed</td>
+</tr>
+<tr class="even">
+<td>Hamilton</td>
+<td style="text-align: right;">69</td>
+<td>From categories</td>
+<td style="text-align: center;">Yes</td>
+<td><code>PERMITCLAS</code></td>
+<td>City address points</td>
+<td>Issued and completed</td>
+</tr>
+<tr class="odd">
+<td>Markham</td>
+<td style="text-align: right;">47</td>
+<td>Recorded; teardowns estimated</td>
+<td style="text-align: center;">Yes</td>
+<td><code>Type of Building</code></td>
+<td>York Region address points</td>
+<td>Issued (month)</td>
+</tr>
+<tr class="even">
+<td>Brampton</td>
+<td style="text-align: right;">77</td>
+<td>Recorded, except on apartment buildings</td>
+<td style="text-align: center;">Yes</td>
+<td><code>SUBDESC</code></td>
+<td>Points in the permit file</td>
+<td>Issued</td>
+</tr>
+<tr class="odd">
+<td>Cambridge</td>
+<td style="text-align: right;">20</td>
+<td>Recorded; units lost from the type of building</td>
+<td style="text-align: center;">Yes</td>
+<td><code>SUBDESC</code></td>
+<td>Parcels in the permit file</td>
+<td>Issued and completed</td>
+</tr>
+<tr class="even">
+<td>Waterloo</td>
+<td style="text-align: right;">20</td>
+<td>Recorded; units lost from the type of building</td>
+<td style="text-align: center;">Yes</td>
+<td><code>SUBDESC</code></td>
+<td>Points in the permit file</td>
+<td>Issued</td>
+</tr>
+<tr class="odd">
+<td>Vaughan</td>
+<td style="text-align: right;">38</td>
+<td>Recorded; demolitions as one unit</td>
+<td style="text-align: center;">Yes</td>
+<td><code>Type of Building</code></td>
+<td>York Region address points</td>
+<td>Issued</td>
+</tr>
+<tr class="even">
+<td>Kitchener</td>
+<td style="text-align: right;">34</td>
+<td>Recorded</td>
+<td style="text-align: center;">Yes</td>
+<td><code>Sub Work Type</code></td>
+<td>Points in the permit file</td>
+<td>Issued and completed</td>
+</tr>
+<tr class="odd">
+<td>St.&nbsp;Catharines</td>
+<td style="text-align: right;">27</td>
+<td>From descriptions</td>
+<td style="text-align: center;">Yes</td>
+<td>Description only</td>
+<td>Points in the permit file</td>
+<td>Issued</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Burlington is left out because its file starts in June 2022, after the survey.</p>
+</section>
+<section id="open-questions" class="level3">
+<h3 class="anchored" data-anchor-id="open-questions">Open questions</h3>
+<ul>
+<li><strong>Low-rise or tower.</strong> Most cities do not record a building’s height. Toronto’s “Apartment Building”, Mississauga’s “APARTMENT (&gt; 6 UNITS)” and Kitchener’s “Apartment” could be under or over five storeys. The number of units may have to stand in for height, which brings back a unit cut-off, but only to tell rank 3 from rank 4.</li>
+<li><strong>The rule for subdivisions inside the boundary</strong> (step 2): how many new buildings, how close together.</li>
+<li><strong>DAs with no dominant form.</strong> Some DAs are split between, say, detached houses and towers. Using the most common form is simplest; using the form of the median dwelling is an alternative.</li>
+<li><strong>Ottawa.</strong> Without a line for Ottawa, step 2 cannot be applied there.</li>
+<li><strong>Respondents who moved in recently.</strong> A respondent who moved in after a project was proposed did not experience it as a change. The survey may not say how long respondents have lived at their address.</li>
+</ul>
+</section>
+<section id="placing-permits-in-das" class="level3">
+<h3 class="anchored" data-anchor-id="placing-permits-in-das">Placing permits in DAs</h3>
+<p>Steps 3 and 4 need each permit placed in a DA. This is already done for permits that add units in the window, as described below.</p>
+<ul>
+<li><strong>Not every permit can be placed in a DA.</strong> Of the permits issued or completed in the window that add units, 6% could not be placed in a DA, mostly Ottawa permits with no postal code and Toronto permits whose address does not match an address point.</li>
+<li><strong>Hamilton permits are placed by street address.</strong> Hamilton’s permit file has a street address on every permit but no coordinates, and only about one permit in eight has a postal code. Each address is matched to the City of Hamilton’s address points (<code>Hamilton_Addresses.gpkg</code>, downloaded from the City’s open data in November 2026) on house number, street name, direction and community, using the postal code to choose between points where it is recorded. A match is used only when all the points it could refer to fall in the same DA. Permits whose address does not match are placed by postal code where they have one, or left out. Together, this places 98% of the Hamilton permits that add units in a DA. Before the address match, only about 6% could be placed.</li>
+<li><strong>The address points are current, not historical.</strong> The Hamilton and York Region files reflect addresses in 2026, so an address that has since been retired or renumbered will not match. Very few permits are lost this way.</li>
+<li><strong>Hamilton and St.&nbsp;Catharines permits are classified from categories and descriptions.</strong> In Hamilton, a permit counts as adding units if it is new construction of a dwelling, a conversion to more units, or an alteration or addition whose description creates a unit. In St.&nbsp;Catharines, which has only a broad permit category, a residential permit counts if its description describes a new dwelling (a house, semi, or row or townhouse block), an accessory or secondary unit, or a conversion to more units; additions, decks, repairs and foundation-only permits are not counted. Keyword rules will misclassify some permits, so these counts are less precise than those based on recorded units.</li>
+<li><strong>Markham and Vaughan permits are placed by street address.</strong> Neither city’s permits have coordinates, and most of Markham’s new-subdivision lots had no postal code. Each address is matched to York Region’s address points (<code>York_Region_Address_Points.gpkg</code>, downloaded from the Region’s open data in November 2026 for the two cities) on house number, street name, street type and direction, with street types such as “Drive” and “Dr” treated as the same. Markham lists some block permits by street alone; these are placed by street when every address point on the street is in the same DA. As for Hamilton, a match is used only when all the points it could refer to fall in one DA, and permits that do not match are placed by postal code where they have one. This places 95% of the Markham permits that add units and 100% of the Vaughan ones; by postal code alone it was about 10% in Markham and 77% in Vaughan. Where a permit has both a matched address and a postal code, the two put it in the same DA about 95% of the time.</li>
+<li><strong>Ottawa locations are approximate.</strong> Permits placed by postal code can be put in the wrong DA, because a postal code can cross DA boundaries. Among Hamilton permits that have both a postal code and a matched address, the two methods put the permit in different DAs about one time in six.</li>
+<li><strong>Toronto’s completed date includes permits closed without being built</strong> (cancelled, refused, abandoned or superseded). If the completed date is used as a check, these should be left out.</li>
+</ul>
+</section>
+<section id="first-results-and-diagnostics" class="level3">
+<h3 class="anchored" data-anchor-id="first-results-and-diagnostics">First results and diagnostics</h3>
+<p>This builds a first version of all four steps, for permits issued in the window. Where the sketch leaves a question open, it makes a provisional choice:</p>
+<ul>
+<li><strong>Step 2:</strong> a new house or townhouse inside the boundary does not count if it is on a street with at least two other new buildings in the window, the old street test. Apartment buildings are not tested this way, because towers often go up in clusters in the centre of a city.</li>
+<li><strong>Step 3:</strong> an apartment building with at least 40 net units is taken as five or more storeys (form 4), and a smaller one as low-rise (form 3). Hamilton and St.&nbsp;Catharines record no units, so their apartment buildings are all form 3. A unit added to an existing building is form 3, whatever the building’s type. Each DA’s form is the form with the largest share of its dwellings in the 2021 census.</li>
+<li><strong>Step 4:</strong> a respondent is exposed if any qualifying project in their own DA has a higher form than the DA’s most common form. Projects in neighbouring DAs do not count.</li>
+</ul>
+<p><a href="#tbl-exposure-pipeline" class="quarto-xref">Table&nbsp;11</a> follows the projects through the steps. Step 2 removes most of the projects in Ottawa (whose new buildings cannot be placed on either side of a boundary), Hamilton, Kitchener, Vaughan and Markham, which are mostly new houses outside the boundary. The last column leaves out new detached houses, which are never denser than a respondent’s DA.</p>
+<div class="cell">
+<div id="tbl-exposure-pipeline" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-exposure-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11: Projects at each step of the proposal, by city (permits issued January 2021 to April 2022)
+</figcaption>
+<div aria-describedby="tbl-exposure-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 19%">
+<col style="width: 24%">
+<col style="width: 12%">
+<col style="width: 9%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">City</th>
+<th style="text-align: right;">Addresses adding units (step 1)</th>
+<th style="text-align: right;">In an established neighbourhood (step 2)</th>
+<th style="text-align: right;">With a building form</th>
+<th style="text-align: right;">Placed in a DA</th>
+<th style="text-align: right;">Placed, and denser than a detached house</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Toronto</td>
+<td style="text-align: right;">1,113</td>
+<td style="text-align: right;">1,060</td>
+<td style="text-align: right;">1,057</td>
+<td style="text-align: right;">1,034</td>
+<td style="text-align: right;">993</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ottawa</td>
+<td style="text-align: right;">4,522</td>
+<td style="text-align: right;">380</td>
+<td style="text-align: right;">380</td>
+<td style="text-align: right;">379</td>
+<td style="text-align: right;">379</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mississauga</td>
+<td style="text-align: right;">850</td>
+<td style="text-align: right;">792</td>
+<td style="text-align: right;">791</td>
+<td style="text-align: right;">791</td>
+<td style="text-align: right;">762</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hamilton</td>
+<td style="text-align: right;">1,417</td>
+<td style="text-align: right;">457</td>
+<td style="text-align: right;">457</td>
+<td style="text-align: right;">448</td>
+<td style="text-align: right;">414</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kitchener</td>
+<td style="text-align: right;">1,558</td>
+<td style="text-align: right;">633</td>
+<td style="text-align: right;">632</td>
+<td style="text-align: right;">632</td>
+<td style="text-align: right;">617</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">St.&nbsp;Catharines</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">139</td>
+<td style="text-align: right;">139</td>
+<td style="text-align: right;">139</td>
+<td style="text-align: right;">126</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vaughan</td>
+<td style="text-align: right;">1,019</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">98</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Markham</td>
+<td style="text-align: right;">914</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">49</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Brampton</td>
+<td style="text-align: right;">10,272</td>
+<td style="text-align: right;">8,425</td>
+<td style="text-align: right;">8,425</td>
+<td style="text-align: right;">8,425</td>
+<td style="text-align: right;">8,421</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cambridge</td>
+<td style="text-align: right;">288</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">107</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Waterloo</td>
+<td style="text-align: right;">309</td>
+<td style="text-align: right;">127</td>
+<td style="text-align: right;">127</td>
+<td style="text-align: right;">127</td>
+<td style="text-align: right;">118</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Most qualifying projects are form 3 (<a href="#tbl-exposure-forms" class="quarto-xref">Table&nbsp;12</a>), and most of those are units added to existing houses, such as secondary suites and basement apartments.</p>
+<div class="cell">
+<div id="tbl-exposure-forms" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-exposure-forms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12: Building form of the projects that pass steps 1 and 2 and are placed in a DA
+</figcaption>
+<div aria-describedby="tbl-exposure-forms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 17%">
+<col style="width: 20%">
+<col style="width: 25%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">City</th>
+<th style="text-align: right;">1. Detached house</th>
+<th style="text-align: right;">2. Semi or row house</th>
+<th style="text-align: right;">3. Added unit or low-rise</th>
+<th style="text-align: right;">4. Five or more storeys</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Toronto</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">947</td>
+<td style="text-align: right;">37</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ottawa</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">352</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mississauga</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">732</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hamilton</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">398</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kitchener</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">555</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">St.&nbsp;Catharines</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vaughan</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Markham</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Brampton</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8421</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cambridge</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Waterloo</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><a href="#tbl-exposure-da-forms" class="quarto-xref">Table&nbsp;13</a> shows that respondents live mostly in DAs of detached houses or of towers, with relatively few in between. Toronto is the exception: about half its respondents live in DAs where apartments of five or more storeys are the most common form.</p>
+<div class="cell">
+<div id="tbl-exposure-da-forms" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-exposure-da-forms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13: Respondents by the most common building form in their DA
+</figcaption>
+<div aria-describedby="tbl-exposure-da-forms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 13%">
+<col style="width: 15%">
+<col style="width: 24%">
+<col style="width: 26%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">City</th>
+<th style="text-align: right;">1. Detached houses</th>
+<th style="text-align: right;">2. Semi and row houses</th>
+<th style="text-align: right;">3. Duplexes and low-rise apartments</th>
+<th style="text-align: right;">4. Apartments of five or more storeys</th>
+<th style="text-align: right;">No census data</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Toronto</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">228</td>
+<td style="text-align: right;">34</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ottawa</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mississauga</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hamilton</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kitchener</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">St.&nbsp;Catharines</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vaughan</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Markham</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Brampton</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cambridge</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Waterloo</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-exposure-city" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-exposure-city-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14: Respondents exposed to densification, by city
+</figcaption>
+<div aria-describedby="tbl-exposure-city-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 31%">
+<col style="width: 18%">
+<col style="width: 10%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">City</th>
+<th style="text-align: right;">Respondents with census data for their DA</th>
+<th style="text-align: right;">Exposed in their own DA</th>
+<th style="text-align: right;">Share exposed</th>
+<th style="text-align: right;">Median projects, exposed respondents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Toronto</td>
+<td style="text-align: right;">447</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">1.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ottawa</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">14%</td>
+<td style="text-align: right;">1.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mississauga</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">2.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hamilton</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">26%</td>
+<td style="text-align: right;">2.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kitchener</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">3.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">St.&nbsp;Catharines</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">19%</td>
+<td style="text-align: right;">1.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vaughan</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">38%</td>
+<td style="text-align: right;">1.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Markham</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">11%</td>
+<td style="text-align: right;">1.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Brampton</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">74%</td>
+<td style="text-align: right;">6.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cambridge</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">2.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Waterloo</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">42%</td>
+<td style="text-align: right;">1.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">985</td>
+<td style="text-align: right;">228</td>
+<td style="text-align: right;">23%</td>
+<td style="text-align: right;">2.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-exposure-da-form" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-exposure-da-form-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;15: Respondents exposed to densification, by the most common form in their DA
+</figcaption>
+<div aria-describedby="tbl-exposure-da-form-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 7%">
+<col style="width: 5%">
+<col style="width: 8%">
+<col style="width: 23%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Most common form in the respondent’s DA</th>
+<th style="text-align: right;">Respondents</th>
+<th style="text-align: right;">Exposed</th>
+<th style="text-align: right;">Share exposed</th>
+<th style="text-align: right;">Median projects, exposed respondents</th>
+<th style="text-align: right;">Largest step: 1</th>
+<th style="text-align: right;">Largest step: 2</th>
+<th style="text-align: right;">Largest step: 3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. Detached houses</td>
+<td style="text-align: right;">389</td>
+<td style="text-align: right;">163</td>
+<td style="text-align: right;">42%</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">159</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Semi and row houses</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">39%</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3. Duplexes and low-rise apartments</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2%</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4. Apartments of five or more storeys</td>
+<td style="text-align: right;">344</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-exposure-sensitivity" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-exposure-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;16: Share of respondents exposed under different choices
+</figcaption>
+<div aria-describedby="tbl-exposure-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 46%">
+<col style="width: 9%">
+<col style="width: 30%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variant</th>
+<th style="text-align: right;">Share exposed</th>
+<th style="text-align: right;">Share exposed, DAs of houses (forms 1 and 2)</th>
+<th style="text-align: right;">Respondents exposed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Baseline (issue date)</td>
+<td style="text-align: right;">23%</td>
+<td style="text-align: right;">41%</td>
+<td style="text-align: right;">228</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Keep new houses and townhouses on busy streets inside the boundary</td>
+<td style="text-align: right;">23%</td>
+<td style="text-align: right;">41%</td>
+<td style="text-align: right;">228</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Leave out units added to existing buildings (group 1)</td>
+<td style="text-align: right;">2%</td>
+<td style="text-align: right;">3%</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Apartment buildings of 20 or more units count as five or more storeys</td>
+<td style="text-align: right;">23%</td>
+<td style="text-align: right;">41%</td>
+<td style="text-align: right;">228</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Apartment buildings of 80 or more units count as five or more storeys</td>
+<td style="text-align: right;">23%</td>
+<td style="text-align: right;">41%</td>
+<td style="text-align: right;">228</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Baseline, completed-date cities only</td>
+<td style="text-align: right;">19%</td>
+<td style="text-align: right;">39%</td>
+<td style="text-align: right;">126</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Completed date (Toronto, Mississauga, Kitchener, Hamilton, Cambridge)</td>
+<td style="text-align: right;">17%</td>
+<td style="text-align: right;">36%</td>
+<td style="text-align: right;">113</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>What the diagnostics say:</p>
+<ul>
+<li><strong>Fewer than half of respondents in neighbourhoods of houses are exposed.</strong> 41% of respondents in DAs of houses (forms 1 and 2) have at least one qualifying project in their own DA. Most exposed respondents have only one or two projects.</li>
+<li><strong>Almost all of the exposure comes from units added to existing houses.</strong> Leaving them out lowers the share exposed in DAs of houses to 3%, or 17 respondents in all. Whether a basement apartment down the street is the kind of change the survey is about is a substantive choice, not a technical one, and on this measure it decides almost everything.</li>
+<li><strong>Respondents in DAs of towers can never be exposed,</strong> because no form is above 4. This is what the rule intends (another tower adds nothing new), but it means more than a third of respondents, most of them in Toronto, have no variation in exposure at all.</li>
+<li><strong>The provisional choices barely matter.</strong> The street rule for subdivisions inside the boundary and the size at which an apartment building counts as five or more storeys leave the number exposed unchanged or nearly so. The completed date gives a similar share to the issue date in the five cities that record it.</li>
+</ul>
+<p>Caveats:</p>
+<ul>
+<li><strong>A DA is small.</strong> A project across the street from a respondent may be in the next DA, and it does not count, so respondents who live near the edge of their DA are less likely to be counted as exposed.</li>
+<li><strong>Ottawa’s exposure is understated,</strong> because only its units added to existing buildings and its teardowns pass step 2.</li>
+<li><strong>The completed date uses Toronto’s closed permits,</strong> including those cancelled or never built.</li>
+</ul>
+</section>
+</section>
 <section id="building-permits-issued" class="level2">
 <h2 class="anchored" data-anchor-id="building-permits-issued">Building Permits Issued</h2>
-<p>The analysis so far uses the date a permit was completed, which limits us to the four cities that record one. All seven cities record the date a permit was issued, so <a href="#tbl-permits-issued" class="quarto-xref">Table&nbsp;4</a> counts the permits each city issued over the same window (January 2021 to April 2022), alongside the permits completed in that window where a completed date exists.</p>
+<p>The analysis so far uses the date a permit was completed, which limits us to the five cities that record one. All twelve cities record when a permit was issued (Markham only the month), so <a href="#tbl-permits-issued" class="quarto-xref">Table&nbsp;17</a> counts the permits each city issued over the same window (January 2021 to April 2022), alongside the permits completed in that window where a completed date exists.</p>
 <div class="cell">
 <div id="tbl-permits-issued" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-permits-issued-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: Building permits issued and completed, January 2021 to April 2022
+Table&nbsp;17: Building permits issued and completed, January 2021 to April 2022
 </figcaption>
 <div aria-describedby="tbl-permits-issued-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -645,6 +2283,41 @@ Table&nbsp;4: Building permits issued and completed, January 2021 to April 2022
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">—</td>
 </tr>
+<tr class="even">
+<td style="text-align: left;">Vaughan</td>
+<td style="text-align: right;">3,245</td>
+<td style="text-align: right;">1,179</td>
+<td style="text-align: right;">3,447</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Markham</td>
+<td style="text-align: right;">1,491</td>
+<td style="text-align: right;">1,125</td>
+<td style="text-align: right;">5,349</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Brampton</td>
+<td style="text-align: right;">21,127</td>
+<td style="text-align: right;">10,297</td>
+<td style="text-align: right;">10,297</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cambridge</td>
+<td style="text-align: right;">1,629</td>
+<td style="text-align: right;">434</td>
+<td style="text-align: right;">890</td>
+<td style="text-align: right;">1,300</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Waterloo</td>
+<td style="text-align: right;">1,425</td>
+<td style="text-align: right;">332</td>
+<td style="text-align: right;">1,672</td>
+<td style="text-align: right;">—</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -658,271 +2331,11 @@ Table&nbsp;4: Building permits issued and completed, January 2021 to April 2022
 <li><strong>St.&nbsp;Catharines and Hamilton:</strong> neither records the number of dwelling units created, so their issued permits can only be classified using the permit category and the free-text work description.</li>
 <li><strong>Toronto:</strong> the file contains <em>cleared</em> permits, meaning permits that have since been closed. Permits issued in this window that are still open, or were never finished, are missing, so Toronto’s issued count is an undercount.</li>
 <li><strong>Ottawa:</strong> a permit covering several addresses (e.g., a block of townhouses) appears once per address, with the permit’s total units repeated on each row, so the table counts each permit and its units once. Large Ottawa apartment projects are also often split into a foundation-only permit and a later permit for the rest of the building, so some units may be counted on more than one permit.</li>
+<li><strong>Vaughan:</strong> the City publishes its permits only as monthly PDF reports (“Monthly Building Permit Issuance Report”). The 2021 and 2022 reports were saved from the City’s website and parsed into a CSV by <code>R_Scripts/2.1_parse_vaughan_permits.py</code>, which checks each report against its own “Total Records” count. A permit with several owners is listed once per owner in a report and is counted once here. Units are counted only on permits for new dwellings and second suites, because some other permits record units that are not homes.</li>
+<li><strong>Markham:</strong> the City also publishes its permits only as monthly PDF reports, parsed into a CSV by <code>R_Scripts/2.1_parse_markham_permits.py</code>, which checks each page against the report’s own page totals. The reports follow Statistics Canada’s building permit survey and list only major construction projects one by one. Smaller jobs (residential additions and renovations under $50,000, non-residential projects under $250,000) appear only as monthly totals, so they are not counted here, although accessory units are listed even when they cost less. The reports give the month a permit was issued, not the day. A few permits are listed in two months and are counted once.</li>
+<li><strong>Brampton, Cambridge and Waterloo:</strong> each City publishes its permits on an open ArcGIS service, downloaded in full by <code>R_Scripts/2.1_download_arcgis_permits.R</code>. Brampton’s units created count each new house or townhouse and each second unit; its apartment buildings record no units. Cambridge’s file has one row per lot and revision, so it is reduced to one row per permit, and Cambridge is the only one of the three with a completed date.</li>
 <li><strong>Issued is not built:</strong> some issued permits are later cancelled or never completed, so counts based on issue date overstate the work that actually happened on the ground.</li>
 </ul>
-<!-- ## Densification flow chart -->
-<!-- ```{mermaid} -->
-<!-- flowchart TD -->
-<!--   A["Completed permit<br/>Jan 2021 to Apr 2022"] -->
-<p>M{“Q1: Does the city record<br>dwelling units created?”} –&gt; <!--   M -- "Yes: Toronto,<br/>Mississauga, Kitchener" --> B{“Q2: Units created at the address<br>(units_created_at_address,<br>excluding demolitions)”} –&gt; <!--   M -- "No: Hamilton" --> HA{“Q8: What kind of work?<br>(permit_type = WORKCLASS)”} –&gt; <!--   HA -- "Convert Single to Multiple,<br/>Convert Multiple to Multiple,<br/>Convert NR to Res." --> Y4[“DENSIFICATION<br>units added by converting<br>an existing building”] –&gt; <!--   HA -- "Residential<br/>New Construction" --> HF{“Q9: Demolition permit<br>at the same address?”} –&gt; <!--   HA -- "Anything else<br/>(alteration, addition, deck,<br/>demolition, services,<br/>non-residential construction)" --> X5[“No evidence of new units:<br>not counted”] –&gt; <!--   HF -- "Yes" --> HG{“Q10: structure_type (PERMITCLAS)<br>holds more than one unit?<br>(two or three family, semi-detached,<br>townhouses, multiple dwelling, apartments)”} –&gt; <!--   HG -- "Yes" --> Y3 –&gt; <!--   HG -- "No: Single Family Dwelling" --> X4 –&gt; <!--   HF -- "No" --> H –&gt; <!--   B -- "0" --> X1[“No new units:<br>not densification”] –&gt; <!--   B -- "more than 6" --> X2[“Larger project:<br>outside mild densification”] –&gt; <!--   B -- "1 to 6" --> C{“Q3: Does this permit create units?<br>(dwelling_units_created &gt; 0,<br>demolition permits excluded)”} –&gt; <!--   C -- "No" --> X3[“Supporting permit<br>(plumbing, mechanical, drains, decks):<br>describes the project, not counted”] –&gt; <!--   C -- "Yes" --> D{“Q4: structure_type is a<br>multi-unit or added-suite form?”} –&gt; <!--   D -- "Yes" --> Y1[“DENSIFICATION<br>secondary suite, conversion,<br>laneway or garden suite, multiplex”] –&gt; <!--   D -- "No" --> E{“Q5: permit_type alters or adds to<br>an existing building?”} –&gt; <!--   E -- "Yes" --> Y2[“DENSIFICATION<br>unit added to an existing dwelling”] –&gt; <!--   E -- "No: new construction" --> F{“Q6: Demolition permit<br>at the same address?”} –&gt; <!--   F -- "Yes" --> G{“Q7: Does the address gain more units<br>than the demolition removed?<br>(units_created_at_address<br>minus units lost)”} –&gt; <!--   G -- "Yes" --> Y3[“DENSIFICATION<br>teardown replaced by more units”] –&gt; <!--   G -- "No" --> X4[“Replacement:<br>no net gain in units”] –&gt; <!--   F -- "No" --> H[“UNCLEAR<br>new subdivision or infill?<br>needs a location check”] –&gt; <!-- ``` --></p>
-<!-- The table below goes through the flow chart decision by decision and shows which variables each decision uses and what it decides. -->
-<!-- ::: {style="font-size: 85%;"} -->
-<!-- | Decision | Question | Variable(s) used | What it decides | -->
-<!-- |------------------|------------------|------------------|------------------| -->
-<!-- | Q1 | Does the city record dwelling units created? | `municipality` | Toronto, Mississauga and Kitchener go to Q2; Hamilton goes to Q8. | -->
-<!-- | Q2 | Units created at the address | `units_created_at_address` (sum of `dwelling_units_created` over all non-demolition permits at the same `street_address`) | 0: no new units. More than 6: larger project. 1 to 6: go to Q3. | -->
-<!-- | Q3 | Does this permit create units? | `dwelling_units_created`, `permit_type` | Permits that create no units, and demolition permits, are supporting permits and not counted. Permits creating at least one unit go to Q4. | -->
-<!-- | Q4 | Is it a multi-unit or added-suite structure? Note: I checked and Toronto, Kitchener and Hamilton uses this variable to record what a building will become after the project. Mississauga secondary suites are caught in the next question using `permit_type` | `structure_type` | Yes: densification (secondary suite, conversion, laneway or garden suite, multiplex). No: go to Q5. | -->
-<!-- | Q5 | Does the permit alter or add to an existing building? | `permit_type` | Yes: densification (unit added to an existing dwelling). No (new construction): go to Q6. | -->
-<!-- | Q6 | Is there a demolition permit at the same address? | `permit_type`, `street_address` (searched across the full municipal file, any date) | Yes: go to Q7. No: unclear, needs a location check. | -->
-<!-- | Q7 | Does the address gain more units than the demolition removed? This is an address-level test of the net change in units: `units_created_at_address` minus the units lost on the demolition permit. It is done at the address rather than the permit because a city may split one project across several permits (e.g., a new house plus a separate laneway-suite permit, or a semi pair on two permits). Toronto (`DWELLING_UNITS_LOST`) and Kitchener (`Units Lost`) record units lost on demolition permits; Mississauga does not, so we assume one unit was lost. We also assume at least one unit was lost everywhere, and take the largest value at the address so that revisions of the same demolition are not double counted. | `units_created_at_address`, `units_lost_at_address` (from the demolition permits at the same `street_address`) | Net gain above 0: densification (teardown replaced by more units). Net gain of 0 or less: replacement with no net gain in units. | -->
-<!-- | Q8 | What kind of work? (Hamilton) | `permit_type` (Hamilton's `WORKCLASS`), `structure_type` (Hamilton's `PERMITCLAS`) | Conversions (Convert Single to Multiple, Convert Multiple to Multiple, Convert NR to Res.): densification (units added by converting an existing building). New Construction of a residential building (Single Family Dwelling or a multi-unit class): go to Q9. Anything else, including non-residential new construction: no evidence of new units. | -->
-<!-- | Q9 | Is there a demolition permit at the same address? (Hamilton) | `permit_type` (Full Demolition, Demolish Sgle. Fam., Demolish Multiple Family, Demolition Control; partial, accessory and non-residential demolitions are left out), `street_address` | Yes: go to Q10. No: unclear, needs a location check. | -->
-<!-- | Q10 | Does the new building hold more than one unit? (Hamilton) | `structure_type` (Hamilton's `PERMITCLAS`) | Yes: densification (teardown replaced by more units). Single Family Dwelling: one-for-one replacement. | -->
-<!-- ::: -->
-<!-- The next table lists, for each city, the specific `structure_type` and `permit_type` values that count as a "yes" at Q3–Q6. -->
-<!-- | Decision | Toronto | Mississauga | Kitchener | -->
-<!-- |------------------|------------------|------------------|------------------| -->
-<!-- | Multi-unit or added-suite `structure_type` | 2 Unit - Detached / Semi-detached / Townhouse; 3+ Unit - Detached / Semi-detached / Townhouse; Laneway / Rear Yard Suite; Converted House; Duplex; Triplex/Semi-Detached; Multiple Unit Building; Apartment Building | DUPLEX, 3, 4, 5 0R 6PLEX; APARTMENT (\> 6 UNITS) | Duplex Dwelling (2 dwelling units); Duplex Dwelling - Condo; Semi-Duplex Dwelling; Rowhouse Duplex; Garden Suite; Apartment | -->
-<!-- | `permit_type` alters or adds to an existing building | Small Residential Projects; Building Additions/Alterations | ALTERATION TO EXISTING BLDG; ADDITION AND ALTERATION; ADDITION TO EXISTING BLDG | none (every unit-creating permit is Residential Building (House) or (Multi)) | -->
-<!-- | New construction `permit_type` | New Houses; New Building; Residential Building Permit | NEW BUILDING | Residential Building (House); Residential Building (Multi) | -->
-<!-- | Demolition `permit_type` | Demolition Folder (DM) | DEMOLITION | Residential Demolition | -->
-<!-- ## Diagnostic: Sample of Mild Densification Projects -->
-<!-- This applies the flow chart above to each completed permit, then draws a random sample of 10 projects (addresses) per municipality that end in one of the three DENSIFICATION boxes. Every permit at a sampled address that counts as densification is shown, with the branch of the flow chart it came through. -->
-<!-- ```{r} -->
-<!-- #| label: classify-densification -->
-<!-- multi_unit_structures<-c( -->
-<!--   # Toronto -->
-<!--   "2 Unit - Detached", "2 Unit - Semi-detached", "2 Unit - Townhouse", -->
-<!--   "3+ Unit - Detached", "3+ Unit - Semi-detached", "3+ Unit - Townhouse", -->
-<!--   "Laneway / Rear Yard Suite", "Converted House", "Duplex", "Triplex/Semi-Detached", -->
-<!--   "Multiple Unit Building", "Apartment Building", -->
-<!--   # Mississauga -->
-<!--   "DUPLEX, 3, 4, 5 0R 6PLEX", "APARTMENT (> 6 UNITS)", -->
-<!--   # Kitchener -->
-<!--   "Duplex Dwelling (2 dwelling units)", "Duplex Dwelling - Condo", "Semi-Duplex Dwelling", -->
-<!--   "Rowhouse Duplex", "Garden Suite", "Apartment") -->
-<!-- alteration_permits<-c( -->
-<!--   # Toronto -->
-<!--   "Small Residential Projects", "Building Additions/Alterations", -->
-<!--   # Mississauga -->
-<!--   "ALTERATION TO EXISTING BLDG", "ADDITION AND ALTERATION", "ADDITION TO EXISTING BLDG") -->
-<!-- # demolition_permits is defined in the units-per-address-variable chunk -->
-<!-- # Hamilton (Q8 to Q10): permit_type is WORKCLASS and structure_type is PERMITCLAS -->
-<!-- hamilton_conversions<-c("Convert Single to Multiple", "Convert Multiple to Multiple", "Convert NR to Res.") -->
-<!-- # Demolitions that remove a whole building (partial, accessory and -->
-<!-- # non-residential demolitions are left out) -->
-<!-- hamilton_demolition_permits<-c("Full Demolition", "Demolish Sgle. Fam.", "Demolish Multiple Family", "Demolition Control") -->
-<!-- hamilton_multi_unit_structures<-c("Two Family Dwelling", "Three Family Dwelling", "Semi-Detached Dwelling", -->
-<!--                                   "Townhouses", "Townhouse", "Row Dwelling", "Multiple Dwelling", "Apartments") -->
-<!-- # Addresses with a demolition permit at any date in the full municipal file, -->
-<!-- # with the number of units the demolition removed. Toronto and Kitchener record -->
-<!-- # units lost on demolition permits; Mississauga and Hamilton do not. We assume -->
-<!-- # at least one unit was lost, and take the largest value at the address rather -->
-<!-- # than the sum so that revisions of the same demolition permit are not double -->
-<!-- # counted. -->
-<!-- units_lost_variable<-c("Toronto"="dwelling_units_lost", "Kitchener"="units_lost") -->
-<!-- city.list[c("Toronto", "Mississauga", "Kitchener", "Hamilton")] |> -->
-<!--   imap(\(x, city) { -->
-<!--     lost_values<-if (city %in% names(units_lost_variable)) as.numeric(x[[units_lost_variable[[city]]]]) else NA_real_ -->
-<!--     x |> -->
-<!--       mutate(units_lost=lost_values) |> -->
-<!--       filter(permit_type %in% c(demolition_permits, hamilton_demolition_permits)) |> -->
-<!--       group_by(street_address) |> -->
-<!--       summarize(units_lost_at_address=max(c(1, units_lost), na.rm=TRUE)) -->
-<!--   }) |> -->
-<!--   bind_rows(.id="municipality") |> -->
-<!--   mutate(demolition_at_address=TRUE)->demolition_addresses -->
-<!-- completed |> -->
-<!--   left_join(demolition_addresses, by=c("municipality", "street_address")) |> -->
-<!--   mutate(demolition_at_address=coalesce(demolition_at_address, FALSE), -->
-<!--          # Net change in units at the address (used for Q7) -->
-<!--          net_units_at_address=units_created_at_address-units_lost_at_address, -->
-<!--          densification=case_when( -->
-<!--            # Hamilton branch (Q8 to Q10); Hamilton does not record units created -->
-<!--            municipality=="Hamilton" & permit_type %in% hamilton_conversions ~ "DENSIFICATION: units added by converting an existing building", -->
-<!--            municipality=="Hamilton" & permit_type=="New Construction" & !structure_type %in% c("Single Family Dwelling", hamilton_multi_unit_structures) ~ "No evidence of new units", -->
-<!--            municipality=="Hamilton" & permit_type=="New Construction" & demolition_at_address & structure_type %in% hamilton_multi_unit_structures ~ "DENSIFICATION: teardown replaced by more units", -->
-<!--            municipality=="Hamilton" & permit_type=="New Construction" & demolition_at_address ~ "Replacement: no net gain", -->
-<!--            municipality=="Hamilton" & permit_type=="New Construction" ~ "Unclear: needs location check", -->
-<!--            municipality=="Hamilton" ~ "No evidence of new units", -->
-<!--            # Toronto, Mississauga and Kitchener (Q2 to Q7) -->
-<!--            units_created_at_address==0 ~ "No new units", -->
-<!--            units_created_at_address>6 ~ "Larger project", -->
-<!--            permit_type %in% demolition_permits | !(dwelling_units_created>0) | is.na(dwelling_units_created) ~ "Supporting permit", -->
-<!--            structure_type %in% multi_unit_structures ~ "DENSIFICATION: multi-unit or added-suite structure", -->
-<!--            permit_type %in% alteration_permits ~ "DENSIFICATION: unit added to existing dwelling", -->
-<!--            demolition_at_address & net_units_at_address>0 ~ "DENSIFICATION: teardown replaced by more units", -->
-<!--            demolition_at_address ~ "Replacement: no net gain", -->
-<!--            TRUE ~ "Unclear: needs location check"))->completed -->
-<!-- completed |> -->
-<!--   count(municipality, densification) |> -->
-<!--   knitr::kable() -->
-<!-- ``` -->
-<!-- ::: {.column-page style="font-size: 75%;"} -->
-<!-- ```{r} -->
-<!-- #| label: sample-densification-projects -->
-<!-- set.seed(1) -->
-<!-- completed |> -->
-<!--   filter(str_detect(densification, "^DENSIFICATION")) |> -->
-<!--   distinct(municipality, street_address) |> -->
-<!--   group_by(municipality) |> -->
-<!--   slice_sample(n=10) |> -->
-<!--   ungroup()->densification_sample -->
-<!-- completed |> -->
-<!--   filter(str_detect(densification, "^DENSIFICATION")) |> -->
-<!--   semi_join(densification_sample, by=c("municipality", "street_address")) |> -->
-<!--   arrange(municipality, street_address, completed_date) |> -->
-<!--   # Every row here is densification, so drop the prefix and keep only the branch -->
-<!--   mutate(densification=str_remove(densification, "^DENSIFICATION: ")) |> -->
-<!--   select(City=municipality, Address=street_address, Completed=completed_date, -->
-<!--          `Permit type`=permit_type, Structure=structure_type, -->
-<!--          Units=dwelling_units_created, `Units at address`=units_created_at_address, -->
-<!--          Branch=densification) |> -->
-<!--   knitr::kable() -->
-<!-- ``` -->
-<!-- ::: -->
-<!-- ## Maps of Densification Projects -->
-<!-- These maps show every densification project (address) in Toronto, Mississauga and Kitchener. Mississauga and Kitchener permits come with their own point locations. Toronto permits do not, so they are matched to the City of Toronto address points by street address. Hamilton is left out for now because its permit shapefile has no locations. -->
-<!-- ```{r} -->
-<!-- #| label: import-toronto-address-points -->
-<!-- #| cache: true -->
-<!-- # Download Toronto's address points straight from Toronto Open Data -->
-<!-- # (https://open.toronto.ca/dataset/address-points-municipal-toronto-one-address-repository/). -->
-<!-- # Only the full address and the point are requested, which keeps the download to ~50 MB. -->
-<!-- # The geometry column is GeoJSON text, e.g. {"type": "Point", "coordinates": [-79.5, 43.6]} -->
-<!-- toronto_address_url<-"https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/0b3756af-9caf-4f0f-ac28-9c6617adede4?fields=ADDRESS_FULL,geometry&format=csv" -->
-<!-- toronto_addresses<-read_csv(toronto_address_url, col_types="cc") |> -->
-<!--   mutate(lon=as.numeric(str_extract(geometry, "(?<=\\[)-?[0-9.]+")), -->
-<!--          lat=as.numeric(str_extract(geometry, "-?[0-9.]+(?=\\])"))) |> -->
-<!--   filter(!is.na(lon), !is.na(lat)) |> -->
-<!--   select(-geometry) |> -->
-<!--   st_as_sf(coords=c("lon", "lat"), crs=4326) |> -->
-<!--   mutate(street_address=str_to_upper(str_squish(ADDRESS_FULL))) |> -->
-<!--   distinct(street_address, .keep_all=TRUE) |> -->
-<!--   select(street_address) -->
-<!-- ``` -->
-<!-- ```{r} -->
-<!-- #| label: map-densification -->
-<!-- #| eval: !expr nzchar(Sys.getenv("CM_API_KEY")) -->
-<!-- #| fig-width: 11 -->
-<!-- #| fig-height: 5 -->
-<!-- library(patchwork) -->
-<!-- library(cancensus) -->
-<!-- map_cities<-c("Toronto", "Mississauga", "Kitchener") -->
-<!-- # One point per project (address). An address with permits on more than one -->
-<!-- # densification branch is shown under the first branch in this order. -->
-<!-- branch_order<-c("teardown replaced by more units", "multi-unit or added-suite structure", "unit added to existing dwelling") -->
-<!-- completed |> -->
-<!--   filter(municipality %in% map_cities, str_detect(densification, "^DENSIFICATION")) |> -->
-<!--   mutate(branch=factor(str_remove(densification, "^DENSIFICATION: "), levels=branch_order)) |> -->
-<!--   arrange(municipality, street_address, branch) |> -->
-<!--   distinct(municipality, street_address, .keep_all=TRUE) |> -->
-<!--   select(municipality, street_address, branch)->densification_projects -->
-<!-- # Toronto: match to the address points. Permits write address ranges -->
-<!-- # ("1553-1557 BLOOR ST W"), letter suffixes with a space ("718 R OSSINGTON AVE") -->
-<!-- # and split "MC" names ("MC CAUL"); the address points use "1553", "718R" and "MCCAUL" -->
-<!-- densification_projects |> -->
-<!--   filter(municipality=="Toronto") |> -->
-<!--   mutate(match_address=street_address |> -->
-<!--            str_replace("^(\\d+)-\\d+ ", "\\1 ") |> -->
-<!--            str_replace("^(\\d+) ([A-Z]) ", "\\1\\2 ") |> -->
-<!--            str_replace(" MC ", " MC")) |> -->
-<!--   inner_join(toronto_addresses, by=c("match_address"="street_address")) |> -->
-<!--   st_as_sf() |> -->
-<!--   select(municipality, street_address, branch)->toronto_points -->
-<!-- # Mississauga and Kitchener: one point per address from the permit shapefiles -->
-<!-- mississauga_sf |> -->
-<!--   distinct(ADDRESS, .keep_all=TRUE) |> -->
-<!--   inner_join(filter(densification_projects, municipality=="Mississauga"), by=c("ADDRESS"="street_address")) |> -->
-<!--   select(municipality, street_address=ADDRESS, branch)->mississauga_points -->
-<!-- kitchener_sf |> -->
-<!--   distinct(FOLDERNAME, .keep_all=TRUE) |> -->
-<!--   inner_join(filter(densification_projects, municipality=="Kitchener"), by=c("FOLDERNAME"="street_address")) |> -->
-<!--   select(municipality, street_address=FOLDERNAME, branch)->kitchener_points -->
-<!-- list(toronto_points, mississauga_points, kitchener_points) |> -->
-<!--   map(\(x) { -->
-<!--     x<-st_transform(x, 4326) -->
-<!--     st_geometry(x)<-"geometry" -->
-<!--     x -->
-<!--   }) |> -->
-<!--   bind_rows()->project_points -->
-<!-- # How many projects could be placed on the map -->
-<!-- densification_projects |> -->
-<!--   count(municipality, name="projects") |> -->
-<!--   left_join(project_points |> st_drop_geometry() |> count(municipality, name="mapped"), by="municipality") |> -->
-<!--   knitr::kable() -->
-<!-- # City boundaries from the 2021 census -->
-<!-- set_cancensus_cache_path(here("Data/cancensus_cache_statscan_data")) -->
-<!-- get_census(dataset="CA21", regions=list(CSD=c("3520005", "3521005", "3530013")), -->
-<!--            level="CSD", geo_format="sf", quiet=TRUE) |> -->
-<!--   mutate(municipality=recode(GeoUID, "3520005"="Toronto", "3521005"="Mississauga", "3530013"="Kitchener"))->city_boundaries -->
-<!-- branch_colours<-c("teardown replaced by more units"="#eb6834", -->
-<!--                   "multi-unit or added-suite structure"="#2a78d6", -->
-<!--                   "unit added to existing dwelling"="#1baf7a") -->
-<!-- map_city<-function(city, show_legend=FALSE) { -->
-<!--   points<-filter(project_points, municipality==city) -->
-<!--   ggplot()+ -->
-<!--     geom_sf(data=filter(city_boundaries, municipality==city), fill="grey96", colour="grey60", linewidth=0.3)+ -->
-<!--     geom_sf(data=points, aes(colour=branch), size=0.6, alpha=0.8, show.legend=show_legend)+ -->
-<!--     scale_colour_manual(values=branch_colours, drop=FALSE)+ -->
-<!--     guides(colour=guide_legend(override.aes=list(size=3, alpha=1)))+ -->
-<!--     labs(title=paste0(city, " (", scales::comma(nrow(points)), " projects)"), colour=NULL)+ -->
-<!--     theme_void() -->
-<!-- } -->
-<!-- # The legend is drawn once, from the Toronto map, and placed under all three -->
-<!-- wrap_plots(map(map_cities, \(city) map_city(city, show_legend=city=="Toronto")), nrow=1)+ -->
-<!--   plot_layout(guides="collect")& -->
-<!--   theme(legend.position="bottom") -->
-<!-- ``` -->
-<!-- ## Filtering Respondents -->
-<!-- We restrict the analysis to respondents living in dissemination areas (DAs) with no dwellings in apartment buildings of five or more storeys, using 2021 Census DA data. Our interest is in how residents of low-density neighbourhoods respond to densification, since they are the main source of local opposition to new housing supply. Residents of areas that already contain mid- and high-rise buildings live with a fundamentally different baseline: a small infill project or a proposed mid-rise building is a marginal change to their surroundings, not a change in neighbourhood character. These residents are also likely to differ systematically from low-density residents in tenure, age and housing preferences, partly because they chose to live in denser areas. Restricting the sample to low-density DAs keeps both our measure of exposure to nearby densification and our experimental treatments meaningful for the respondents analyzed, at some cost to generalizability. -->
-<!-- ```{r} -->
-<!-- cities <- c("Toronto", "Ottawa", "Mississauga", "Kitchener", -->
-<!--             "St. Catharines", "Hamilton", "Burlington") -->
-<!-- on22 %>% -->
-<!--   filter(CSDNAME2021 %in% cities) %>% -->
-<!--   ggplot(aes(x = apartment_in_building_plus_5_pct_da)) + -->
-<!--   geom_histogram(bins = 30) + -->
-<!--   scale_x_continuous(labels = scales::percent) + -->
-<!--   facet_wrap(~ CSDNAME2021, scales = "free_y", axes = "all_x") + -->
-<!--   labs(x = "Percentage of 5+ storey buildings in DA", -->
-<!--        y = "Respondents") -->
-<!-- ``` -->
-<!-- ```{r} -->
-<!-- #| label: tower-share-binned -->
-<!-- #| fig-width: 10 -->
-<!-- #| fig-height: 7 -->
-<!-- # Same data grouped into 10-point bins: [0%, 10%), [10%, 20%), ..., [90%, 100%] -->
-<!-- on22 %>% -->
-<!--   filter(CSDNAME2021 %in% cities, !is.na(apartment_in_building_plus_5_pct_da)) %>% -->
-<!--   mutate(tower_share_bin = cut(apartment_in_building_plus_5_pct_da, -->
-<!--                                breaks = seq(0, 1, by = 0.1), -->
-<!--                                labels = paste0(seq(0, 90, by = 10), "-", seq(10, 100, by = 10), "%"), -->
-<!--                                right = FALSE, include.lowest = TRUE)) %>% -->
-<!--   ggplot(aes(x = tower_share_bin)) + -->
-<!--   geom_bar() + -->
-<!--   scale_x_discrete(drop = FALSE) + -->
-<!--   facet_wrap(~ CSDNAME2021, scales = "free_y", axes = "all_x") + -->
-<!--   labs(x = "Percentage of dwellings in 5+ storey buildings in DA", -->
-<!--        y = "Respondents") + -->
-<!--   theme(axis.text.x = element_text(angle = 45, hjust = 1)) -->
-<!-- ``` -->
-<!-- Grouping the same measure into ten-point bins shows that respondents' neighbourhoods are sharply divided rather than spread evenly across the range. Of the 820 respondents in the seven cities with census data for their DA, 54% live in a DA where less than 10% of dwellings are in buildings of five or more storeys, and most of these (420 respondents, or 51% of the total) live in a DA with no such dwellings at all. At the other end, 19% live in a DA where 90% or more of dwellings are in 5+ storey buildings, which typically means the DA consists largely of one or more apartment towers. Relatively few respondents fall in between. Toronto is the clear exception to the low-density pattern: only 39% of Toronto respondents live in a DA with no 5+ storey dwellings, and 29% live in a DA that is at least 90% towers. In the other six cities, between 60% (Hamilton) and 89% (Burlington) of respondents live in DAs with no 5+ storey dwellings. Because the filter keeps only respondents in DAs with no 5+ storey dwellings, it removes a much larger share of the Toronto sample than of the other cities. A further 51 respondents in these cities could not be placed in a bin because their DA has no tower-share value. -->
-</section>
-<section id="structure-type-explained" class="level2">
-<h2 class="anchored" data-anchor-id="structure-type-explained">Structure Type Explained</h2>
-<p>The BLG TYPE variable in the City of Ottawa’s building permit data identifies the type of structure each permit applies to. It covers residential buildings (single-detached houses, semi-detached houses, duplexes, coach houses, rowhouses, stacked rowhouses and apartment buildings), non-residential buildings (retail, office, commercial, industrial, institutional, mixed-use and farm buildings) and a few other categories, including accessory structures such as detached garages and sheds, and demolitions.</p>
-<p>The STRUCTURE_TYPE variable in the City of Toronto’s cleared building permit data identifies the type of building a permit applies to. Toronto’s variable is highly detailed, with 187 distinct categories. They range from residential forms (single-family dwellings that are detached, semi-detached or townhouses; two-unit and three-plus-unit houses; laneway and rear-yard suites; stacked townhouses; multiple-unit buildings; and apartment buildings) to a long list of specific non-residential uses such as offices, retail stores, restaurants, schools, hospitals, warehouses and transit stations.</p>
-<p>The BLDG_TYPE variable in the City of Mississauga’s building permit data identifies the type of building each permit applies to. It uses a short, standardized list of 27 categories, covering residential buildings (detached and semi-detached dwellings, row dwellings, condominium and street townhouses, duplexes through sixplexes, and apartment buildings of more than six units), commercial and industrial buildings (split into single-user and multi-user retail, office and industrial buildings), and public and institutional buildings such as schools, churches and government facilities.</p>
-<p>The PERMITCLAS (permit class) variable in the City of Hamilton’s building and demolition permit data identifies the type of building or structure each permit applies to. It is a detailed classification with 139 categories. Residential types are defined mostly by the number of households (single-family, two-family and three-family dwellings, semi-detached dwellings, townhouses, multiple dwellings and apartments), alongside a long list of specific non-residential uses such as stores, offices, restaurants, warehouses, schools and hospitals.</p>
-<p>The Sub Work Type variable in the City of Kitchener’s building permit data describes the specific type of building or structure each permit covers. It has 154 categories. Unlike a pure building-type field, it mixes types of dwelling (single detached, semi-detached, duplex, rowhouse and apartment, often split into condo and non-condo versions) with the specific item being built or installed, such as decks, swimming pools, sheds, garages, signs and plumbing systems.</p>
-<p>The City of St.&nbsp;Catharines’ building permit data do not include a variable that identifies the type of building. The closest equivalent is FOLDERDESC, which records the broad category of each permit. Its 14 categories largely follow the Ontario Building Code’s major occupancy groups (residential, assembly, mercantile, business and personal services, industrial and institutional), plus permit types such as plumbing, signs, secondary buildings and temporary structures.</p>
-<p>The SUBDESC variable in the City of Burlington’s building permit data identifies the type of building or structure each permit applies to. It has 64 categories, covering residential forms (single detached and semi-detached dwellings, row and stacked townhouses, fourplexes, apartments and accessory dwelling units), commercial, industrial and institutional buildings, and accessory structures such as decks, garages and tents.</p>
-</section>
-<section id="conclusion-and-concerns" class="level2">
-<h2 class="anchored" data-anchor-id="conclusion-and-concerns">Conclusion and concerns</h2>
-<p>Mostly this works quite well. However, the Hamilton data might be concerning because it does not actually count the number of units created. The category of <code>Convert multiple to multiple</code> might actually include large-scale projects.</p>
 </section>
 
 </main>
