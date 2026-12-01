@@ -5,6 +5,24 @@ files. It was built in a November–December 2026 session that also added planni
 for other cities and a power analysis. This file explains what is here, where it came from, what can go wrong,
 and how it fits the wider project, so you don't have to rediscover it.
 
+## ⚠️ `guelph_building_permits.csv` is sensitive: it cannot be recreated right now
+
+This file is the complete November 27, 2026 download of Guelph's permit table (105,831 permits, 104,399 with
+descriptions). Since then the city has reworked the layer. It no longer returns `Description`, count and
+geojson queries fail, and json queries fail intermittently (see Sources). **A fresh download today would lose
+the descriptions and may be incomplete.** Until the city's layer is fixed, treat this file as the only copy:
+
+- **Don't re-run the permits section** of `R_Scripts/2.1_import_guelph_data.R`. It would overwrite this file
+  with a version without descriptions. The other three Guelph layers are fine to re-download.
+- **Don't open and re-save it in Excel or similar.** That happened once (November 29, 2026): dates were
+  rewritten as two-digit years (`05-Feb-93`), which can't be read back for permits that go back to 1931, and
+  the downstream linking broke.
+- **Don't change or delete it** without keeping the original. It is committed (in Git LFS) on branch
+  `import-building-permits-guelph`, commit `723dee1`. To restore it from the repository root:
+  `git show 723dee1:Data/Building_permit_data/Guelph/guelph_building_permits.csv | git lfs smudge > Data/Building_permit_data/Guelph/guelph_building_permits.csv`
+- **Check the expected format:** 105,831 rows, unique `OBJECTID_1`, ISO dates (`1993-02-05`), and
+  `DATEISSUED` from 1931-09-23 to 2026-11-26.
+
 ## Why this data exists
 
 The project tests whether living near proposed density changes housing attitudes in the OPES 2022 survey
@@ -24,7 +42,7 @@ Read that before changing anything downstream.
 
 | File | Rows | What it is | Made by |
 |---|---:|---|---|
-| `guelph_building_permits.csv` | ~106k | Every permit in the city's permit table, 1930s to present | `R_Scripts/2.1_import_guelph_data.R` |
+| `guelph_building_permits.csv` | 105,831 | Every permit in the city's permit table, 1931 to Nov 26, 2026. **Sensitive: cannot be recreated (see above)** | November 27, 2026 download; `R_Scripts/2.1_import_guelph_data.R` |
 | `guelph_development_applications.csv` | 296 | Site plans, pre-consultations, OPA/ZBA; has `INDATE` (received) | same |
 | `guelph_active_development_map.csv` | 23 | Only the OPA/ZBA/subdivision files open now | same |
 | `guelph_committee_of_adjustment.csv` | 992 | Minor variances and consents since 2016; `INDATE`, `FINALDATE` | same |
