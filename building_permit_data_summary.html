@@ -1331,7 +1331,7 @@ Table&nbsp;8: Densification projects by time before the survey
 <p>The project is inside the provincial built boundary of 2006 (sub-section 2a), so it is on land that was already part of the built-up area. Two additions are needed:</p>
 <ul>
 <li><strong>Leave out new subdivisions inside the boundary.</strong> Some land inside the 2006 boundary was vacant and has since been built as a subdivision, such as the former golf course in Markham. A rule is needed to leave these out, for example a cluster of new buildings on the same street or within a short distance of each other. Units added to existing buildings (group 1 in <a href="#tbl-infill-estimate" class="quarto-xref">Table&nbsp;4</a>) and teardowns replaced by more units (group 2) always count.</li>
-<li><strong>Find a line for Ottawa.</strong> Ottawa is outside the Greater Golden Horseshoe, so it has no built boundary. Its 133 respondents can only be kept if an equivalent line is found.</li>
+<li><strong>Find a line for Ottawa.</strong> Ottawa is outside the Greater Golden Horseshoe, so it has no built boundary. Its 133 respondents can only be kept if an equivalent line is found; until then, Ottawa is left out of the exposure measure. Outstanding Issues proposes using Ottawa’s Official Plan transects.</li>
 </ul>
 </section>
 <section id="step-3.-the-project-is-denser-than-the-respondents-neighbourhood" class="level3">
@@ -1387,7 +1387,7 @@ Table&nbsp;9: Ranking of building forms
 </section>
 <section id="step-4.-the-respondent-is-exposed" class="level3">
 <h3 class="anchored" data-anchor-id="step-4.-the-respondent-is-exposed">Step 4. The respondent is exposed</h3>
-<p>A respondent is exposed if a qualifying project is in their own DA. Projects in neighbouring DAs do not count, even when they are close by. The default date is the permit’s issue date, which keeps Ottawa, Markham, Vaughan and St.&nbsp;Catharines in and matches the idea that neighbours react when a project is first proposed. The completed date can be used as a check in the four cities that record it. The default window is January 2021 to April 2022, the window used throughout this document (Decision 4).</p>
+<p>A respondent is exposed if a qualifying project is in their own DA. Projects in neighbouring DAs do not count, even when they are close by. The default date is the permit’s issue date, which keeps Markham, Vaughan, Brampton, Waterloo and St.&nbsp;Catharines in and matches the idea that neighbours react when a project is first proposed. The completed date can be used as a check in the five cities that record it. The default window is January 2021 to April 2022, the window used throughout this document (Decision 4).</p>
 <p>The result is a set of variables for each respondent:</p>
 <ul>
 <li><strong>Exposed:</strong> at least one qualifying project in their DA.</li>
@@ -1438,7 +1438,7 @@ Table&nbsp;10: What each city’s permits can provide for the proposal
 <td>Ottawa</td>
 <td style="text-align: right;">133</td>
 <td>Recorded</td>
-<td style="text-align: center;">No</td>
+<td style="text-align: center;">No (left out for now)</td>
 <td><code>BLG TYPE</code></td>
 <td>Postal code</td>
 <td>Issued</td>
@@ -1537,7 +1537,7 @@ Table&nbsp;10: What each city’s permits can provide for the proposal
 <li><strong>Low-rise or tower.</strong> Most cities do not record a building’s height. Toronto’s “Apartment Building”, Mississauga’s “APARTMENT (&gt; 6 UNITS)” and Kitchener’s “Apartment” could be under or over five storeys. The number of units may have to stand in for height, which brings back a unit cut-off, but only to tell rank 3 from rank 4.</li>
 <li><strong>The rule for subdivisions inside the boundary</strong> (step 2): how many new buildings, how close together.</li>
 <li><strong>DAs with no dominant form.</strong> Some DAs are split between, say, detached houses and towers. Using the most common form is simplest; using the form of the median dwelling is an alternative.</li>
-<li><strong>Ottawa.</strong> Without a line for Ottawa, step 2 cannot be applied there.</li>
+<li><strong>Ottawa.</strong> Without a line for Ottawa, step 2 cannot be applied there, so Ottawa is left out of the exposure measure for now.</li>
 <li><strong>Respondents who moved in recently.</strong> A respondent who moved in after a project was proposed did not experience it as a change. The survey may not say how long respondents have lived at their address.</li>
 </ul>
 </section>
@@ -1562,7 +1562,7 @@ Table&nbsp;10: What each city’s permits can provide for the proposal
 <li><strong>Step 3:</strong> an apartment building with at least 40 net units is taken as five or more storeys (form 4), and a smaller one as low-rise (form 3). Hamilton and St.&nbsp;Catharines record no units, so their apartment buildings are all form 3. A unit added to an existing building is form 3, whatever the building’s type. Each DA’s form is the form with the largest share of its dwellings in the 2021 census.</li>
 <li><strong>Step 4:</strong> a respondent is exposed if any qualifying project in their own DA has a higher form than the DA’s most common form. Projects in neighbouring DAs do not count.</li>
 </ul>
-<p><a href="#tbl-exposure-pipeline" class="quarto-xref">Table&nbsp;11</a> follows the projects through the steps. Step 2 removes most of the projects in Ottawa (whose new buildings cannot be placed on either side of a boundary), Hamilton, Kitchener, Vaughan and Markham, which are mostly new houses outside the boundary. The last column leaves out new detached houses, which are never denser than a respondent’s DA.</p>
+<p><a href="#tbl-exposure-pipeline" class="quarto-xref">Table&nbsp;11</a> follows the projects through the steps. Ottawa is left out (see Outstanding Issues). Step 2 removes most of the projects in Hamilton, Kitchener, Vaughan, Markham, Cambridge and Waterloo, which are mostly new houses outside the boundary. The last column leaves out new detached houses, which are never denser than a respondent’s DA.</p>
 <div class="cell">
 <div id="tbl-exposure-pipeline" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -1600,14 +1600,6 @@ Table&nbsp;11: Projects at each step of the proposal, by city (permits issued Ja
 <td style="text-align: right;">993</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Ottawa</td>
-<td style="text-align: right;">4,522</td>
-<td style="text-align: right;">380</td>
-<td style="text-align: right;">380</td>
-<td style="text-align: right;">379</td>
-<td style="text-align: right;">379</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;">Mississauga</td>
 <td style="text-align: right;">850</td>
 <td style="text-align: right;">792</td>
@@ -1615,7 +1607,7 @@ Table&nbsp;11: Projects at each step of the proposal, by city (permits issued Ja
 <td style="text-align: right;">791</td>
 <td style="text-align: right;">762</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Hamilton</td>
 <td style="text-align: right;">1,417</td>
 <td style="text-align: right;">457</td>
@@ -1623,7 +1615,7 @@ Table&nbsp;11: Projects at each step of the proposal, by city (permits issued Ja
 <td style="text-align: right;">448</td>
 <td style="text-align: right;">414</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Kitchener</td>
 <td style="text-align: right;">1,558</td>
 <td style="text-align: right;">633</td>
@@ -1631,7 +1623,7 @@ Table&nbsp;11: Projects at each step of the proposal, by city (permits issued Ja
 <td style="text-align: right;">632</td>
 <td style="text-align: right;">617</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">St.&nbsp;Catharines</td>
 <td style="text-align: right;">161</td>
 <td style="text-align: right;">139</td>
@@ -1639,7 +1631,7 @@ Table&nbsp;11: Projects at each step of the proposal, by city (permits issued Ja
 <td style="text-align: right;">139</td>
 <td style="text-align: right;">126</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Vaughan</td>
 <td style="text-align: right;">1,019</td>
 <td style="text-align: right;">120</td>
@@ -1647,7 +1639,7 @@ Table&nbsp;11: Projects at each step of the proposal, by city (permits issued Ja
 <td style="text-align: right;">120</td>
 <td style="text-align: right;">98</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Markham</td>
 <td style="text-align: right;">914</td>
 <td style="text-align: right;">56</td>
@@ -1655,7 +1647,7 @@ Table&nbsp;11: Projects at each step of the proposal, by city (permits issued Ja
 <td style="text-align: right;">55</td>
 <td style="text-align: right;">49</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Brampton</td>
 <td style="text-align: right;">10,272</td>
 <td style="text-align: right;">8,425</td>
@@ -1663,7 +1655,7 @@ Table&nbsp;11: Projects at each step of the proposal, by city (permits issued Ja
 <td style="text-align: right;">8,425</td>
 <td style="text-align: right;">8,421</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Cambridge</td>
 <td style="text-align: right;">288</td>
 <td style="text-align: right;">119</td>
@@ -1671,7 +1663,7 @@ Table&nbsp;11: Projects at each step of the proposal, by city (permits issued Ja
 <td style="text-align: right;">118</td>
 <td style="text-align: right;">107</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Waterloo</td>
 <td style="text-align: right;">309</td>
 <td style="text-align: right;">127</td>
@@ -1721,69 +1713,62 @@ Table&nbsp;12: Building form of the projects that pass steps 1 and 2 and are pla
 <td style="text-align: right;">37</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Ottawa</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">352</td>
-<td style="text-align: right;">9</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;">Mississauga</td>
 <td style="text-align: right;">29</td>
 <td style="text-align: right;">14</td>
 <td style="text-align: right;">732</td>
 <td style="text-align: right;">16</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Hamilton</td>
 <td style="text-align: right;">34</td>
 <td style="text-align: right;">16</td>
 <td style="text-align: right;">398</td>
 <td style="text-align: right;">0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Kitchener</td>
 <td style="text-align: right;">15</td>
 <td style="text-align: right;">50</td>
 <td style="text-align: right;">555</td>
 <td style="text-align: right;">12</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">St.&nbsp;Catharines</td>
 <td style="text-align: right;">13</td>
 <td style="text-align: right;">8</td>
 <td style="text-align: right;">118</td>
 <td style="text-align: right;">0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Vaughan</td>
 <td style="text-align: right;">22</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">90</td>
 <td style="text-align: right;">7</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Markham</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">14</td>
 <td style="text-align: right;">27</td>
 <td style="text-align: right;">8</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Brampton</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">8421</td>
 <td style="text-align: right;">0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Cambridge</td>
 <td style="text-align: right;">11</td>
 <td style="text-align: right;">8</td>
 <td style="text-align: right;">99</td>
 <td style="text-align: right;">0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Waterloo</td>
 <td style="text-align: right;">9</td>
 <td style="text-align: right;">6</td>
@@ -1835,14 +1820,6 @@ Table&nbsp;13: Respondents by the most common building form in their DA
 <td style="text-align: right;">34</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Ottawa</td>
-<td style="text-align: right;">43</td>
-<td style="text-align: right;">42</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">32</td>
-<td style="text-align: right;">4</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;">Mississauga</td>
 <td style="text-align: right;">42</td>
 <td style="text-align: right;">26</td>
@@ -1850,7 +1827,7 @@ Table&nbsp;13: Respondents by the most common building form in their DA
 <td style="text-align: right;">23</td>
 <td style="text-align: right;">7</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Hamilton</td>
 <td style="text-align: right;">35</td>
 <td style="text-align: right;">5</td>
@@ -1858,7 +1835,7 @@ Table&nbsp;13: Respondents by the most common building form in their DA
 <td style="text-align: right;">20</td>
 <td style="text-align: right;">4</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Kitchener</td>
 <td style="text-align: right;">27</td>
 <td style="text-align: right;">3</td>
@@ -1866,7 +1843,7 @@ Table&nbsp;13: Respondents by the most common building form in their DA
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">St.&nbsp;Catharines</td>
 <td style="text-align: right;">13</td>
 <td style="text-align: right;">6</td>
@@ -1874,7 +1851,7 @@ Table&nbsp;13: Respondents by the most common building form in their DA
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Vaughan</td>
 <td style="text-align: right;">29</td>
 <td style="text-align: right;">2</td>
@@ -1882,7 +1859,7 @@ Table&nbsp;13: Respondents by the most common building form in their DA
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">1</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Markham</td>
 <td style="text-align: right;">26</td>
 <td style="text-align: right;">6</td>
@@ -1890,7 +1867,7 @@ Table&nbsp;13: Respondents by the most common building form in their DA
 <td style="text-align: right;">12</td>
 <td style="text-align: right;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Brampton</td>
 <td style="text-align: right;">31</td>
 <td style="text-align: right;">22</td>
@@ -1898,7 +1875,7 @@ Table&nbsp;13: Respondents by the most common building form in their DA
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">7</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Cambridge</td>
 <td style="text-align: right;">14</td>
 <td style="text-align: right;">4</td>
@@ -1906,7 +1883,7 @@ Table&nbsp;13: Respondents by the most common building form in their DA
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Waterloo</td>
 <td style="text-align: right;">12</td>
 <td style="text-align: right;">3</td>
@@ -1955,80 +1932,73 @@ Table&nbsp;14: Respondents exposed to densification, by city
 <td style="text-align: right;">1.0</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Ottawa</td>
-<td style="text-align: right;">129</td>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">14%</td>
-<td style="text-align: right;">1.0</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;">Mississauga</td>
 <td style="text-align: right;">93</td>
 <td style="text-align: right;">37</td>
 <td style="text-align: right;">40%</td>
 <td style="text-align: right;">2.0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Hamilton</td>
 <td style="text-align: right;">65</td>
 <td style="text-align: right;">17</td>
 <td style="text-align: right;">26%</td>
 <td style="text-align: right;">2.0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Kitchener</td>
 <td style="text-align: right;">33</td>
 <td style="text-align: right;">23</td>
 <td style="text-align: right;">70%</td>
 <td style="text-align: right;">3.0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">St.&nbsp;Catharines</td>
 <td style="text-align: right;">27</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">19%</td>
 <td style="text-align: right;">1.0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Vaughan</td>
 <td style="text-align: right;">37</td>
 <td style="text-align: right;">14</td>
 <td style="text-align: right;">38%</td>
 <td style="text-align: right;">1.0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Markham</td>
 <td style="text-align: right;">45</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">11%</td>
 <td style="text-align: right;">1.0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Brampton</td>
 <td style="text-align: right;">70</td>
 <td style="text-align: right;">52</td>
 <td style="text-align: right;">74%</td>
 <td style="text-align: right;">6.0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Cambridge</td>
 <td style="text-align: right;">20</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">20%</td>
 <td style="text-align: right;">2.5</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Waterloo</td>
 <td style="text-align: right;">19</td>
 <td style="text-align: right;">8</td>
 <td style="text-align: right;">42%</td>
 <td style="text-align: right;">1.0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Total</td>
-<td style="text-align: right;">985</td>
-<td style="text-align: right;">228</td>
-<td style="text-align: right;">23%</td>
+<td style="text-align: right;">856</td>
+<td style="text-align: right;">210</td>
+<td style="text-align: right;">25%</td>
 <td style="text-align: right;">2.0</td>
 </tr>
 </tbody>
@@ -2072,29 +2042,29 @@ Table&nbsp;15: Respondents exposed to densification, by the most common form in 
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">1. Detached houses</td>
-<td style="text-align: right;">389</td>
-<td style="text-align: right;">163</td>
-<td style="text-align: right;">42%</td>
+<td style="text-align: right;">346</td>
+<td style="text-align: right;">154</td>
+<td style="text-align: right;">45%</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">159</td>
+<td style="text-align: right;">150</td>
 <td style="text-align: right;">2</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2. Semi and row houses</td>
-<td style="text-align: right;">161</td>
-<td style="text-align: right;">63</td>
-<td style="text-align: right;">39%</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">63</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">45%</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">54</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3. Duplexes and low-rise apartments</td>
-<td style="text-align: right;">91</td>
+<td style="text-align: right;">79</td>
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">2%</td>
+<td style="text-align: right;">3%</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">0</td>
@@ -2102,7 +2072,7 @@ Table&nbsp;15: Respondents exposed to densification, by the most common form in 
 </tr>
 <tr class="even">
 <td style="text-align: left;">4. Apartments of five or more storeys</td>
-<td style="text-align: right;">344</td>
+<td style="text-align: right;">312</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0%</td>
 <td style="text-align: right;">NA</td>
@@ -2143,33 +2113,33 @@ Table&nbsp;16: Share of respondents exposed under different choices
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Baseline (issue date)</td>
-<td style="text-align: right;">23%</td>
-<td style="text-align: right;">41%</td>
-<td style="text-align: right;">228</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">45%</td>
+<td style="text-align: right;">210</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Keep new houses and townhouses on busy streets inside the boundary</td>
-<td style="text-align: right;">23%</td>
-<td style="text-align: right;">41%</td>
-<td style="text-align: right;">228</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">45%</td>
+<td style="text-align: right;">210</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Leave out units added to existing buildings (group 1)</td>
 <td style="text-align: right;">2%</td>
 <td style="text-align: right;">3%</td>
-<td style="text-align: right;">17</td>
+<td style="text-align: right;">16</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Apartment buildings of 20 or more units count as five or more storeys</td>
-<td style="text-align: right;">23%</td>
-<td style="text-align: right;">41%</td>
-<td style="text-align: right;">228</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">45%</td>
+<td style="text-align: right;">210</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Apartment buildings of 80 or more units count as five or more storeys</td>
-<td style="text-align: right;">23%</td>
-<td style="text-align: right;">41%</td>
-<td style="text-align: right;">228</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">45%</td>
+<td style="text-align: right;">210</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Baseline, completed-date cities only</td>
@@ -2192,15 +2162,15 @@ Table&nbsp;16: Share of respondents exposed under different choices
 </div>
 <p>What the diagnostics say:</p>
 <ul>
-<li><strong>Fewer than half of respondents in neighbourhoods of houses are exposed.</strong> 41% of respondents in DAs of houses (forms 1 and 2) have at least one qualifying project in their own DA. Most exposed respondents have only one or two projects.</li>
-<li><strong>Almost all of the exposure comes from units added to existing houses.</strong> Leaving them out lowers the share exposed in DAs of houses to 3%, or 17 respondents in all. Whether a basement apartment down the street is the kind of change the survey is about is a substantive choice, not a technical one, and on this measure it decides almost everything.</li>
+<li><strong>Fewer than half of respondents in neighbourhoods of houses are exposed.</strong> 45% of respondents in DAs of houses (forms 1 and 2) have at least one qualifying project in their own DA. Most exposed respondents have only one or two projects.</li>
+<li><strong>Almost all of the exposure comes from units added to existing houses.</strong> Leaving them out lowers the share exposed in DAs of houses to 3%, or 16 respondents in all. Whether a basement apartment down the street is the kind of change the survey is about is a substantive choice, not a technical one, and on this measure it decides almost everything.</li>
 <li><strong>Respondents in DAs of towers can never be exposed,</strong> because no form is above 4. This is what the rule intends (another tower adds nothing new), but it means more than a third of respondents, most of them in Toronto, have no variation in exposure at all.</li>
 <li><strong>The provisional choices barely matter.</strong> The street rule for subdivisions inside the boundary and the size at which an apartment building counts as five or more storeys leave the number exposed unchanged or nearly so. The completed date gives a similar share to the issue date in the five cities that record it.</li>
 </ul>
 <p>Caveats:</p>
 <ul>
 <li><strong>A DA is small.</strong> A project across the street from a respondent may be in the next DA, and it does not count, so respondents who live near the edge of their DA are less likely to be counted as exposed.</li>
-<li><strong>Ottawa’s exposure is understated,</strong> because only its units added to existing buildings and its teardowns pass step 2.</li>
+<li><strong>Ottawa is left out for now.</strong> Without a built boundary, only its units added to existing buildings and its teardowns would pass step 2, so respondents living next to new infill would be wrongly counted as unexposed. Outstanding Issues proposes a fix.</li>
 <li><strong>The completed date uses Toronto’s closed permits,</strong> including those cancelled or never built.</li>
 </ul>
 </section>
@@ -2336,6 +2306,90 @@ Table&nbsp;17: Building permits issued and completed, January 2021 to April 2022
 <li><strong>Brampton, Cambridge and Waterloo:</strong> each City publishes its permits on an open ArcGIS service, downloaded in full by <code>R_Scripts/2.1_download_arcgis_permits.R</code>. Brampton’s units created count each new house or townhouse and each second unit; its apartment buildings record no units. Cambridge’s file has one row per lot and revision, so it is reduced to one row per permit, and Cambridge is the only one of the three with a completed date.</li>
 <li><strong>Issued is not built:</strong> some issued permits are later cancelled or never completed, so counts based on issue date overstate the work that actually happened on the ground.</li>
 </ul>
+</section>
+<section id="outstanding-issues" class="level2">
+<h2 class="anchored" data-anchor-id="outstanding-issues">Outstanding Issues</h2>
+<section id="ottawa-has-no-built-boundary" class="level3">
+<h3 class="anchored" data-anchor-id="ottawa-has-no-built-boundary">Ottawa has no built boundary</h3>
+<p><strong>The problem.</strong> Step 2 of the proposal decides whether a new building is in an established neighbourhood by using the provincial built boundary. Ottawa is outside the Greater Golden Horseshoe, so it has no built boundary. As a result, Ottawa permits count as densification only if they add a unit to an existing building (321 addresses by issue date) or replace a demolished building with more units (59). Every new building with no demolition at the address (4,142 addresses) is marked “location unknown” and left out. This drops genuine infill along with the new subdivisions, including new houses on vacant lots in older neighbourhoods and downtown apartment buildings such as those at 317 Lett Street and 159 Parkdale Avenue. Under this rule, only 18 of Ottawa’s 129 respondents with census data for their DA would be exposed, almost all of them through secondary units, and some respondents living next to new infill would be wrongly counted as unexposed. <strong>Ottawa is therefore left out of the exposure measure for now.</strong></p>
+<p><strong>A proposed solution: Ottawa’s Official Plan transects.</strong> Ottawa’s Official Plan divides the city into six policy areas, or transects, and the City publishes them as open data (“Transect Policy Areas”, <a href="https://open.ottawa.ca/datasets/ottawa::transect-policy-areas">open.ottawa.ca</a>, updated October 2026; service: <code>https://maps.ottawa.ca/arcgis/rest/services/Planning/MapServer/279</code>). The layer covers the whole city:</p>
+<div id="tbl-ottawa-transects" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ottawa-transects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;18: Ottawa’s Official Plan transects and their proposed treatment
+</figcaption>
+<div aria-describedby="tbl-ottawa-transects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Transect</th>
+<th>What it is</th>
+<th style="text-align: right;">Area</th>
+<th>Proposed treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Downtown Core</td>
+<td>The city centre</td>
+<td style="text-align: right;">25 km²</td>
+<td>Established: a new building counts as densification</td>
+</tr>
+<tr class="even">
+<td>Inner Urban</td>
+<td>Older neighbourhoods around downtown</td>
+<td style="text-align: right;">134 km²</td>
+<td>Established: a new building counts as densification</td>
+</tr>
+<tr class="odd">
+<td>Outer Urban</td>
+<td>Postwar suburbs inside the Greenbelt</td>
+<td style="text-align: right;">277 km²</td>
+<td>Established: a new building counts as densification</td>
+</tr>
+<tr class="even">
+<td>Suburban</td>
+<td>Kanata, Barrhaven, Orléans and other areas beyond the Greenbelt</td>
+<td style="text-align: right;">434 km²</td>
+<td>Edge of the city: a new building does not count</td>
+</tr>
+<tr class="odd">
+<td>Greenbelt</td>
+<td>The federal Greenbelt</td>
+<td style="text-align: right;">433 km²</td>
+<td>Edge of the city: a new building does not count</td>
+</tr>
+<tr class="even">
+<td>Rural</td>
+<td>Everything outside the urban area</td>
+<td style="text-align: right;">4,545 km²</td>
+<td>Edge of the city: a new building does not count</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The Downtown Core, Inner Urban and Outer Urban transects would play the part of “inside the built boundary”, and the Suburban, Greenbelt and Rural transects the part of “outside”. Units added to existing buildings and teardowns replaced by more units would still count everywhere, as in the other cities. The City also publishes its Urban Boundary as open data, but it is less useful here, because it encloses the new suburbs as well as the established city.</p>
+<p><strong>How it differs from the provincial line:</strong></p>
+<ul>
+<li><strong>It is the current plan, not a snapshot.</strong> The provincial boundary is fixed at what was built up in 2006. The transects are drawn by the Official Plan now in force, so they reflect planning intentions rather than what was built by a given date.</li>
+<li><strong>The Suburban transect mixes old and new.</strong> It contains neighbourhoods built in the 1980s and 1990s as well as brand-new subdivisions. Treating all of it as the edge of the city is stricter than the provincial line: a new house on a vacant lot in an older part of Kanata would not count, although its equivalent in Mississauga would.</li>
+<li><strong>Ottawa and the other cities would not be measured in exactly the same way,</strong> which should be noted wherever results are compared across cities.</li>
+</ul>
+<p><strong>What it would take:</strong></p>
+<ul>
+<li>Download the transect layer.</li>
+<li>Give each Ottawa permit a point. Ottawa’s permits have no coordinates and are placed in a DA only by postal code, so the point would come from the postal code’s location in the PCCF or from the City of Ottawa’s address points.</li>
+<li>Assign each new Ottawa building to its transect and treat it as inside or outside, as in the table above, in sub-section 2a and in step 2 of the proposal.</li>
+</ul>
+</section>
 </section>
 
 </main>

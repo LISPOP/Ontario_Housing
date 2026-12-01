@@ -44,7 +44,7 @@ source(here("R_Scripts/1_data_import.R"))
 on22 |> 
   count(CSDNAME2021) |> 
   arrange(desc(n)) |> 
-  print(n=20)
+  print(n=40)
 
 ```
 
@@ -1135,7 +1135,7 @@ The address has a net gain of at least one unit: units created on all permits at
 The project is inside the provincial built boundary of 2006 (sub-section 2a), so it is on land that was already part of the built-up area. Two additions are needed:
 
 - **Leave out new subdivisions inside the boundary.** Some land inside the 2006 boundary was vacant and has since been built as a subdivision, such as the former golf course in Markham. A rule is needed to leave these out, for example a cluster of new buildings on the same street or within a short distance of each other. Units added to existing buildings (group 1 in @tbl-infill-estimate) and teardowns replaced by more units (group 2) always count.
-- **Find a line for Ottawa.** Ottawa is outside the Greater Golden Horseshoe, so it has no built boundary. Its 133 respondents can only be kept if an equivalent line is found.
+- **Find a line for Ottawa.** Ottawa is outside the Greater Golden Horseshoe, so it has no built boundary. Its 133 respondents can only be kept if an equivalent line is found; until then, Ottawa is left out of the exposure measure. Outstanding Issues proposes using Ottawa's Official Plan transects.
 
 ### Step 3. The project is denser than the respondent's neighbourhood
 
@@ -1156,7 +1156,7 @@ This keeps every respondent in the analysis, not only those in zero-tower DAs, b
 
 ### Step 4. The respondent is exposed
 
-A respondent is exposed if a qualifying project is in their own DA. Projects in neighbouring DAs do not count, even when they are close by. The default date is the permit's issue date, which keeps Ottawa, Markham, Vaughan and St. Catharines in and matches the idea that neighbours react when a project is first proposed. The completed date can be used as a check in the four cities that record it. The default window is January 2021 to April 2022, the window used throughout this document (Decision 4).
+A respondent is exposed if a qualifying project is in their own DA. Projects in neighbouring DAs do not count, even when they are close by. The default date is the permit's issue date, which keeps Markham, Vaughan, Brampton, Waterloo and St. Catharines in and matches the idea that neighbours react when a project is first proposed. The completed date can be used as a check in the five cities that record it. The default window is January 2021 to April 2022, the window used throughout this document (Decision 4).
 
 The result is a set of variables for each respondent:
 
@@ -1169,7 +1169,7 @@ The result is a set of variables for each respondent:
 | City | Respondents | Step 1: net units | Step 2: built boundary | Step 3: building form | Placed by | Dates |
 |------------|-----------:|------------|:----------:|------------|------------|------------|
 | Toronto | 481 | Recorded | Yes | `STRUCTURE_TYPE` | City address points | Issued and completed |
-| Ottawa | 133 | Recorded | No | `BLG TYPE` | Postal code | Issued |
+| Ottawa | 133 | Recorded | No (left out for now) | `BLG TYPE` | Postal code | Issued |
 | Mississauga | 100 | Recorded | Yes | `BLDG_TYPE` | Points in the permit file | Issued and completed |
 | Hamilton | 69 | From categories | Yes | `PERMITCLAS` | City address points | Issued and completed |
 | Markham | 47 | Recorded; teardowns estimated | Yes | `Type of Building` | York Region address points | Issued (month) |
@@ -1189,7 +1189,7 @@ Burlington is left out because its file starts in June 2022, after the survey.
 - **Low-rise or tower.** Most cities do not record a building's height. Toronto's "Apartment Building", Mississauga's "APARTMENT (> 6 UNITS)" and Kitchener's "Apartment" could be under or over five storeys. The number of units may have to stand in for height, which brings back a unit cut-off, but only to tell rank 3 from rank 4.
 - **The rule for subdivisions inside the boundary** (step 2): how many new buildings, how close together.
 - **DAs with no dominant form.** Some DAs are split between, say, detached houses and towers. Using the most common form is simplest; using the form of the median dwelling is an alternative.
-- **Ottawa.** Without a line for Ottawa, step 2 cannot be applied there.
+- **Ottawa.** Without a line for Ottawa, step 2 cannot be applied there, so Ottawa is left out of the exposure measure for now.
 - **Respondents who moved in recently.** A respondent who moved in after a project was proposed did not experience it as a change. The survey may not say how long respondents have lived at their address.
 
 ### Placing permits in DAs
@@ -1574,7 +1574,8 @@ build_projects<-function(date="Issued", tower_units=exposure_tower_units, exclud
                                  !inside ~ FALSE,
                                  exclude_clusters & new_on_street>=3 & form %in% c(1, 2) ~ FALSE,
                                  TRUE ~ TRUE),
-           date_used=date)
+           date_used=date) |>
+    filter(municipality %in% exposure_cities)
 }
 
 # Step 3: the most common form in each DA, from the 2021 census
@@ -1589,7 +1590,9 @@ da_form<-on_statscan_da |>
   select(DA2021, da_form)
 
 # Step 4: the respondent's own DA
-exposure_cities<-c("Toronto", "Ottawa", "Mississauga", "Hamilton", "Kitchener", "St. Catharines", "Vaughan", "Markham", "Brampton", "Cambridge", "Waterloo")
+# Ottawa is left out until its new buildings can be placed inside or outside an established
+# area (see Outstanding Issues)
+exposure_cities<-c("Toronto", "Mississauga", "Hamilton", "Kitchener", "St. Catharines", "Vaughan", "Markham", "Brampton", "Cambridge", "Waterloo")
 exposure_respondents<-on22 |>
   mutate(respondent=row_number(), DA2021=as.numeric(DA2021)) |>
   filter(CSDNAME2021 %in% exposure_cities) |>
@@ -1621,13 +1624,13 @@ This builds a first version of all four steps, for permits issued in the window.
 - **Step 3:** an apartment building with at least `r exposure_tower_units` net units is taken as five or more storeys (form 4), and a smaller one as low-rise (form 3). Hamilton and St. Catharines record no units, so their apartment buildings are all form 3. A unit added to an existing building is form 3, whatever the building's type. Each DA's form is the form with the largest share of its dwellings in the 2021 census.
 - **Step 4:** a respondent is exposed if any qualifying project in their own DA has a higher form than the DA's most common form. Projects in neighbouring DAs do not count.
 
-@tbl-exposure-pipeline follows the projects through the steps. Step 2 removes most of the projects in Ottawa (whose new buildings cannot be placed on either side of a boundary), Hamilton, Kitchener, Vaughan and Markham, which are mostly new houses outside the boundary. The last column leaves out new detached houses, which are never denser than a respondent's DA.
+@tbl-exposure-pipeline follows the projects through the steps. Ottawa is left out (see Outstanding Issues). Step 2 removes most of the projects in Hamilton, Kitchener, Vaughan, Markham, Cambridge and Waterloo, which are mostly new houses outside the boundary. The last column leaves out new detached houses, which are never denser than a respondent's DA.
 
 ```{r}
 #| label: tbl-exposure-pipeline
 #| tbl-cap: "Projects at each step of the proposal, by city (permits issued January 2021 to April 2022)"
 #| echo: false
-exposure_city_order<-c("Toronto", "Ottawa", "Mississauga", "Hamilton", "Kitchener", "St. Catharines", "Vaughan", "Markham", "Brampton", "Cambridge", "Waterloo")
+exposure_city_order<-c("Toronto", "Mississauga", "Hamilton", "Kitchener", "St. Catharines", "Vaughan", "Markham", "Brampton", "Cambridge", "Waterloo")
 exposure_projects |>
   group_by(municipality) |>
   summarize(addresses=n(),
@@ -1755,7 +1758,7 @@ What the diagnostics say:
 Caveats:
 
 - **A DA is small.** A project across the street from a respondent may be in the next DA, and it does not count, so respondents who live near the edge of their DA are less likely to be counted as exposed.
-- **Ottawa's exposure is understated,** because only its units added to existing buildings and its teardowns pass step 2.
+- **Ottawa is left out for now.** Without a built boundary, only its units added to existing buildings and its teardowns would pass step 2, so respondents living next to new infill would be wrongly counted as unexposed. Outstanding Issues proposes a fix.
 - **The completed date uses Toronto's closed permits,** including those cancelled or never built.
 
 ## Building Permits Issued
@@ -1831,3 +1834,35 @@ There are several caveats to counting permits by issue date:
 - **Brampton, Cambridge and Waterloo:** each City publishes its permits on an open ArcGIS service, downloaded in full by `R_Scripts/2.1_download_arcgis_permits.R`. Brampton's units created count each new house or townhouse and each second unit; its apartment buildings record no units. Cambridge's file has one row per lot and revision, so it is reduced to one row per permit, and Cambridge is the only one of the three with a completed date.
 - **Issued is not built:** some issued permits are later cancelled or never completed, so counts based on issue date overstate the work that actually happened on the ground.
 
+## Outstanding Issues
+
+### Ottawa has no built boundary
+
+**The problem.** Step 2 of the proposal decides whether a new building is in an established neighbourhood by using the provincial built boundary. Ottawa is outside the Greater Golden Horseshoe, so it has no built boundary. As a result, Ottawa permits count as densification only if they add a unit to an existing building (321 addresses by issue date) or replace a demolished building with more units (59). Every new building with no demolition at the address (4,142 addresses) is marked "location unknown" and left out. This drops genuine infill along with the new subdivisions, including new houses on vacant lots in older neighbourhoods and downtown apartment buildings such as those at 317 Lett Street and 159 Parkdale Avenue. Under this rule, only 18 of Ottawa's 129 respondents with census data for their DA would be exposed, almost all of them through secondary units, and some respondents living next to new infill would be wrongly counted as unexposed. **Ottawa is therefore left out of the exposure measure for now.**
+
+**A proposed solution: Ottawa's Official Plan transects.** Ottawa's Official Plan divides the city into six policy areas, or transects, and the City publishes them as open data ("Transect Policy Areas", [open.ottawa.ca](https://open.ottawa.ca/datasets/ottawa::transect-policy-areas), updated October 2026; service: `https://maps.ottawa.ca/arcgis/rest/services/Planning/MapServer/279`). The layer covers the whole city:
+
+| Transect | What it is | Area | Proposed treatment |
+|------------|------------|-----------:|------------|
+| Downtown Core | The city centre | 25 km² | Established: a new building counts as densification |
+| Inner Urban | Older neighbourhoods around downtown | 134 km² | Established: a new building counts as densification |
+| Outer Urban | Postwar suburbs inside the Greenbelt | 277 km² | Established: a new building counts as densification |
+| Suburban | Kanata, Barrhaven, Orléans and other areas beyond the Greenbelt | 434 km² | Edge of the city: a new building does not count |
+| Greenbelt | The federal Greenbelt | 433 km² | Edge of the city: a new building does not count |
+| Rural | Everything outside the urban area | 4,545 km² | Edge of the city: a new building does not count |
+
+: Ottawa's Official Plan transects and their proposed treatment {#tbl-ottawa-transects}
+
+The Downtown Core, Inner Urban and Outer Urban transects would play the part of "inside the built boundary", and the Suburban, Greenbelt and Rural transects the part of "outside". Units added to existing buildings and teardowns replaced by more units would still count everywhere, as in the other cities. The City also publishes its Urban Boundary as open data, but it is less useful here, because it encloses the new suburbs as well as the established city.
+
+**How it differs from the provincial line:**
+
+- **It is the current plan, not a snapshot.** The provincial boundary is fixed at what was built up in 2006. The transects are drawn by the Official Plan now in force, so they reflect planning intentions rather than what was built by a given date.
+- **The Suburban transect mixes old and new.** It contains neighbourhoods built in the 1980s and 1990s as well as brand-new subdivisions. Treating all of it as the edge of the city is stricter than the provincial line: a new house on a vacant lot in an older part of Kanata would not count, although its equivalent in Mississauga would.
+- **Ottawa and the other cities would not be measured in exactly the same way,** which should be noted wherever results are compared across cities.
+
+**What it would take:**
+
+- Download the transect layer.
+- Give each Ottawa permit a point. Ottawa's permits have no coordinates and are placed in a DA only by postal code, so the point would come from the postal code's location in the PCCF or from the City of Ottawa's address points.
+- Assign each new Ottawa building to its transect and treat it as inside or outside, as in the table above, in sub-section 2a and in step 2 of the proposal.
