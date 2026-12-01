@@ -1,0 +1,333 @@
+---
+title: "Proposed Density, Public Notice and Housing Attitudes"
+subtitle: "Design and power memo"
+date: "November 27, 2026"
+format:
+  pdf:
+    documentclass: article
+    fontsize: 11pt
+    geometry: margin=1in
+    number-sections: true
+    colorlinks: true
+---
+
+# Question and design
+
+We want to know how living near proposed or new density changes housing attitudes, and to separate two channels: the planning **process** (a public notice that a project has been proposed) and the physical **construction** that may follow.
+
+The survey is OPES 2022, fielded May 18–30, 2022. Respondents are located by their six-character postal code. In cities these are street-level codes that place a respondent within about a block face.
+
+**Setup.**
+
+- $Z_i = 1$ if a notice-bearing planning application was filed within $r$ metres of respondent $i$ in the window before the survey. There are two kinds (Section 2): a rezoning or Official Plan amendment, or a Committee of Adjustment (CoA) minor variance or severance.
+- $D_i = 1$ if construction on that application started before the survey, measured by the first building permit linked to it.
+- $Y_i$ is the housing attitude.
+
+**Estimands.**
+
+- *Intention-to-treat (ITT)*, the reduced form: the effect of $Z$ on $Y$. This is the effect of a proposal on nearby residents, whether or not it gets built.
+- *First stage*: the effect of $Z$ on $D$. Construction from these applications can't happen without an application, so $D = 0$ whenever $Z = 0$ (one-sided noncompliance), and the first stage is simply $P(D = 1 \mid Z = 1)$.
+- *2SLS / Wald estimate*: ITT divided by the first stage. Under the assumptions in Section 3, this is the local average treatment effect (LATE) of construction for compliers, i.e. places where a proposal leads to construction. With one-sided noncompliance it equals the effect on the treated (Bloom 1984; Angrist, Imbens and Rubin 1996).
+
+**Why instrument.** Whether an application is approved and built is not random. Council, Committee of Adjustment and appeal decisions, and applicants' choices to abandon, respond to local opposition, which is correlated with the outcome. Comparing built with unbuilt projects directly would therefore be biased. The argument is that, among comparable places, *whether an application is filed* is close to as-good-as-random, and $Z$ can then instrument for $D$.
+
+# Two kinds of notice: rezonings and the Committee of Adjustment
+
+Ontario has two routes to approving development that the zoning by-law doesn't already allow. They differ in who decides, how big the projects are, who gets notified, and how quickly building follows. Those differences matter for both the exclusion restriction and the first stage.
+
+**Rezoning (zoning by-law amendment), often with an Official Plan amendment.** The owner asks council to change the rules for a site: the permitted use, height or density. A typical example is a mid-rise or tower on a lot zoned for houses, or a new subdivision.
+
+- *Notice and process:* the city gives notice of a complete application and of a statutory public meeting. Notice goes by mail to owners within 120 m and by a sign on the property, usually at least 20 days before the meeting.
+- *Who decides:* elected council, often after community meetings and a staff report. It is a political decision.
+- *Appeals:* decisions, or council's failure to decide, can be appealed to the Ontario Land Tribunal (formerly the OMB).
+- *Speed:* approval commonly takes one to two years. A site plan and building permits follow, and construction typically starts three to five years after the application.
+
+**Committee of Adjustment.** The CoA is a panel of citizens appointed by council. It acts as a quasi-judicial tribunal under the Planning Act and decides two kinds of application for individual lots.
+
+- *Minor variances* (section 45) give relief from specific provisions of the existing zoning: setbacks, height, lot coverage, floor area, parking. The zoning itself doesn't change. The committee must find that the variance is *minor*, *desirable* for the appropriate development of the land, and consistent with the general intent of both the zoning by-law and the Official Plan (the "four tests").
+- *Consents*, or severances (section 53), divide a lot into two or more lots, or adjust lot lines. In Hamilton these are handled as "Land Division".
+- *Typical projects:* additions, replacement houses larger than the by-law allows, garden or laneway suites that don't meet the size rules, lot splits that create one or two new house lots, and small multiplexes.
+- *Notice and process:* notice goes to owners within 60 m and a sign is posted, at least 10 days before a single public hearing. Neighbours can attend or write in. Toronto's data records whether anyone objected at the hearing.
+- *Appeals:* decisions can be appealed to the Ontario Land Tribunal. Bill 23 (late 2022) restricted third-party appeals of variances and consents, but that came after our survey window.
+- *Speed:* a decision usually comes within a few months, and building permits follow quickly.
+
+**What this means for the design.**
+
+| | Rezoning / OPA | Committee of Adjustment |
+|---|---|---|
+| Decision-maker | Elected council (political) | Appointed panel (quasi-judicial, statutory tests) |
+| Typical project | Multi-unit buildings, subdivisions | One lot: addition, new house, suite, lot split |
+| Notice radius | 120 m + sign + public meeting | 60 m + sign + hearing |
+| Frequency (Toronto, 2017–21) | ~110–220 residential a year | ~3,000–4,600 a year |
+| Construction by survey | 1–30% (Table 2) | 31–71% (Table 2) |
+| Density content | Almost always adds units | 20–50% are new housing, depending on city (@tbl-newhousing) |
+
+: Rezonings versus Committee of Adjustment files {#tbl-coa}
+
+- **Rezonings are the larger density treatment** and the more contentious notice. But they are rare, and slow to reach construction.
+- **CoA notices are frequent, local and quick to build,** so they give a strong first stage. But many are not density at all, for example rear additions. We therefore also report a "CoA new housing" version: files that create a lot, build a new residential building or add a unit (Section 4).
+- **Many backyard suites never reach either body.** Since 2022–23, additional units are generally permitted as-of-right. Building permits carry no public notice, so these cases are construction without $Z$. A suite only gets a CoA notice when it needs a variance.
+
+# Assumptions and concerns
+
+**Independence of $Z$.** Applicants choose sites based on land value, lot size, transit and demand, and those characteristics are correlated with tenure, income and age. Four recommendations:
+
+1. Match on area characteristics, because $Z$ is assigned to places, not people: housing mix, tenure, income, age of the housing stock, density and distance to transit. Match exactly within city.
+2. Use pre-treatment census data. For windows starting before 2021, use the 2016 census, since construction changes the composition of the area.
+3. Put respondent demographics (age, tenure, income, education) in the outcome model for precision rather than in the matching. Estimate effects separately for owners and renters.
+4. Cluster standard errors by application or neighbourhood.
+
+Comparing respondents near applications filed just before the survey with respondents near applications filed just after it ("not-yet-treated" controls) would handle site selection better. It isn't feasible here, though: applications are so dense in Toronto that few respondents are near only a post-survey application.
+
+**Exclusion restriction.** This is the main threat. A notice is plausibly a treatment in its own right: signs, mailed letters, hearings and organised opposition. Take a neighbourhood that is notified of a variance for a backyard suite, mobilises, and gets it refused. Attitudes change, but there is no density treatment. If notice has a direct effect $\gamma$, then
+$$\hat\beta_{2SLS} \;\to\; \text{LATE} + \frac{\gamma}{\text{first stage}},$$
+and the bias gets larger as the first stage gets weaker. We therefore propose:
+
+- the **ITT as the main estimand**, which identifies the total effect of a proposal under independence alone;
+- 2SLS as a secondary estimate, reported with sensitivity bounds that allow a direct effect of notice (Conley, Hansen and Rossi 2012).
+
+The strong CoA first stage helps here: with a first stage of 0.7, a direct notice effect is inflated by a factor of about 1.4, compared with about 6–9 for rezonings.
+
+**Noncompliance is mostly about timing.** Few pre-survey applications were defeated outright. Most rezonings had simply not reached construction by May 2022 (Table 2). So for rezonings, the compliers are largely projects that moved fast.
+
+| Year filed | Rezonings (residential) | Started by survey | Started by Nov. 2026 | CoA files | Permit by survey | Permit by Nov. 2026 |
+|---|---:|---:|---:|---:|---:|---:|
+| 2017 | 105 | 30% | 56% | 4,580 | 71% | 76% |
+| 2018 | 102 | 26% | 47% | 3,788 | 66% | 72% |
+| 2019 | 135 | 9% | 39% | 3,524 | 62% | 72% |
+| 2020 | 145 | 4% | 26% | 3,088 | 51% | 71% |
+| 2021 | 219 | 1% | 16% | 3,827 | 31% | 68% |
+
+: Share of Toronto applications with construction started, by year filed {#tbl-timing}
+
+# Data
+
+Notice-bearing applications with filing dates and locations come from municipal open data, mostly the cities' public ArcGIS layers (Table 3). The criterion is that a layer keeps closed files from before the survey. Layers that only show currently active applications drop older closed files, which would bias $Z$.
+
+| City | Respondents | Rezoning / OPA | Committee of Adjustment | Dates | Permits for $D$ |
+|---|---:|---|---|---|---|
+| Toronto | 484 | 2,740 | 32,482 | day | yes |
+| Ottawa | 125 | 769 (from 2020 only) | — | day | no |
+| Mississauga | 94 | 295 (with units) | 2,911 (from 2020 only) | day | yes |
+| Brampton | 71 | 1,418 (incl. subdivisions) | 7,767 | day | yes |
+| Hamilton | 62 | 920 | 1,063 (severances only) | year | yes |
+| London | 47 | 2,251 | 5,907 | year | no |
+| Vaughan | 39 | 734 | — | day | no |
+| Kitchener | 33 | active files only | 4,359 | day | yes |
+| Windsor | 26 | — | 1,023 (hearing dates) | day | no |
+| Guelph | 24 | active files only | 983 | day | yes |
+| Barrie | 22 | 171 | 978 | day | partial |
+| Brantford | 20 | — (open data from 2023) | 205 (2019–2022) | day | after survey only |
+
+: Notice and permit data by city. Respondents are those with street-level postal codes. {#tbl-data}
+
+No usable notice data was found for Markham, Oshawa, Richmond Hill (active only), St. Catharines, Burlington, Kingston, Sudbury, Cambridge or Waterloo.
+
+**Mississauga's CoA files are not published as data.** We collected them from the city's public eScribe agenda pages: file numbers, address, ward, applicant and hearing date for every hearing from January 2020 to December 2024. That is 2,911 files, 88% geocoded to the city's address points.
+
+- Hearings before 2020 exist only as scattered PDFs.
+- The proposal descriptions are in PDF attachments behind a browser check that blocks automated access, so Mississauga's CoA files can't be classified as new housing.
+- Ottawa's rezoning layer is similarly thin before 2020.
+
+Both therefore enter only the 2-year window (Section 5).
+
+**Brantford's open data starts too late.** It publishes planning applications and building permits, but only from late 2022 and 2023, after the survey. Its CoA files for 2019–2022 come from the public eScribe agendas, which include the staff recommendation describing each proposal, so they can be classified as new housing. That gives 205 files, 81% geocoded. With no permits before the survey, Brantford borrows Toronto's first stage. Coverage starts in 2019, so it enters only the 2-year window. Including them in the 5-year window would count respondents near uncovered older files as controls.
+
+**Linking notices to construction.**
+
+- *Rezonings (Toronto only).* Each rezoning is linked to the first construction permit: a New Building or Partial (shoring, foundation, framing) permit applied for after the rezoning was filed. The link is by exact address, or for non-house permits by location within 50 m. 1,110 of 2,740 rezonings link to a permit.
+- *CoA files (seven cities).* Each file is linked to the first construction permit at the same address applied for on or after the date the file was opened. Where a city has no permit application date (Guelph, Barrie), the issue date is used. Hamilton's CoA data only has the year a file was opened. Mississauga's only has the hearing date, so permits applied for between filing and hearing are missed.
+- *Addresses.* Cities write them differently, so we match on a normalised key: house number, street name and direction, without the street type.
+- *Construction permits* are new buildings, additions, alterations, accessory buildings and second units. Plumbing, signs, pools, demolitions and similar permits are excluded.
+
+| City | CoA files, 5 yrs pre-survey | Address found in permit data | Permit by survey | Permit by Nov. 2026 |
+|---|---:|---:|---:|---:|
+| Toronto | 18,356 | — | 51% | 71% |
+| Brampton | 1,218 | 84% | 40% | 69% |
+| Hamilton (severances) | 598 | 54% | 39% | 49% |
+| Kitchener | 1,116 | 79% | 45% | 62% |
+| Guelph | 408 | 87% | 53% | 67% |
+| Barrie | 382 | 25% | 13% | 22% |
+| Mississauga (2020–May 2022) | 1,243 | 62% | 18% | 41% |
+
+: Committee of Adjustment files linked to building permits {#tbl-links}
+
+- **Toronto, Brampton, Kitchener and Guelph look alike:** 40–53% of files had a permit by the survey, and 62–71% have one by now.
+- **Hamilton is lower** partly because its open CoA data covers only severances, many on vacant or rural land.
+- **Mississauga's share by the survey is low** because its files only start in 2020, leaving less time before May 2022. The hearing-date issue above adds to this.
+- **Barrie's figures are a floor.** Its public permit layer only holds permits currently in "issued" status since 2018, so permits closed after final inspection are missing.
+- **Windsor and London** publish no permit data, so they borrow Toronto's first stage below.
+
+**Classifying CoA files as new housing.** A file counts as *new housing* if it does any of the following:
+
+- creates a lot;
+- builds a new residential building (including a replacement house, to match Toronto's own coding);
+- adds a unit, such as a second unit, garden or laneway suite, or a conversion to a duplex or triplex.
+
+Additions, decks, garages, parking, signs, commercial uses, and consents that only add land to a neighbouring lot or create an easement or lease are not new housing.
+
+*How.* A rule-based text classifier, applied to the file description, decides. The structured lot-creation fields override it where a city has them: Kitchener's application purpose and lots created, Guelph's consent work type, and Barrie's consent type. The rules ignore references to the building already on the lot ("the existing two-storey dwelling") and files that only legalise existing construction.
+
+*Validation.*
+
+- Toronto codes each CoA file's work type, so we can check the classifier against "New residential building" or "Sever lot". On 27,598 Toronto files, the classifier agrees 90% of the time (precision 0.87, recall 0.94).
+- Most of the disagreements are conversions that add a secondary suite or a third unit, which Toronto codes as "addition" but our definition counts. A smaller share are miscoded in the city data itself, e.g. a rear deck coded as a new building.
+- A hand check of 40 randomly drawn files from the other cities found 38 correctly classified.
+
+| City | CoA files, 5 yrs pre-survey | Classifiable | New housing | Permit by survey (new housing) |
+|---|---:|---:|---:|---:|
+| Toronto | 18,356 | 98% | 46% | 53% |
+| Brampton | 1,218 | 100% | 23% | 48% |
+| Hamilton (severances) | 598 | 71% | 32% | 33% |
+| Kitchener | 1,116 | 100% | 50% | 46% |
+| Guelph | 408 | 100% | 20% | 61% |
+| Barrie | 382 | 53% | 59% | 12% |
+| Windsor | 242 | 100% | 47% | — |
+| London | — | 0% | — | — |
+| Mississauga | 1,243 | 0% | — | — |
+| Brantford (2019–May 2022) | 166 | 100% | 47% | — |
+
+: Committee of Adjustment files classified as new housing {#tbl-newhousing}
+
+- **London's open data has no descriptions,** only file numbers, so its files can't be classified. The city's website blocks automated access to its hearing pages, so the descriptions would have to come from a request to the Committee's Secretary-Treasurer.
+- **Mississauga's descriptions** sit behind a browser check (see above) and would also need a request to the city.
+- **Most of Barrie's variances have no text,** so its classifiable files are mostly consents.
+- **Brampton's share is low** because many of its variances are for commercial uses, accessory structures and fences. We count Brampton's frequent "below-grade entrance" variances as new housing, because they almost always serve a basement second unit.
+- **Unclassifiable files are left out of the new-housing notices.** Respondents near them can therefore end up as controls, which biases the new-housing ITT towards zero in Hamilton and Barrie.
+
+**Unit counts.** To measure $Z$ as intensity, each notice carries an estimate of proposed units.
+
+- *Rezonings:* the city's own field where there is one (Mississauga's total residential units, Barrie's total residential units). Otherwise, the largest "*n* units/dwellings/townhouses" figure in the description, ignoring storeys, lots and parking.
+- *CoA files:* the units on linked permits (Toronto, Brampton, Kitchener, Mississauga) or a number in the description.
+- *Check:* for 364 Toronto rezonings with both a description figure and permit units, the two correlate at 0.71 (in logs). 59% are within 25% of each other. The larger gaps are mostly phased projects, where the first permits cover only part of the building.
+
+| Notice | City | Applications, 5 yrs pre-survey | Units known | Median units | Total units |
+|---|---|---:|---:|---:|---:|
+| Rezoning | Toronto | 843 | 68% | 286 | 272,942 |
+| | Mississauga | 131 | 83% | 176 | 67,656 |
+| | Hamilton | 451 | 36% | 101 | 32,739 |
+| | Brampton | 185 | 37% | 200 | 18,917 |
+| | Vaughan | 321 | 10% | 111 | 19,632 |
+| | Barrie | 90 | 100% | 0 | 13,152 |
+| CoA new housing | Toronto | 8,384 | 61% | 1 | 38,898 |
+| | Kitchener | 553 | 51% | 1 | 6,398 |
+| | Brampton | 275 | 6% | 1 | 980 |
+| | Windsor | 113 | 10% | 4 | 74 |
+| | Barrie | 121 | 5% | 67 | 371 |
+| | Guelph | 82 | 0% | — | — |
+
+: Proposed units per notice {#tbl-units}
+
+- **Rezonings are well covered in Toronto and Mississauga** and partly covered elsewhere. Ottawa's and London's layers carry no descriptions.
+- **Barrie's median of 0** reflects many non-residential rezonings, which its unit field records as zero.
+- **Units for new-housing CoA files are mostly 1** where known (a house, a lot or a suite). Outside Toronto and Kitchener they are rarely recorded, so a count of nearby new-housing files is the practical intensity measure.
+
+# Power
+
+**Method.**
+
+- Treated respondents are those with at least one notice of the given type within $r$ in the window before the survey: five years for the main results, two years in Table 10. Controls are those with none. For cities with year-only dates, 2022 files can't be placed before or after May and are set aside. Ottawa's rezonings and Mississauga's CoA files only enter the 2-year window.
+- The minimum detectable effect (MDE) for the ITT, in standard deviations of the outcome, assumes a two-sided 5% test with 80% power: $\text{MDE} = 2.80 \times \sqrt{\text{DEFF}\,(1/n_1 + 1/n_0)}$.
+- DEFF corrects for respondents clustered around the same application, assuming an intra-cluster correlation of 0.05. There are no covariates, so these MDEs are conservative.
+- The first stage is the share of treated respondents near at least one notice whose construction started before the survey. It is computed for each city with permit links and at least 10 treated respondents; other cities use Toronto's.
+- The LATE MDE is the ITT MDE divided by the first stage. The pooled estimate is a precision-weighted combination across cities, equivalent to including city fixed effects.
+
+| Notice | Radius | Sample | Z = 1 | Z = 0 | First stage | MDE ITT (SD) | MDE LATE (SD) |
+|---|---:|---|---:|---:|---:|---:|---:|
+| Rezoning | 120 m | Toronto | 76 | 408 | 0.11 | 0.35 | 3.34 |
+| | | Pooled | 88 | 550 | 0.11 | 0.32 | 3.09 |
+| Rezoning | 250 m | Toronto | 158 | 326 | 0.16 | 0.27 | 1.73 |
+| | | Pooled | 204 | 590 | 0.16 | 0.23 | 1.48 |
+| CoA (all) | 60 m | Toronto | 110 | 374 | 0.62 | 0.30 | 0.49 |
+| | | Pooled | 115 | 393 | 0.62 | 0.30 | 0.48 |
+| CoA (all) | 120 m | Toronto | 242 | 242 | 0.74 | 0.26 | 0.34 |
+| | | Pooled | 285 | 400 | 0.75 | 0.23 | 0.30 |
+| CoA (all) | 250 m | Toronto | 404 | 80 | 0.81 | 0.34 | 0.42 |
+| | | Pooled | 542 | 225 | 0.75 | 0.24 | 0.32 |
+| CoA new housing | 60 m | Toronto | 62 | 422 | 0.61 | 0.38 | 0.62 |
+| CoA new housing | 120 m | Toronto | 149 | 335 | 0.70 | 0.28 | 0.40 |
+| | | Pooled | 162 | 426 | 0.70 | 0.26 | 0.38 |
+| CoA new housing | 250 m | Toronto | 304 | 180 | 0.81 | 0.26 | 0.33 |
+| | | Pooled | 366 | 355 | 0.77 | 0.23 | 0.29 |
+
+: Minimum detectable effects, 5-year pre-survey window {#tbl-power}
+
+| City | Z = 1 | Z = 0 | First stage | Source | MDE ITT (SD) | MDE LATE (SD) |
+|---|---:|---:|---:|---|---:|---:|
+| Toronto | 404 | 80 | 0.81 | own | 0.34 | 0.42 |
+| Brampton | 43 | 28 | 0.67 | own | 0.68 | 1.01 |
+| Hamilton | 22 | 39 | 0.55 | own | 0.75 | 1.37 |
+| London | 19 | 27 | 0.81 | Toronto | 0.84 | 1.03 |
+| Kitchener | 20 | 13 | 0.65 | own | 1.00 | 1.54 |
+| Windsor | 10 | 16 | 0.81 | Toronto | 1.13 | 1.39 |
+| Guelph | 15 | 9 | 0.60 | own | 1.18 | 1.97 |
+| Barrie | 9 | 13 | 0.81 | Toronto | 1.21 | 1.49 |
+| Pooled | 542 | 225 | 0.75 | | 0.24 | 0.32 |
+
+: Committee of Adjustment notices (all) within 250 m, by city {#tbl-city}
+
+| City | Z = 1 | Z = 0 | First stage | Source | MDE ITT (SD) | MDE LATE (SD) |
+|---|---:|---:|---:|---|---:|---:|
+| Toronto | 304 | 180 | 0.81 | own | 0.26 | 0.33 |
+| Brampton | 21 | 50 | 0.57 | own | 0.73 | 1.28 |
+| Hamilton | 6 | 55 | 0.81 | Toronto | 1.20 | 1.49 |
+| Kitchener | 15 | 18 | 0.53 | own | 0.98 | 1.84 |
+| Windsor | 7 | 19 | 0.81 | Toronto | 1.24 | 1.53 |
+| Guelph | 6 | 18 | 0.81 | Toronto | 1.32 | 1.63 |
+| Barrie | 7 | 15 | 0.81 | Toronto | 1.28 | 1.58 |
+| Pooled | 366 | 355 | 0.77 | | 0.23 | 0.29 |
+
+: Committee of Adjustment notices classified as new housing, within 250 m, by city {#tbl-city-new}
+
+| Notice | Radius | Sample | Z = 1 | Z = 0 | First stage | MDE ITT (SD) | MDE LATE (SD) |
+|---|---:|---|---:|---:|---:|---:|---:|
+| Rezoning | 250 m | Toronto | 114 | 370 | 0.04 | 0.30 | 8.62 |
+| | | Mississauga | 10 | 84 | 0.04 (Toronto) | 0.94 | — |
+| | | Pooled | 151 | 683 | 0.04 | 0.26 | 7.33 |
+| CoA (all) | 120 m | Toronto | 151 | 333 | 0.42 | 0.28 | 0.65 |
+| | | Mississauga | 13 | 81 | 0.08 | 0.84 | — |
+| | | Pooled | 182 | 536 | 0.39 | 0.25 | 0.62 |
+| CoA (all) | 250 m | Toronto | 323 | 161 | 0.58 | 0.27 | 0.47 |
+| | | Mississauga | 42 | 52 | 0.24 | 0.58 | 2.45 |
+| | | Pooled | 445 | 412 | 0.52 | 0.21 | 0.40 |
+| CoA new housing | 250 m | Toronto | 215 | 269 | 0.48 | 0.26 | 0.53 |
+| | | Pooled | 245 | 365 | 0.50 | 0.24 | 0.48 |
+
+: Minimum detectable effects, 2-year pre-survey window (May 2020–May 2022), which adds Ottawa's rezonings and Mississauga's CoA files {#tbl-power2}
+
+**Reading the tables.**
+
+- **The ITT is detectable at about 0.25–0.35 SD** in Toronto for either notice type. Pooling brings it to about 0.23 SD.
+- **2SLS on rezonings is not feasible** with a single 2022 cross-section. Construction lags push the first stage down to 0.11–0.25.
+- **2SLS on CoA notices is feasible.** First stages are 0.55–0.86 wherever permits can be linked, so the pooled LATE MDE is about 0.3 SD.
+- **This holds for new housing only.** Restricted to new-housing files, the pooled first stage is about 0.7 and the LATE MDE is 0.38 SD at 120 m, or 0.31 SD at 250 m. At the 60 m statutory radius only 62 respondents are treated, all in Toronto (LATE MDE 0.62 SD).
+- **Brantford adds nothing to power.** Only 1–4 of its 20 respondents are near a pre-survey CoA file at any radius, below the 5 needed for an estimate.
+- **Other cities add precision but can't stand alone.** Outside Toronto, each city has at most about 40 treated respondents even at 250 m. Their first stages are similar to Toronto's, which supports pooling.
+- **The 2-year window adds Mississauga but has a weaker first stage.** Notices filed in 2020–22 had less time to reach construction, so CoA first stages fall to 0.4–0.5 and the LATE MDE rises to 0.4–0.6 SD. Mississauga's own first stage is especially low (0.08–0.24), partly because only hearing dates are available. The 5-year window remains the better design for 2SLS.
+- **At wider radii the controls run out.** In Toronto at 250 m, only 80 respondents are not near any CoA file. The statutory 60 m and 120 m bands keep the two groups closer to balanced.
+
+# Recommendations and next steps
+
+1. **Lead with the ITT** for both notice types. Report 2SLS for CoA notices, with exclusion sensitivity bounds (Conley et al. 2012). Treat rezoning 2SLS as infeasible with these data.
+2. **Use the CoA design to separate process from construction.** Compare CoA notices that were followed by construction with those that weren't. Use the new-housing files as the main density treatment, at 120 m (the 60 m statutory radius has too few treated respondents), with all CoA files as a robustness check. Toronto's record of whether anyone objected at the hearing is a direct measure of mobilisation.
+3. **Measure $Z$ as intensity** (number of nearby notices, or proposed units), so that Toronto's density of applications adds power instead of eroding the control group.
+4. **Match on 2016 census characteristics** of the dissemination area, exactly within city. Put respondent covariates in the outcome model and cluster by application.
+5. **Data still to collect,** which now needs requests to the cities rather than downloads:
+   - Mississauga: CoA files before 2020 and the proposal descriptions (Secretary-Treasurer, Committee of Adjustment);
+   - London: CoA descriptions (Secretary-Treasurer, CoAregister@london.ca), and permit data;
+   - Windsor: permit data;
+   - Ottawa: CoA files, and rezonings before 2020.
+
+# References {.unnumbered}
+
+Angrist, Joshua D., Guido W. Imbens, and Donald B. Rubin. 1996. "Identification of Causal Effects Using Instrumental Variables." *Journal of the American Statistical Association* 91 (434): 444–455.
+
+Bloom, Howard S. 1984. "Accounting for No-Shows in Experimental Evaluation Designs." *Evaluation Review* 8 (2): 225–246.
+
+Conley, Timothy G., Christian B. Hansen, and Peter E. Rossi. 2012. "Plausibly Exogenous." *Review of Economics and Statistics* 94 (1): 260–272.
+
+Gerber, Alan S., and Donald P. Green. 2012. *Field Experiments: Design, Analysis, and Interpretation*. New York: W. W. Norton. Chapters 5–6.
+
+*Planning Act*, R.S.O. 1990, c. P.13, ss. 34 (zoning by-laws), 45 (minor variances) and 53 (consents).
+
+Sovey, Allison J., and Donald P. Green. 2011. "Instrumental Variables Estimation in Political Science: A Readers' Guide." *American Journal of Political Science* 55 (1): 188–200.

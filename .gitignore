@@ -55,3 +55,6 @@ Data/Building_permit_data/Toronto/Address Points - 4326.geojson
 
 # macOS
 .DS_Store
+
+# Toronto address points CSV: downloaded by R_Scripts/2.1_import_toronto_planning.R (too large for GitHub)
+Data/Building_permit_data/Toronto/toronto_address_points.csv

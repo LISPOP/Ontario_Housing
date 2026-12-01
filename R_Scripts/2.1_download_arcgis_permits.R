@@ -1,7 +1,10 @@
-# Downloads building permits from the open ArcGIS services of Brampton, Cambridge and
-# Waterloo and saves each city's permits as a GeoPackage in Data/Building_permit_data/<City>/.
+# Downloads building permits from the open ArcGIS services of Brampton, Cambridge,
+# Waterloo, Barrie and Brantford and saves each city's permits as a GeoPackage in
+# Data/Building_permit_data/<City>/.
 # The services return at most 1,000 (Waterloo, Cambridge: 2,000) records per request, so the
 # records are requested in pages ordered by OBJECTID.
+# Barrie's layer only holds permits currently in "issued" status since 2018 (closed permits
+# drop off), and Brantford's only starts in late 2022, after the OPES survey.
 library(sf)
 library(dplyr)
 library(here)
@@ -33,7 +36,9 @@ download_arcgis_layer<-function(layer_url, where="1=1", page_size=1000) {
 permit_layers<-list(
   Brampton="https://maps1.brampton.ca/arcgis/rest/services/BuildingPermit/Building_Permits/MapServer/0",
   Cambridge="https://services5.arcgis.com/LTaPSxJTf948f8sm/arcgis/rest/services/Building%20Permits/FeatureServer/0",
-  Waterloo="https://services.arcgis.com/ZpeBVw5o1kjit7LT/arcgis/rest/services/City_of_Waterloo_Building_Permits/FeatureServer/0")
+  Waterloo="https://services.arcgis.com/ZpeBVw5o1kjit7LT/arcgis/rest/services/City_of_Waterloo_Building_Permits/FeatureServer/0",
+  Barrie="https://gispublic.barrie.ca/arcgis/rest/services/Open_Data/APLI/MapServer/1",
+  Brantford="https://services.arcgis.com/aji2lCmjXt0KpGzI/arcgis/rest/services/City_of_Brantford_Building_Permits_view/FeatureServer/0")
 
 # Cities can be named on the command line to download only those
 cities<-commandArgs(TRUE)
