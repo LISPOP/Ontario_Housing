@@ -107,13 +107,10 @@ kitchener_sf |>
 kitchener_sf |> 
   st_drop_geometry() ->kitchener
 
-#Burlington
-burlington_sf<-read_sf(here("Data/Building_permit_data/Burlington/Building_Permits.shp"))
-burlington_sf |> 
-  st_drop_geometry() |> 
-  write_csv(here("Data/Building_permit_data/Burlington/burlington.csv"))
-burlington_sf |>
-  st_drop_geometry()->burlington
+# Burlington's open-data file starts in June 2022, after the survey, so its monthly
+# Issuance Listing reports for 2021 and 2022 (PDF) are used instead. They are parsed into
+# one CSV by R_Scripts/2.1_parse_burlington_permits.py.
+burlington<-read_csv(here("Data/Building_permit_data/Burlington/burlington_permits_2021_2022.csv"), show_col_types=FALSE)
 
 # Vaughan publishes its permits only as monthly PDF reports. The 2021 and 2022
 # reports are parsed into one CSV by R_Scripts/2.1_parse_vaughan_permits.py.
@@ -147,17 +144,17 @@ One of the problems is that each file collects somewhat different information an
 ::: {.column-page style="font-size: 75%;"}
 | Variable | Plain-language summary | Toronto | Ottawa | Mississauga | Hamilton | Kitchener | St. Catharines | Burlington | Vaughan | Markham | Brampton | Cambridge | Waterloo |
 |--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|
-| Permit Type | The kind of permit or application (e.g., building, demolition, plumbing). | `PERMIT_TYPE` | `APPL. TYPE` | `SCOPE` | `WORKCLASS` | `Permit Type` | `FOLDERDESC` | `FOLDERTYPE` | End of `Permit Number` (e.g., `-A`, `-SS`) | — | — | `FOLDERDESC` | `PERMITDESC` |
-| Structure Type | The kind of building the permit covers (e.g., single detached house, townhouse, apartment, commercial). | `STRUCTURE_TYPE` | `BLG TYPE` | `BLDG_TYPE` | `PERMITCLAS` | `Sub Work Type` | — | `SUBDESC` | `Type of Building` | `Type of Building` | `SUBDESC` | `SUBDESC` | `SUBDESC` |
-| Work | A description of the work being done (e.g., new building, addition, interior alteration). | `WORK` | `DESCRIPTION` | `DESCRIPTIO` | `DESCRIPTIO` | `Work Type` | `FOLDERDE_1` | `WORKDESC` | `Type of Work` | `Type of work` | `WORKDESC` | `WORKDESC` | `WORKDESC` |
-| Issued Date | The date the city issued the permit. | `ISSUED_DATE` | `ISSUED DATE` | `ISSUE_DATE` | `ISSUEDDATE` | `Issue Date` | `ISSUEDATE` | `ISSUEDATE` | `Issued` | Month of the report only | `ISSUEDATE` | `ISSUEDATE` | `ISSUEDATE` |
+| Permit Type | The kind of permit or application (e.g., building, demolition, plumbing). | `PERMIT_TYPE` | `APPL. TYPE` | `SCOPE` | `WORKCLASS` | `Permit Type` | `FOLDERDESC` | End of `FILE NUMBER` (e.g., `SF`, `PL`) | End of `Permit Number` (e.g., `-A`, `-SS`) | — | — | `FOLDERDESC` | `PERMITDESC` |
+| Structure Type | The kind of building the permit covers (e.g., single detached house, townhouse, apartment, commercial). | `STRUCTURE_TYPE` | `BLG TYPE` | `BLDG_TYPE` | `PERMITCLAS` | `Sub Work Type` | — | `BUILDING TYPE` | `Type of Building` | `Type of Building` | `SUBDESC` | `SUBDESC` | `SUBDESC` |
+| Work | A description of the work being done (e.g., new building, addition, interior alteration). | `WORK` | `DESCRIPTION` | `DESCRIPTIO` | `DESCRIPTIO` | `Work Type` | `FOLDERDE_1` | `WORK PROPOSED` | `Type of Work` | `Type of work` | `WORKDESC` | `WORKDESC` | `WORKDESC` |
+| Issued Date | The date the city issued the permit. | `ISSUED_DATE` | `ISSUED DATE` | `ISSUE_DATE` | `ISSUEDDATE` | `Issue Date` | `ISSUEDATE` | `DATE ISSUED` | `Issued` | Month of the report only | `ISSUEDATE` | `ISSUEDATE` | `ISSUEDATE` |
 | Completed Date | The date the work was finished and the permit was closed. | `COMPLETED_DATE` | — | `COMPLETE_D` | `COMPLETEDD` | `Final Date` | — | — | — | — | — | `FINALDATE` | — |
-| Street Address | Where the property is. | `STREET_NUM`<br>`STREET_NAME`<br>`STREET_TYPE` | `ST #`<br>`ROAD` | `ADDRESS` | `ORIGINALAD` | `Foldername` | `PROPERTYNA` | `ADDRESS` | `Project Address` | `Construction Location` | `ADDRESS` | `HOUSE_NUMBER`<br>`STREET_NAME` | `ADDRESS` |
+| Street Address | Where the property is. | `STREET_NUM`<br>`STREET_NAME`<br>`STREET_TYPE` | `ST #`<br>`ROAD` | `ADDRESS` | `ORIGINALAD` | `Foldername` | `PROPERTYNA` | `Location` | `Project Address` | `Construction Location` | `ADDRESS` | `HOUSE_NUMBER`<br>`STREET_NAME` | `ADDRESS` |
 | Current Use | How the building or property is used before the work. | `CURRENT_USE` | — | — | — | — | — | — | — | — | — | — | — |
-| Proposed Use | How the building or property will be used after the work. | `PROPOSED_USE` | — | — | — | `Permit Description` | `FOLDERDE_1` | `SUBDESC` | `Project Description` | — | — | — | `DESCRIPTN` |
+| Proposed Use | How the building or property will be used after the work. | `PROPOSED_USE` | — | — | — | `Permit Description` | `FOLDERDE_1` | `Project Description` | `Project Description` | — | — | — | `DESCRIPTN` |
 | Postal Code | The property's postal code. | `POSTAL` | `PC` | `POSTAL_COD` | `ORIGINALZI` | — | `PROPPOSTAL` | — | In `Project Address` | In `Construction Location` (often missing) | In `ADDRESS` | — | — |
-| Dwelling Units Created | The number of new homes (residential units) the project adds. | `DWELLING_UNITS_CREATED` | `D.U.` | `RES_UNITS` | — | `Units Created` | — | `RESUNITS` | `Units Created` | `Dwelling Units Created/Lost` | `DWELLINGS`, `SECOND_UNIT` | `PROP_NEW_UNITS`, `NEW_SS_SUITE` | `UNITS` |
-| Status | Where the permit stands (e.g., issued, under inspection, closed, cancelled). | `STATUS` | — | `STATUS` | `STATUSCURR` | `Permit Status` | `STATUSDESC` | `FOLDERSTAT` | — | — | `STATUSDESC` | `STATUSDESC` | `STATUS` |
+| Dwelling Units Created | The number of new homes (residential units) the project adds. | `DWELLING_UNITS_CREATED` | `D.U.` | `RES_UNITS` | — | `Units Created` | — | `# UNITS` | `Units Created` | `Dwelling Units Created/Lost` | `DWELLINGS`, `SECOND_UNIT` | `PROP_NEW_UNITS`, `NEW_SS_SUITE` | `UNITS` |
+| Status | Where the permit stands (e.g., issued, under inspection, closed, cancelled). | `STATUS` | — | `STATUS` | `STATUSCURR` | `Permit Status` | `STATUSDESC` | — | — | — | `STATUSDESC` | `STATUSDESC` | `STATUS` |
 
 : Map of variables {#tbl-variable-map}
 :::
@@ -185,7 +182,7 @@ city.list[["Cambridge"]] |> mutate(completed_date=from_epoch_ms(finaldate))->cit
 city.list[["Mississauga"]] |> rename(issued_date=issue_date)->city.list[["Mississauga"]]
 city.list[["Hamilton"]] |> rename(issued_date=issueddate)->city.list[["Hamilton"]]
 city.list[["Kitchener"]] |> rename(issued_date=issue_date)->city.list[["Kitchener"]]
-city.list[["Burlington"]] |> rename(issued_date=issuedate)->city.list[["Burlington"]]
+city.list[["Burlington"]] |> rename(issued_date=date_issued)->city.list[["Burlington"]]
 # Markham's reports give only the month a permit was issued, so the first of the month stands in
 city.list[["Markham"]] |> mutate(issued_date=as.Date(paste0(report_month, "-01")))->city.list[["Markham"]]
 for (city in c("Brampton", "Cambridge", "Waterloo")) city.list[[city]]<-mutate(city.list[[city]], issued_date=from_epoch_ms(issuedate))
@@ -197,7 +194,14 @@ for (city in c("Brampton", "Cambridge", "Waterloo")) city.list[[city]]<-mutate(c
 city.list[["Ottawa"]] |> rename(dwelling_units_created=d_u)->city.list[["Ottawa"]]
 city.list[["Mississauga"]] |> rename(dwelling_units_created=res_units)->city.list[["Mississauga"]]
 city.list[["Kitchener"]] |> rename(dwelling_units_created=units_crea)->city.list[["Kitchener"]]
-city.list[["Burlington"]] |> rename(dwelling_units_created=resunits)->city.list[["Burlington"]]
+# Burlington lists a permit's revisions, completion permits and later stages as rows of their
+# own ("20 459909 REV 01 CP"), sharing the first two parts of the file number. Units are kept
+# only on the original permit ("000 00") and the foundation permit ("FDN 00"), so that a
+# revision does not count a building again, or count one first permitted before 2021.
+city.list[["Burlington"]] |>
+  mutate(permit_number=word(file_number, 1, 2),
+         permit_stage=word(file_number, 3, 4),
+         dwelling_units_created=if_else(permit_stage %in% c("000 00", "FDN 00"), units, 0))->city.list[["Burlington"]]
 # Vaughan records units on some permits that do not create homes (e.g., 220 on a
 # shopping centre's fire-protection permit and 195 on a condo's fire alarm panel),
 # so units are kept only on permits for new dwellings and for second suites ("-SS")
@@ -248,7 +252,7 @@ city.list[["Ottawa"]] |> rename(permit_type=appl_type, structure_type=blg_type)-
 city.list[["Mississauga"]] |> rename(permit_type=scope, structure_type=bldg_type)->city.list[["Mississauga"]]
 city.list[["Hamilton"]] |> rename(permit_type=workclass, structure_type=permitclas)->city.list[["Hamilton"]]
 city.list[["Kitchener"]] |> rename(permit_type=permit_typ, structure_type=sub_work_t)->city.list[["Kitchener"]]
-city.list[["Burlington"]] |> rename(permit_type=foldertype, structure_type=subdesc)->city.list[["Burlington"]]
+city.list[["Burlington"]] |> rename(permit_type=work_proposed, structure_type=building_type)->city.list[["Burlington"]]
 city.list[["Vaughan"]] |> rename(permit_type=work_type, structure_type=building_type)->city.list[["Vaughan"]]
 city.list[["Markham"]] |> rename(permit_type=work_type, structure_type=building_type)->city.list[["Markham"]]
 # Brampton has no separate permit type, so the type of work stands in
@@ -266,7 +270,9 @@ city.list[["Ottawa"]] |> mutate(street_address=str_squish(paste(st_number, road)
 city.list[["Mississauga"]] |> rename(street_address=address)->city.list[["Mississauga"]]
 city.list[["Hamilton"]] |> rename(street_address=originalad)->city.list[["Hamilton"]]
 city.list[["Kitchener"]] |> rename(street_address=foldername)->city.list[["Kitchener"]]
-city.list[["Burlington"]] |> rename(street_address=address)->city.list[["Burlington"]]
+# Burlington's reports give the location as "975 Gorton Ave. Burlington", or "N/A"
+city.list[["Burlington"]] |>
+  mutate(street_address=na_if(str_squish(str_remove(location, "\\s*Burlington$")), "N/A"))->city.list[["Burlington"]]
 city.list[["Vaughan"]] |> rename(street_address=project_address)->city.list[["Vaughan"]]
 city.list[["Markham"]] |> rename(street_address=project_address)->city.list[["Markham"]]
 # Brampton's address includes the city and postal code ("9 Rollingwood Dr, Brampton, ON, L6Y 4G5")
@@ -315,7 +321,7 @@ This section summarizes what the data say about each of the four questions. The 
 | Mississauga | 100 | 61 | Yes | Yes | 5,321 | 4,271 |
 | Hamilton | 69 | 39 | Yes | No | 10,062 | 7,851 |
 | Kitchener | 34 | 21 | Yes | Yes | 4,400 | 3,438 |
-| Burlington | 27 | 23 | No | Yes | 0 | — |
+| Burlington | 27 | 23 | No | Yes | 1,726 | — |
 | St. Catharines | 27 | 20 | No | No | 1,672 | — |
 | Vaughan | 38 | 26 | No | Yes | 3,245 | — |
 | Markham | 47 | 33 | No | Yes | 1,491 | — |
@@ -329,12 +335,12 @@ This section summarizes what the data say about each of the four questions. The 
 ### 1. Issue date or completed date
 
 - **Completed date:** five cities (Toronto, Mississauga, Hamilton, Kitchener and Cambridge), with 704 respondents, 309 of them zero-tower.
-- **Issue date:** eleven cities have permits issued in the window, with 1,046 respondents, 538 of them zero-tower. Most of the gain is Ottawa (133 respondents, 84 zero-tower), Brampton (77, 53), Markham (47, 33), Vaughan (38, 26) and Waterloo (20, 13), none of which records a completed date. Markham's reports give only the month a permit was issued. St. Catharines adds 27 (20 zero-tower), but it records neither units created nor structure type. Burlington adds nothing either way, because its file starts in June 2022, after the survey.
+- **Issue date:** all twelve cities have permits issued in the window, with 1,073 respondents, 561 of them zero-tower. Most of the gain is Ottawa (133 respondents, 84 zero-tower), Brampton (77, 53), Markham (47, 33), Vaughan (38, 26), Burlington (27, 23) and Waterloo (20, 13), none of which records a completed date. Markham's reports give only the month a permit was issued. Burlington's permits come from the City's monthly reports, because its open-data file starts in June 2022, after the survey. St. Catharines adds 27 (20 zero-tower), but it records neither units created nor structure type.
 - **Not every issued permit is finished.** Of the permits issued in the window, 91% in Mississauga, 82% in Kitchener and 80% in Cambridge had been completed by the time the files were downloaded. In Hamilton, whose completion dates only run to January 2024, the figure is 66%. Toronto's rate is unknown because its file only includes permits that have been closed.
 - **"Completed" does not always mean built.** In Toronto, the completed date is the date the permit was closed, and that includes cancelled permits. Of the 2,567 Toronto permits creating at least one unit that closed in the window, 407 (16%) were cancelled. The flow chart does not currently drop them.
 - **The two dates pick up different stages of a project.** For permits adding at least one unit that were completed in the window (leaving out demolitions, and Toronto permits closed without being built), the median time from issue to completion was about 9 months in Mississauga (266 days), 12 months in Cambridge (379 days), 21 months in Toronto (635 days, closed permits only) and 23 months in Kitchener (696 days). Most were issued before 2021: 1,737 of 2,160 in Toronto, 427 of 702 in Mississauga, 1,327 of 1,527 in Kitchener and 181 of 258 in Cambridge. So a project completed shortly before the survey has usually been under construction, and visible to neighbours, for a year or more. A project issued shortly before the survey was mostly still under construction, or not yet started, when respondents took the survey.
 
-**The trade-off:** the issue date adds Ottawa, Brampton, Markham, Vaughan, Waterloo and St. Catharines, about 340 respondents in total, and captures the moment neighbours may first react. The completed date marks a project that has actually changed the neighbourhood, but in Toronto it needs cancelled permits removed, and it limits us to five cities.
+**The trade-off:** the issue date adds Ottawa, Brampton, Markham, Vaughan, Burlington, Waterloo and St. Catharines, about 370 respondents in total, and captures the moment neighbours may first react. The completed date marks a project that has actually changed the neighbourhood, but in Toronto it needs cancelled permits removed, and it limits us to five cities.
 
 ### 2. Measuring densification
 
@@ -352,7 +358,7 @@ This needs a city to record units created, units lost on demolition permits, and
 | Hamilton | Yes | Yes | No | No | No |
 | Kitchener | Yes | Yes | Yes | Yes | Yes |
 | St. Catharines | Yes | No | No | No | No |
-| Burlington | Yes | No | Yes | No | No |
+| Burlington | Yes | No | Yes | No, but the type of building demolished is recorded | Issue date only, taking the units lost from the type of building |
 | Vaughan | Yes | No | Yes | No, but demolitions are recorded | Issue date only, taking each demolished house as one unit |
 | Markham | Month only | No | Yes | No | Issue date only, taking each new custom house as a rebuild |
 | Brampton | Yes | No | Yes, except on apartment buildings | No, but demolitions are recorded | Issue date only, taking each demolished house as one unit |
@@ -370,12 +376,12 @@ The cities record units lost in different ways:
 - **Vaughan** records "Residential Demolition" as a type of work but no units lost. 88 of its 93 demolitions of a dwelling in 2021 and 2022 are single detached houses, so each is taken as the loss of one unit.
 - **Markham** has a units-lost column, but it is 0 on every permit in 2021 and 2022. Its reports count demolished dwellings only as a monthly total by type of dwelling, with no addresses, so a demolition cannot be matched to a new house at the same address. The totals do suggest where the teardowns are: from January 2021 to April 2022, Markham's reports count 75 single detached houses demolished (and no other dwellings), and over the same months it issued permits for 76 new "Detached House Custom" buildings, the category used for one-off houses rather than builders' subdivision homes. So each new custom house is taken as rebuilding a demolished house, with one unit lost.
 - **Brampton** records "Residential Demolition" permits but no units lost, so each is taken as the loss of one unit. It records dwellings only on permits for new buildings, and not on apartment buildings.
-- **Cambridge** and **Waterloo** record no units lost, but their demolition permits name the type of building demolished, so the units lost are taken from it: one for a house, two for a duplex, three for a triplex and four for a fourplex. A multi-unit building is taken as one, which understates its loss.
-- **Hamilton** and **Burlington** have demolition permits but record no units on them. St. Catharines has no demolition category; demolitions appear only in the work description.
+- **Cambridge**, **Waterloo** and **Burlington** record no units lost, but their demolition permits name the type of building demolished, so the units lost are taken from it: one for a house, two for a duplex, three for a triplex and four for a fourplex. A multi-unit building is taken as one, which understates its loss.
+- **Hamilton** has demolition permits but records no units on them. St. Catharines has no demolition category; demolitions appear only in the work description.
 
 What this offers:
 
-- **The same cities as a gross count.** Every city that records units created also records units lost, or at least which permits are demolitions (Vaughan), except Burlington, which adds nothing because its file starts in June 2022, after the survey, and Markham, where a net count rests on the custom-house assumption above. Using the issue date, Toronto, Ottawa, Mississauga, Kitchener, Vaughan, Brampton, Cambridge and Waterloo give 903 respondents, 446 of them zero-tower, and Markham adds 47 more (33 zero-tower). Using the completed date, Toronto, Mississauga, Kitchener and Cambridge give 635 respondents, 270 of them zero-tower.
+- **The same cities as a gross count.** Every city that records units created also records units lost, or at least which permits are demolitions (Vaughan), except Markham, where a net count rests on the custom-house assumption above. Using the issue date, Toronto, Ottawa, Mississauga, Kitchener, Vaughan, Brampton, Cambridge, Waterloo and Burlington give 930 respondents, 469 of them zero-tower, and Markham adds 47 more (33 zero-tower). Using the completed date, Toronto, Mississauga, Kitchener and Cambridge give 635 respondents, 270 of them zero-tower.
 - **Hamilton and St. Catharines drop out either way,** because neither records units created or lost. Hamilton has a completed date, so it is the main loss on the completed-date side (69 respondents, 39 zero-tower).
 - **The measure means the same thing in every city,** because it rests on the net gain at the address alone.
 
@@ -393,18 +399,31 @@ A net gain in units is still not the same as densification. A new subdivision at
 
 There are two kinds of evidence. The first is **what the permit does.** Some permits are densification by definition: a unit added to a building that is already there, or a demolished building replaced by more units. The second is **where the permit is.** A new building on a lot with no demolition could be a house on a vacant lot in an established neighbourhood, a tower on a former parking lot or industrial site, or one of hundreds of houses on former farmland. The permit alone cannot say which; only its location can.
 
-The permits give the first kind of evidence directly. For the second, this sub-section uses the province's own line between the two. The Growth Plan for the Greater Golden Horseshoe draws a **built boundary** around the urban area that was already built up in 2006 ([Ontario Data Catalogue](https://data.ontario.ca/en/dataset/built-boundary-for-the-growth-plan-for-the-greater-golden-horseshoe-2006)). New housing inside it counts as "intensification" and new housing outside it as "designated greenfield", and municipalities report their progress against intensification targets on that basis. The boundary is fixed in time, so it does not move as new subdivisions are built. It covers every city here except Ottawa, which is outside the Greater Golden Horseshoe.
+The permits give the first kind of evidence directly. For the second, this sub-section uses the province's own line between the two. The Growth Plan for the Greater Golden Horseshoe draws a **built boundary** around the urban area that was already built up in 2006 ([Ontario Data Catalogue](https://data.ontario.ca/en/dataset/built-boundary-for-the-growth-plan-for-the-greater-golden-horseshoe-2006)). New housing inside it counts as "intensification" and new housing outside it as "designated greenfield", and municipalities report their progress against intensification targets on that basis. The boundary is fixed in time, so it does not move as new subdivisions are built. It covers every city here except Ottawa, which is outside the Greater Golden Horseshoe. For Ottawa, the City's own Official Plan areas stand in for it (see below).
 
 Each address with a net gain is put in one of four groups, in this order:
 
-1. **Unit added to an existing building.** At least one permit at the address adds a unit to a building that is already there, such as a secondary suite or a conversion, or adds a laneway or coach house on the same lot. This comes from the permit category: "Small Residential Projects" and "Building Additions/Alterations" in Toronto, the alteration and addition scopes in Mississauga, the "Addition to Building" work type in Kitchener, the "Change of Use - Two Unit Dwelling" permits in Brampton, additional residential units in Cambridge, interior work and additions that create a unit in Waterloo, second-suite permits (permit numbers ending in "-SS") in Vaughan, unit-creating permits in Markham that are not for a new building (finished basements, below-grade entrances and similar work) or that build a garage or accessory building with a dwelling unit and, in Ottawa, descriptions of interior alterations, conversions, secondary units and coach houses. These are infill by definition.
+1. **Unit added to an existing building.** At least one permit at the address adds a unit to a building that is already there, such as a secondary suite or a conversion, or adds a laneway or coach house on the same lot. This comes from the permit category: "Small Residential Projects" and "Building Additions/Alterations" in Toronto, the alteration and addition scopes in Mississauga, the "Addition to Building" work type in Kitchener, the "Change of Use - Two Unit Dwelling" permits in Brampton, additional residential units in Cambridge, interior work and additions that create a unit in Waterloo, second-suite permits (permit numbers ending in "-SS") in Vaughan, accessory dwelling units and units created by a renovation or addition in Burlington, unit-creating permits in Markham that are not for a new building (finished basements, below-grade entrances and similar work) or that build a garage or accessory building with a dwelling unit and, in Ottawa, descriptions of interior alterations, conversions, secondary units and coach houses. These are infill by definition.
 2. **Teardown replaced by more units.** There is a demolition at the address, at any date in the file, and the new construction still leaves a net gain.
 3. **New building inside the built boundary.** A new building with no demolition at the address, on land that was already within the built-up area in 2006: a house on a vacant or severed lot, or an apartment building on a former parking lot, plaza or industrial site.
 4. **New building outside the built boundary.** A new building with no demolition, on land outside the 2006 built-up area. This is growth at the edge of the city.
 
 Groups 1 and 2 are densification wherever they are, including a secondary suite added to a house in a subdivision built after 2006. Groups 1 to 3 together are the estimate of densification.
 
-To place an address, it is matched to a point: the City of Toronto's address points, the points in the Mississauga, Kitchener, Brampton and Waterloo permit files, a point inside each Cambridge permit's parcel, and York Region's address points for Markham and Vaughan (matched as described in the scenarios below). An address is placed only if all its points fall on the same side of the boundary. New buildings in Ottawa, and the few addresses elsewhere that do not match a point, are shown as "location unknown" and left out of the shares.
+To place an address, it is matched to a point: the City of Toronto's address points, the points in the Mississauga, Kitchener, Brampton and Waterloo permit files, a point inside each Cambridge permit's parcel, York Region's address points for Markham and Vaughan (matched as described in the scenarios below), and the City of Burlington's address points. An address is placed only if all its points fall on the same side of the boundary. Ottawa permits have no coordinates, so each is placed at its postal code's representative point in the PCCF. Addresses that cannot be placed (in Ottawa, mostly those with no postal code) are shown as "location unknown" and left out of the shares.
+
+**Ottawa's line.** Ottawa's Official Plan divides the city into six policy areas, or transects, which the City publishes as open data ("Transect Policy Areas", [open.ottawa.ca](https://open.ottawa.ca/datasets/ottawa::transect-policy-areas), downloaded by `R_Scripts/2.1_download_ottawa_transects.R`). A new building in the Downtown Core, Inner Urban or Outer Urban transect is treated as inside the line, and one in the Suburban, Greenbelt or Rural transect as outside it (@tbl-ottawa-transects).
+
+| Transect | What it is | Area | Treated as |
+|------------|------------|-----------:|------------|
+| Downtown Core | The city centre | 12 km² | Inside: established |
+| Inner Urban | Older neighbourhoods around downtown | 66 km² | Inside: established |
+| Outer Urban | Postwar suburbs inside the Greenbelt | 137 km² | Inside: established |
+| Suburban | Kanata, Barrhaven, Orléans and other areas beyond the Greenbelt | 214 km² | Outside: edge of the city |
+| Greenbelt | The federal Greenbelt | 213 km² | Outside: edge of the city |
+| Rural | Everything outside the urban area | 2,246 km² | Outside: edge of the city |
+
+: Ottawa's Official Plan transects and how they are treated {#tbl-ottawa-transects}
 
 ```{r}
 #| label: toronto-address-points
@@ -472,11 +491,19 @@ york_points<-read_sf(here("Data/Building_permit_data/York_Region/York_Region_Add
             postal_code=str_remove_all(str_to_upper(MAIL_POSTAL_CODE), " "))
 
 # Points for each address: Toronto's address points, the points in the Mississauga, Kitchener,
-# Brampton and Waterloo permit files, a point inside each Cambridge permit's parcel, and York
-# Region's address points for Markham and Vaughan.
+# Brampton and Waterloo permit files, a point inside each Cambridge permit's parcel, York
+# Region's address points for Markham and Vaughan, and Burlington's address points.
 brampton_key<-function(x) str_to_upper(str_squish(str_remove(x$ADDRESS, ",.*$")))
 cambridge_key<-function(x) na_if(str_to_upper(str_squish(paste(coalesce(x$HOUSE_NUMBER, ""), coalesce(x$STREET_NAME, "")))), "")
 cambridge_points<-suppressWarnings(st_point_on_surface(st_make_valid(cambridge_sf)))
+# Burlington: the City's address points (https://navburl-burlington.opendata.arcgis.com/datasets/d923cecae518430da70f9a29a0ea9b4d_0,
+# downloaded by R_Scripts/2.1_download_burlington_addresses.R). Points for individual units sit
+# on top of the building's point. Permits write "975 Gorton Ave." and add units ("Unit 15",
+# "Suite 113"), so punctuation and units are dropped from both.
+burlington_key<-function(x) str_squish(str_remove(str_remove_all(str_to_upper(x), "[.,]"), " (UNIT|SUITE) .*$"))
+burlington_points<-read_sf(here("Data/Building_permit_data/Burlington/Burlington_Address_Points.gpkg")) |>
+  filter(is.na(UNIT)) |>
+  mutate(key=burlington_key(ADDRESS))
 # Ottawa is outside the Greater Golden Horseshoe, so it has no built boundary.
 built_up_points<-bind_rows(
   tibble(municipality="Toronto", key=toronto_addresses$street_address, inside=in_built_up_area(toronto_addresses)),
@@ -485,7 +512,8 @@ built_up_points<-bind_rows(
   tibble(municipality=york_points$municipality, key=york_points$address_key, inside=in_built_up_area(york_points)),
   tibble(municipality="Brampton", key=brampton_key(brampton_sf), inside=in_built_up_area(brampton_sf)),
   tibble(municipality="Cambridge", key=cambridge_key(cambridge_points), inside=in_built_up_area(cambridge_points)),
-  tibble(municipality="Waterloo", key=str_to_upper(str_squish(waterloo_sf$ADDRESS)), inside=in_built_up_area(waterloo_sf)))
+  tibble(municipality="Waterloo", key=str_to_upper(str_squish(waterloo_sf$ADDRESS)), inside=in_built_up_area(waterloo_sf)),
+  tibble(municipality="Burlington", key=burlington_points$key, inside=in_built_up_area(burlington_points)))
 # The same key for a permit's address: Toronto permits write ranges ("1553-1557"), letter
 # suffixes with a space ("718 R") and split "MC" names; York permits abbreviate street types
 built_up_key<-function(municipality, address) case_when(
@@ -494,7 +522,27 @@ built_up_key<-function(municipality, address) case_when(
     str_replace("^(\\d+) ([A-Z]) ", "\\1\\2 ") |>
     str_replace(" MC ", " MC"),
   municipality %in% c("Markham", "Vaughan") ~ york_address_key(address),
+  municipality=="Burlington" ~ burlington_key(address),
   TRUE ~ address)
+# Ottawa is outside the Greater Golden Horseshoe, so its Official Plan transects stand in for the
+# built boundary (Transect Policy Areas, https://open.ottawa.ca/datasets/ottawa::transect-policy-areas,
+# downloaded by R_Scripts/2.1_download_ottawa_transects.R). The Downtown Core, Inner Urban and
+# Outer Urban transects count as established; Suburban, Greenbelt and Rural do not. Ottawa permits
+# have no coordinates, so each is placed at its postal code's representative point in the PCCF.
+ottawa_transects<-read_sf(here("Data/Building_permit_data/Ottawa/Ottawa_Transect_Policy_Areas.gpkg"))
+ottawa_established<-c("Downtown Core", "Inner Urban", "Outer Urban")
+ottawa_postal_transect<-pccf.24 |>
+  filter(CSD2021=="3506008", SLI==1) |>
+  distinct(postal.code, .keep_all=TRUE) |>
+  mutate(X=as.numeric(X), Y=as.numeric(Y)) |>
+  filter(!is.na(X), !is.na(Y)) |>
+  st_as_sf(coords=c("X", "Y"), crs=4326) |>
+  st_join(select(ottawa_transects, TRANSECT_EN), join=st_within) |>
+  st_drop_geometry() |>
+  distinct(postal.code, .keep_all=TRUE) |>
+  transmute(postal_code=postal.code, transect=TRANSECT_EN,
+            inside_transect=if_else(is.na(transect), NA, transect %in% ottawa_established))
+
 # An address is placed only if all its points fall on the same side of the boundary.
 # Markham lists some block permits by street alone; these are placed by street when every
 # address point on the street is on the same side.
@@ -530,13 +578,14 @@ infill_max<-function(x) if (all(is.na(x))) NA else max(x, na.rm=TRUE)
 infill_min<-function(x) if (all(is.na(x))) NA else min(x, na.rm=TRUE)
 
 infill_id_variable<-c("Toronto"="permit_num", "Ottawa"="permit_number", "Mississauga"="bp_no", "Kitchener"="permitno", "Vaughan"="permit_number", "Markham"="permit_number",
-                      "Brampton"="permitnumber", "Cambridge"="permit_number", "Waterloo"="permit_num")
+                      "Brampton"="permitnumber", "Cambridge"="permit_number", "Waterloo"="permit_num", "Burlington"="permit_number")
 # Markham's reports list no demolitions permit by permit
 infill_demolition_type<-c("Toronto"="Demolition Folder (DM)", "Ottawa"="Demolition", "Mississauga"="DEMOLITION", "Kitchener"="Residential Demolition", "Vaughan"="Residential Demolition", "Markham"="(none)",
-                          "Brampton"="Residential Demolition", "Cambridge"="Demolition Permit", "Waterloo"="Residential Demolition")
+                          "Brampton"="Residential Demolition", "Cambridge"="Demolition Permit", "Waterloo"="Residential Demolition",
+                          "Burlington"="Demolition -Building")
 # Vaughan's residential demolitions include garages and sheds; only dwellings count
 infill_vaughan_dwellings<-c("Single Detached Dwelling", "Semi-Detached Dwelling", "Duplex, Triplex, Etc")
-# Cambridge and Waterloo demolition permits name the building; only dwellings count, and the
+# Cambridge, Waterloo and Burlington demolition permits name the building; only dwellings count, and the
 # units lost are taken from the type of dwelling (one unless it is a duplex or more)
 infill_demolished_units<-c(
   "Single Detached"=1, "Residential"=1, "Semi Detached Dwelling"=1, "Rowhouse, Freehold"=1, "Rowhouse, Condo"=1,
@@ -557,7 +606,7 @@ infill_input |>
   imap(\(x, city) x |>
          mutate(permit_id=as.character(.data[[infill_id_variable[[city]]]]),
                 issued_date=as.Date(issued_date),
-                completed_date=if (city %in% c("Ottawa", "Vaughan", "Markham", "Brampton", "Waterloo")) as.Date(NA) else as.Date(completed_date),
+                completed_date=if (city %in% c("Ottawa", "Vaughan", "Markham", "Brampton", "Waterloo", "Burlington")) as.Date(NA) else as.Date(completed_date),
                 units=suppressWarnings(as.numeric(dwelling_units_created)),
                 demolition=switch(city,
                   "Vaughan"=permit_type %in% infill_demolition_type[[city]] & structure_type %in% infill_vaughan_dwellings,
@@ -566,6 +615,7 @@ infill_input |>
                   # Waterloo also records demolitions as a type of work on a building permit
                   "Waterloo"=(permit_type %in% "Residential Demolition" | workdesc %in% "Demolition") &
                     structure_type %in% names(infill_demolished_units),
+                  "Burlington"=permit_type %in% infill_demolition_type[[city]] & structure_type %in% names(infill_demolished_units),
                   permit_type %in% infill_demolition_type[[city]]),
                 # Units lost. Toronto and Kitchener have their own variable, Ottawa records
                 # them as negative units and Mississauga as units on the demolition permit.
@@ -580,7 +630,8 @@ infill_input |>
                                     "Markham"=0,
                                     "Brampton"=1,
                                     "Cambridge"=,
-                                    "Waterloo"=unname(infill_demolished_units[structure_type])),
+                                    "Waterloo"=,
+                                    "Burlington"=unname(infill_demolished_units[structure_type])),
                              0),
                 units=if_else(demolition, 0, units),
                 # Mississauga often puts the demolition on the new-building permit itself
@@ -613,13 +664,19 @@ infill_input |>
                   "Cambridge"=permit_type %in% c("Residential Alteration Permit", "Residential Accessory Structure Permit") |
                     structure_type %in% c("Additional Residential Unit", "Detached Additional Residential Unit"),
                   # Waterloo's secondary units are interior work or additions on existing houses
-                  "Waterloo"=workdesc %in% c("InteriorWork", "Addition", "ExteriorWork")),
+                  "Waterloo"=workdesc %in% c("InteriorWork", "Addition", "ExteriorWork"),
+                  # Burlington: accessory dwelling units, and units created by a renovation or
+                  # addition rather than a new building ("New", "New Repeat", "Infill"). Only rows
+                  # that create units are tested, because a permit's revisions are often renovations.
+                  "Burlington"=(structure_type %in% "Accessory Dwelling Units" | !grepl("^New|^Infill", permit_type)) &
+                    coalesce(units, 0)>=1),
                 # Marks of a new subdivision: Ottawa builders name the house model on the
                 # permit, and Vaughan's type of work flags repeat designs and model homes
                 builder_model=switch(city,
                   "Ottawa"=str_detect(str_to_lower(coalesce(description, "")), "model"),
                   "Vaughan"=str_detect(coalesce(permit_type, ""), "Repeat Housing|Model Home"),
                   "Cambridge"=workdesc %in% "New Repeat",
+                  "Burlington"=permit_type %in% "New Repeat",
                   FALSE),
                 street_address=str_to_upper(str_squish(street_address)),
                 # Kept for the proposal below: the building type ranks the project's form, and
@@ -665,7 +722,7 @@ classify_net_gain<-function(date_used, cities) {
     filter(municipality %in% cities, !demolition, units>=1, infill_in_window(.data[[date_used]]), !is.na(street_address)) |>
     group_by(municipality, street_address) |>
     summarize(units_created=sum(units), existing_building=any(existing_building),
-              builder_model=any(builder_model), .groups="drop") |>
+              builder_model=any(builder_model), postal_code=dplyr::first(na.omit(postal_code)), .groups="drop") |>
     left_join(infill_demolitions, by=c("municipality", "street_address")) |>
     mutate(demolished=!is.na(units_lost),
            net_units=units_created-coalesce(units_lost, 0)) |>
@@ -675,6 +732,10 @@ classify_net_gain<-function(date_used, cities) {
     mutate(new_on_street=sum(!existing_building & !demolished)) |>
     ungroup() |>
     locate_built_up() |>
+    # Ottawa: the side of the line comes from the transect at the permit's postal code
+    left_join(select(ottawa_postal_transect, postal_code, inside_transect), by="postal_code") |>
+    mutate(inside=if_else(municipality=="Ottawa", inside_transect, inside)) |>
+    select(-inside_transect) |>
     mutate(class=case_when(existing_building ~ "existing",
                            demolished ~ "teardown",
                            inside ~ "inside",
@@ -682,7 +743,7 @@ classify_net_gain<-function(date_used, cities) {
                            TRUE ~ "unknown"))
 }
 infill_addresses<-bind_rows(
-  "Issued"=classify_net_gain("issued_date", c("Toronto", "Ottawa", "Mississauga", "Kitchener", "Vaughan", "Markham", "Brampton", "Cambridge", "Waterloo")),
+  "Issued"=classify_net_gain("issued_date", c("Toronto", "Ottawa", "Mississauga", "Kitchener", "Vaughan", "Markham", "Brampton", "Cambridge", "Waterloo", "Burlington")),
   "Completed"=classify_net_gain("completed_date", c("Toronto", "Mississauga", "Kitchener", "Cambridge")),
   .id="date_used")
 
@@ -733,11 +794,11 @@ infill_addresses |>
                         net_units=sum(net_units), .groups="drop"),
             by=c("date_used", "municipality")) |>
   mutate(total=existing+teardown+inside+outside+unknown,
-         covered=municipality!="Ottawa",
+         covered=TRUE,
          densification_share=if_else(covered, scales::percent((existing+teardown+inside)/(total-unknown), accuracy=1), "—"),
          densification_units_share=if_else(covered, scales::percent(densification_units/located_units, accuracy=1), "—"),
          date_used=factor(date_used, levels=c("Issued", "Completed")),
-         municipality=factor(municipality, levels=c("Toronto", "Ottawa", "Mississauga", "Kitchener", "Vaughan", "Markham", "Brampton", "Cambridge", "Waterloo"))) |>
+         municipality=factor(municipality, levels=c("Toronto", "Ottawa", "Mississauga", "Kitchener", "Vaughan", "Markham", "Brampton", "Cambridge", "Waterloo", "Burlington"))) |>
   arrange(date_used, municipality) |>
   mutate(across(c(total, existing, teardown, inside, outside, unknown, net_units), scales::comma),
          across(c(inside, outside), \(x) if_else(covered, x, "—"))) |>
@@ -751,12 +812,12 @@ infill_addresses |>
 ```
 
 - **No new building in Toronto or Mississauga is outside the built boundary,** so all their net gains count as densification. Most of it, by number of addresses, is units added to existing buildings, such as secondary suites, but most of the units are in apartment buildings.
-- **Kitchener, Vaughan, Markham, Cambridge and Waterloo are split.** By issue date, `r infill_pct("Kitchener")` of Kitchener's addresses with a known location, `r infill_pct("Vaughan")` of Vaughan's, `r infill_pct("Markham")` of Markham's, `r infill_pct("Cambridge")` of Cambridge's and `r infill_pct("Waterloo")` of Waterloo's count as densification. The rest are new buildings outside the boundary. Without this step, a count of units created, or of net gain, would treat thousands of new suburban homes in these cities as densification.
+- **Kitchener, Vaughan, Markham, Cambridge, Waterloo and Burlington are split.** By issue date, `r infill_pct("Kitchener")` of Kitchener's addresses with a known location, `r infill_pct("Vaughan")` of Vaughan's, `r infill_pct("Markham")` of Markham's, `r infill_pct("Cambridge")` of Cambridge's, `r infill_pct("Waterloo")` of Waterloo's and `r infill_pct("Burlington")` of Burlington's count as densification. The rest are new buildings outside the boundary. Without this step, a count of units created, or of net gain, would treat thousands of new suburban homes in these cities as densification.
 - **Brampton's net gains are mostly second units.** `r infill_pct("Brampton", groups="existing")` of Brampton's addresses are a second unit added to an existing house, and `r infill_pct("Brampton")` count as densification in all. Brampton issued far more second-unit permits in the window than any other city.
-- **Counting units rather than addresses raises the share.** By issue date, `r infill_units_pct("Kitchener")` of Kitchener's net units, `r infill_units_pct("Vaughan")` of Vaughan's, `r infill_units_pct("Markham")` of Markham's, `r infill_units_pct("Cambridge")` of Cambridge's and `r infill_units_pct("Waterloo")` of Waterloo's are densification. The apartment buildings that hold most of the units are mostly inside the boundary, in places such as the Vaughan Metropolitan Centre, Markham Centre and the centre of Kitchener, while the edge of the city is mostly houses and townhouses.
+- **Counting units rather than addresses raises the share.** By issue date, `r infill_units_pct("Kitchener")` of Kitchener's net units, `r infill_units_pct("Vaughan")` of Vaughan's, `r infill_units_pct("Markham")` of Markham's, `r infill_units_pct("Cambridge")` of Cambridge's, `r infill_units_pct("Waterloo")` of Waterloo's and `r infill_units_pct("Burlington")` of Burlington's are densification. The apartment buildings that hold most of the units are mostly inside the boundary, in places such as the Vaughan Metropolitan Centre, Markham Centre and the centre of Kitchener, while the edge of the city is mostly houses and townhouses.
 - **Most of Vaughan's group 1 is second suites,** most of them a basement unit in an existing house.
 - **Teardowns with a net gain are rare outside Toronto.** Most teardowns replace one house with one house, net to zero and so are not in the table at all.
-- **Ottawa cannot be split this way.** Its groups 1 and 2 are densification, but its `r scales::comma(sum(infill_addresses$municipality=="Ottawa" & infill_addresses$class=="unknown"))` new buildings with no demolition cannot be placed on either side of a line. Ottawa would need its own boundary.
+- **Ottawa's net gains are mostly in the suburbs.** Using the transects, `r infill_pct("Ottawa")` of Ottawa's addresses with a known location and `r infill_units_pct("Ottawa")` of its net units count as densification. Most of its new buildings are in the Suburban transect, beyond the Greenbelt, while its large apartment buildings (e.g., 317 Lett Street, 159 Parkdale Avenue, 2140 Baseline Road) are in the Downtown Core, Inner Urban and Outer Urban transects.
 
 Caveats:
 
@@ -769,6 +830,7 @@ Caveats:
 - **Vaughan's demolitions are taken as one unit each, and only 2021 and 2022 are loaded.** Vaughan records which permits are demolitions but not how many units they remove, so each demolished dwelling counts as one unit lost. Its permits come from monthly PDF reports, and only the 2021 and 2022 reports have been parsed, so a house demolished before 2021 and replaced in the window is counted as a new building with no demolition. Vaughan's units are counted only on permits for new dwellings and second suites, because some of its other permits (fire alarms, plumbing, commercial fit-ups) record units that are not homes.
 - **Markham's teardowns are estimated, not observed.** Markham lists no demolitions permit by permit, so every new custom house ("Detached House Custom") is taken as rebuilding a demolished house, so it nets to zero and drops out. New houses built with an accessory unit are a separate building type ("Detached House with Accessory Dwelling Unit") and still count. The match holds in total (75 houses demolished and 76 custom houses permitted from January 2021 to April 2022) but not house by house. Some custom houses will be on vacant or severed lots, and some demolished houses will not yet have been rebuilt or will be replaced by a builder's house. Markham's reports also list only major projects, so accessory units built for less than $50,000 may be missing from group 1.
 - **Brampton's apartment buildings are missing.** Brampton records dwellings only on permits for houses and townhouses, so its apartment and stacked townhouse permits have no unit count and do not appear in the table. Its second units are counted once: each has a building permit and, later, a registration ("Creating Second Unit"), and only the building permit counts. About 7% of Brampton's second-unit permits issued in the window were later revoked.
+- **Burlington's permits come from monthly PDF reports, and only 2021 and 2022 are loaded.** A house demolished before 2021 and replaced in the window is counted as a new building with no demolition. Burlington's reports list a permit's revisions and later stages as rows of their own, so units are counted only on the original permit and the foundation permit; a revision issued in the window to a permit from before 2021 does not count. Units are taken as recorded, and a few accessory dwelling unit permits record 0 units, so they are left out. The 26-storey building at 374 Martha Street (240 units) has no address point, so it cannot be placed.
 - **Cambridge lists a permit once for each lot it covers,** such as each unit of a townhouse block, and its units are added up over those lots. A permit with no street address (a few large projects) cannot be placed and is left out.
 
 #### 2b. A qualitative assessment for cities without unit counts
@@ -947,7 +1009,7 @@ Caveats:
 - **Restricting to zero-tower respondents keeps 561 of 1,073 (52%)** in the twelve cities, and 309 of 704 (44%) in the five completed-date cities. Another 62 respondents have no tower-share value for their DA.
 - **The restriction falls hardest on Toronto:** 172 of 481 Toronto respondents (36%) are zero-tower, compared with 60% to 89% in the other cities. After the restriction, Toronto drops from 45% of the sample to 31%, even though many densification projects are in Toronto.
 - **The exact cut-off barely matters.** Relaxing "zero" to "less than 10%" adds only 33 respondents (594 instead of 561), because respondents mostly live either in DAs with no towers or in DAs that are mostly towers.
-- **Still unknown:** how many zero-tower respondents have a densification project in their neighbourhood. That depends on linking permit locations to respondents' DAs, which has not been done yet. It is the number that sets the size of the "treated" group. Toronto, Hamilton, Markham and Vaughan permits have street addresses but no coordinates, so they are matched to address points from each city or, for Markham and Vaughan, York Region (see the proposal below).
+- **Still unknown:** how many zero-tower respondents have a densification project in their neighbourhood. That depends on linking permit locations to respondents' DAs, which has not been done yet. It is the number that sets the size of the "treated" group. Toronto, Hamilton, Markham, Vaughan and Burlington permits have street addresses but no coordinates, so they are matched to address points from each city or, for Markham and Vaughan, York Region (see the proposal below).
 
 **The trade-off:** the zero-tower restriction gives a clean case (every nearby project is new density for these respondents) that matches where densification meets the most opposition. It costs about half the sample and most of Toronto, and it means we can say nothing about how residents of denser neighbourhoods react to new projects.
 
@@ -1135,7 +1197,7 @@ The address has a net gain of at least one unit: units created on all permits at
 The project is inside the provincial built boundary of 2006 (sub-section 2a), so it is on land that was already part of the built-up area. Two additions are needed:
 
 - **Leave out new subdivisions inside the boundary.** Some land inside the 2006 boundary was vacant and has since been built as a subdivision, such as the former golf course in Markham. A rule is needed to leave these out, for example a cluster of new buildings on the same street or within a short distance of each other. Units added to existing buildings (group 1 in @tbl-infill-estimate) and teardowns replaced by more units (group 2) always count.
-- **Find a line for Ottawa.** Ottawa is outside the Greater Golden Horseshoe, so it has no built boundary. Its 133 respondents can only be kept if an equivalent line is found; until then, Ottawa is left out of the exposure measure. Outstanding Issues proposes using Ottawa's Official Plan transects.
+- **Ottawa uses its own line.** Ottawa is outside the Greater Golden Horseshoe, so it has no built boundary. Its Official Plan transects stand in for it: the Downtown Core, Inner Urban and Outer Urban count as established (sub-section 2a).
 
 ### Step 3. The project is denser than the respondent's neighbourhood
 
@@ -1156,7 +1218,7 @@ This keeps every respondent in the analysis, not only those in zero-tower DAs, b
 
 ### Step 4. The respondent is exposed
 
-A respondent is exposed if a qualifying project is in their own DA. Projects in neighbouring DAs do not count, even when they are close by. The default date is the permit's issue date, which keeps Markham, Vaughan, Brampton, Waterloo and St. Catharines in and matches the idea that neighbours react when a project is first proposed. The completed date can be used as a check in the five cities that record it. The default window is January 2021 to April 2022, the window used throughout this document (Decision 4).
+A respondent is exposed if a qualifying project is in their own DA. Projects in neighbouring DAs do not count, even when they are close by. The default date is the permit's issue date, which keeps Ottawa, Markham, Vaughan, Brampton, Waterloo, Burlington and St. Catharines in and matches the idea that neighbours react when a project is first proposed. The completed date can be used as a check in the five cities that record it. The default window is January 2021 to April 2022, the window used throughout this document (Decision 4).
 
 The result is a set of variables for each respondent:
 
@@ -1169,7 +1231,7 @@ The result is a set of variables for each respondent:
 | City | Respondents | Step 1: net units | Step 2: built boundary | Step 3: building form | Placed by | Dates |
 |------------|-----------:|------------|:----------:|------------|------------|------------|
 | Toronto | 481 | Recorded | Yes | `STRUCTURE_TYPE` | City address points | Issued and completed |
-| Ottawa | 133 | Recorded | No (left out for now) | `BLG TYPE` | Postal code | Issued |
+| Ottawa | 133 | Recorded | Official Plan transects instead | `BLG TYPE` | Postal code | Issued |
 | Mississauga | 100 | Recorded | Yes | `BLDG_TYPE` | Points in the permit file | Issued and completed |
 | Hamilton | 69 | From categories | Yes | `PERMITCLAS` | City address points | Issued and completed |
 | Markham | 47 | Recorded; teardowns estimated | Yes | `Type of Building` | York Region address points | Issued (month) |
@@ -1179,17 +1241,15 @@ The result is a set of variables for each respondent:
 | Vaughan | 38 | Recorded; demolitions as one unit | Yes | `Type of Building` | York Region address points | Issued |
 | Kitchener | 34 | Recorded | Yes | `Sub Work Type` | Points in the permit file | Issued and completed |
 | St. Catharines | 27 | From descriptions | Yes | Description only | Points in the permit file | Issued |
+| Burlington | 27 | Recorded; units lost from the type of building | Yes | `BUILDING TYPE` | City address points | Issued |
 
 : What each city's permits can provide for the proposal {#tbl-proposal-coverage}
-
-Burlington is left out because its file starts in June 2022, after the survey.
 
 ### Open questions
 
 - **Low-rise or tower.** Most cities do not record a building's height. Toronto's "Apartment Building", Mississauga's "APARTMENT (> 6 UNITS)" and Kitchener's "Apartment" could be under or over five storeys. The number of units may have to stand in for height, which brings back a unit cut-off, but only to tell rank 3 from rank 4.
 - **The rule for subdivisions inside the boundary** (step 2): how many new buildings, how close together.
 - **DAs with no dominant form.** Some DAs are split between, say, detached houses and towers. Using the most common form is simplest; using the form of the median dwelling is an alternative.
-- **Ottawa.** Without a line for Ottawa, step 2 cannot be applied there, so Ottawa is left out of the exposure measure for now.
 - **Respondents who moved in recently.** A respondent who moved in after a project was proposed did not experience it as a change. The survey may not say how long respondents have lived at their address.
 
 ### Placing permits in DAs
@@ -1444,7 +1504,8 @@ form_lookup<-bind_rows(
     "CONDOMINIUM ROW DWELLING", "ROW DWELLING", "STREET ROW DWELLING", "Semi-Detached Dwelling",
     "Semi-Detached Dwelling - Condo", "Rowhouse (3 or More)", "Rowhouse - Condo", "Block Townhouse",
     "Street Townhouse", "Townhouse Block", "Semi-Detached House", "Townhouse", "Townhouses",
-    "Townhouse - Condominium", "Semi Detached Dwelling", "Rowhouse, Freehold", "Rowhouse, Condo", "Townhouse/Row House")),
+    "Townhouse - Condominium", "Semi Detached Dwelling", "Rowhouse, Freehold", "Rowhouse, Condo", "Townhouse/Row House",
+    "Row Townhouse")),
   tibble(form=3, structure_type=c(
     "2 Unit - Detached", "2 Unit - Semi-detached", "2 Unit - Townhouse", "3+ Unit - Detached",
     "3+ Unit - Semi-detached", "3+ Unit - Townhouse", "Laneway / Rear Yard Suite", "Stacked Townhouses",
@@ -1455,7 +1516,7 @@ form_lookup<-bind_rows(
     "Detached Garage with Dwelling Unit", "Two Family Dwelling", "Three Family Dwelling",
     "Two Unit Dwelling", "Additional Residential Unit", "Detached Additional Residential Unit",
     "Duplex/Two Unit House", "Fourplex/Semi Detached Duplex", "Duplex Dwelling", "Triplex Dwelling",
-    "Multi-Unit Dwelling (3 to 9 Units)")),
+    "Multi-Unit Dwelling (3 to 9 Units)", "Accessory Dwelling Units")),
   # Apartment buildings: rank 3 or 4 depending on their size
   tibble(form=NA_real_, apartment=TRUE, structure_type=c(
     "Apartment Building", "Multiple Unit Building", "Mixed Use/Res w Non Res", "Mixed Comm/Res", "Apartment",
@@ -1487,7 +1548,8 @@ exposure_points<-list(
   transmute(york_points, municipality, key=address_key),
   mutate(brampton_sf, municipality="Brampton", key=brampton_key(brampton_sf)) |> select(municipality, key),
   mutate(cambridge_points, municipality="Cambridge", key=cambridge_key(cambridge_points)) |> select(municipality, key),
-  transmute(waterloo_sf, municipality="Waterloo", key=str_to_upper(str_squish(ADDRESS)))) |>
+  transmute(waterloo_sf, municipality="Waterloo", key=str_to_upper(str_squish(ADDRESS))),
+  transmute(burlington_points, municipality="Burlington", key)) |>
   map(\(x) {
     x<-st_transform(x, st_crs(da_boundaries))
     st_geometry(x)<-"geometry"
@@ -1590,9 +1652,7 @@ da_form<-on_statscan_da |>
   select(DA2021, da_form)
 
 # Step 4: the respondent's own DA
-# Ottawa is left out until its new buildings can be placed inside or outside an established
-# area (see Outstanding Issues)
-exposure_cities<-c("Toronto", "Mississauga", "Hamilton", "Kitchener", "St. Catharines", "Vaughan", "Markham", "Brampton", "Cambridge", "Waterloo")
+exposure_cities<-c("Toronto", "Ottawa", "Mississauga", "Hamilton", "Kitchener", "St. Catharines", "Vaughan", "Markham", "Brampton", "Cambridge", "Waterloo", "Burlington")
 exposure_respondents<-on22 |>
   mutate(respondent=row_number(), DA2021=as.numeric(DA2021)) |>
   filter(CSDNAME2021 %in% exposure_cities) |>
@@ -1624,13 +1684,13 @@ This builds a first version of all four steps, for permits issued in the window.
 - **Step 3:** an apartment building with at least `r exposure_tower_units` net units is taken as five or more storeys (form 4), and a smaller one as low-rise (form 3). Hamilton and St. Catharines record no units, so their apartment buildings are all form 3. A unit added to an existing building is form 3, whatever the building's type. Each DA's form is the form with the largest share of its dwellings in the 2021 census.
 - **Step 4:** a respondent is exposed if any qualifying project in their own DA has a higher form than the DA's most common form. Projects in neighbouring DAs do not count.
 
-@tbl-exposure-pipeline follows the projects through the steps. Ottawa is left out (see Outstanding Issues). Step 2 removes most of the projects in Hamilton, Kitchener, Vaughan, Markham, Cambridge and Waterloo, which are mostly new houses outside the boundary. The last column leaves out new detached houses, which are never denser than a respondent's DA.
+@tbl-exposure-pipeline follows the projects through the steps. Step 2 removes most of the projects in Ottawa, Hamilton, Kitchener, Vaughan, Markham, Cambridge and Waterloo, and many in Burlington, which are mostly new houses outside the boundary. The last column leaves out new detached houses, which are never denser than a respondent's DA.
 
 ```{r}
 #| label: tbl-exposure-pipeline
 #| tbl-cap: "Projects at each step of the proposal, by city (permits issued January 2021 to April 2022)"
 #| echo: false
-exposure_city_order<-c("Toronto", "Mississauga", "Hamilton", "Kitchener", "St. Catharines", "Vaughan", "Markham", "Brampton", "Cambridge", "Waterloo")
+exposure_city_order<-c("Toronto", "Ottawa", "Mississauga", "Hamilton", "Kitchener", "St. Catharines", "Vaughan", "Markham", "Brampton", "Cambridge", "Waterloo", "Burlington")
 exposure_projects |>
   group_by(municipality) |>
   summarize(addresses=n(),
@@ -1758,7 +1818,7 @@ What the diagnostics say:
 Caveats:
 
 - **A DA is small.** A project across the street from a respondent may be in the next DA, and it does not count, so respondents who live near the edge of their DA are less likely to be counted as exposed.
-- **Ottawa is left out for now.** Without a built boundary, only its units added to existing buildings and its teardowns would pass step 2, so respondents living next to new infill would be wrongly counted as unexposed. Outstanding Issues proposes a fix.
+- **Ottawa uses a different line.** Its new buildings are judged by the City's Official Plan transects rather than the provincial built boundary, and its permits are placed by postal code rather than by address (see Outstanding Issues).
 - **The completed date uses Toronto's closed permits,** including those cancelled or never built.
 
 ## Building Permits Issued
@@ -1777,7 +1837,7 @@ st_catharines<-read_sf(here("Data/Building_permit_data/St. Cats/Building_Permits
 # The field that identifies a permit in each city. Ottawa has one row per
 # building, so a permit for a block of townhouses appears several times.
 permit_id_variable<-c("Toronto"="permit_num", "Ottawa"="permit_number", "Mississauga"="bp_no",
-                      "Hamilton"="permitnumb", "Kitchener"="permitno", "Burlington"="fileno", "Vaughan"="permit_number", "Markham"="permit_number",
+                      "Hamilton"="permitnumb", "Kitchener"="permitno", "Burlington"="permit_number", "Vaughan"="permit_number", "Markham"="permit_number",
                       "Brampton"="permitnumber", "Cambridge"="permit_number", "Waterloo"="permit_num")
 city.list |>
   imap(\(x, city) mutate(x, permit_id=as.character(.data[[permit_id_variable[[city]]]]))) |>
@@ -1812,7 +1872,6 @@ issued |>
   mutate(across(c(issued_with_units, units_created), \(x) if_else(records_units, scales::comma(x), "—"))) |>
   select(-records_units) |>
   full_join(count(completed, municipality, name="completed"), by="municipality") |>
-  # Burlington's file starts in June 2022, so it has no permits in the window
   (\(x) left_join(tibble(municipality=c("Toronto", "Ottawa", "Mississauga", "Hamilton", "Kitchener", "St. Catharines", "Burlington", "Vaughan", "Markham", "Brampton", "Cambridge", "Waterloo")),
                   x, by="municipality"))() |>
   mutate(issued=scales::comma(coalesce(issued, 0L)),
@@ -1825,7 +1884,7 @@ issued |>
 
 There are several caveats to counting permits by issue date:
 
-- **Burlington:** the file only begins in June 2022, so it contributes no permits issued in this window.
+- **Burlington:** the City's open-data file only begins in June 2022, so its monthly "Issuance Listing" reports for 2021 and 2022 (PDF) are used instead. They were parsed into a CSV by `R_Scripts/2.1_parse_burlington_permits.py`, which checks each report against its own totals of units, floor area and construction value. A permit's revisions and later stages (e.g., "REV 01", "COM 03") are listed as rows of their own and are counted here as one permit, with units counted only on the original or foundation permit.
 - **St. Catharines and Hamilton:** neither records the number of dwelling units created, so their issued permits can only be classified using the permit category and the free-text work description.
 - **Toronto:** the file contains *cleared* permits, meaning permits that have since been closed. Permits issued in this window that are still open, or were never finished, are missing, so Toronto's issued count is an undercount.
 - **Ottawa:** a permit covering several addresses (e.g., a block of townhouses) appears once per address, with the permit's total units repeated on each row, so the table counts each permit and its units once. Large Ottawa apartment projects are also often split into a foundation-only permit and a later permit for the rest of the building, so some units may be counted on more than one permit.
@@ -1836,33 +1895,11 @@ There are several caveats to counting permits by issue date:
 
 ## Outstanding Issues
 
-### Ottawa has no built boundary
+### Ottawa's line (applied, with caveats)
 
-**The problem.** Step 2 of the proposal decides whether a new building is in an established neighbourhood by using the provincial built boundary. Ottawa is outside the Greater Golden Horseshoe, so it has no built boundary. As a result, Ottawa permits count as densification only if they add a unit to an existing building (321 addresses by issue date) or replace a demolished building with more units (59). Every new building with no demolition at the address (4,142 addresses) is marked "location unknown" and left out. This drops genuine infill along with the new subdivisions, including new houses on vacant lots in older neighbourhoods and downtown apartment buildings such as those at 317 Lett Street and 159 Parkdale Avenue. Under this rule, only 18 of Ottawa's 129 respondents with census data for their DA would be exposed, almost all of them through secondary units, and some respondents living next to new infill would be wrongly counted as unexposed. **Ottawa is therefore left out of the exposure measure for now.**
+Ottawa is outside the Greater Golden Horseshoe, so it has no provincial built boundary. Its Official Plan transects now stand in for it, in sub-section 2a and in step 2 of the proposal (@tbl-ottawa-transects). Before this, every new building in Ottawa was left out, and Ottawa was dropped from the exposure measure. Some caveats remain:
 
-**A proposed solution: Ottawa's Official Plan transects.** Ottawa's Official Plan divides the city into six policy areas, or transects, and the City publishes them as open data ("Transect Policy Areas", [open.ottawa.ca](https://open.ottawa.ca/datasets/ottawa::transect-policy-areas), updated October 2026; service: `https://maps.ottawa.ca/arcgis/rest/services/Planning/MapServer/279`). The layer covers the whole city:
-
-| Transect | What it is | Area | Proposed treatment |
-|------------|------------|-----------:|------------|
-| Downtown Core | The city centre | 25 km² | Established: a new building counts as densification |
-| Inner Urban | Older neighbourhoods around downtown | 134 km² | Established: a new building counts as densification |
-| Outer Urban | Postwar suburbs inside the Greenbelt | 277 km² | Established: a new building counts as densification |
-| Suburban | Kanata, Barrhaven, Orléans and other areas beyond the Greenbelt | 434 km² | Edge of the city: a new building does not count |
-| Greenbelt | The federal Greenbelt | 433 km² | Edge of the city: a new building does not count |
-| Rural | Everything outside the urban area | 4,545 km² | Edge of the city: a new building does not count |
-
-: Ottawa's Official Plan transects and their proposed treatment {#tbl-ottawa-transects}
-
-The Downtown Core, Inner Urban and Outer Urban transects would play the part of "inside the built boundary", and the Suburban, Greenbelt and Rural transects the part of "outside". Units added to existing buildings and teardowns replaced by more units would still count everywhere, as in the other cities. The City also publishes its Urban Boundary as open data, but it is less useful here, because it encloses the new suburbs as well as the established city.
-
-**How it differs from the provincial line:**
-
-- **It is the current plan, not a snapshot.** The provincial boundary is fixed at what was built up in 2006. The transects are drawn by the Official Plan now in force, so they reflect planning intentions rather than what was built by a given date.
-- **The Suburban transect mixes old and new.** It contains neighbourhoods built in the 1980s and 1990s as well as brand-new subdivisions. Treating all of it as the edge of the city is stricter than the provincial line: a new house on a vacant lot in an older part of Kanata would not count, although its equivalent in Mississauga would.
-- **Ottawa and the other cities would not be measured in exactly the same way,** which should be noted wherever results are compared across cities.
-
-**What it would take:**
-
-- Download the transect layer.
-- Give each Ottawa permit a point. Ottawa's permits have no coordinates and are placed in a DA only by postal code, so the point would come from the postal code's location in the PCCF or from the City of Ottawa's address points.
-- Assign each new Ottawa building to its transect and treat it as inside or outside, as in the table above, in sub-section 2a and in step 2 of the proposal.
+- **It is the current plan, not a snapshot.** The provincial boundary is fixed at what was built up in 2006. The transects come from the Official Plan now in force, so they reflect planning intentions rather than what was built by a given date.
+- **The Suburban transect mixes old and new.** It contains neighbourhoods built in the 1980s and 1990s as well as brand-new subdivisions. Treating all of it as the edge of the city is stricter than the provincial line: a new house on a vacant lot in an older part of Kanata does not count, although its equivalent in Mississauga would.
+- **Ottawa permits are placed by postal code.** Each is placed at its postal code's representative point, which is less precise than an address point, and `r scales::comma(sum(infill_addresses$municipality=="Ottawa" & infill_addresses$date_used=="Issued" & infill_addresses$class=="unknown"))` Ottawa addresses with new buildings cannot be placed because their permits have no postal code or one not in the PCCF. Matching addresses to the City of Ottawa's address points would place more of them.
+- **Ottawa is not measured in exactly the same way as the other cities,** which should be noted wherever results are compared across cities.
