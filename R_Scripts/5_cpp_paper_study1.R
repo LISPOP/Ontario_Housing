@@ -7,6 +7,8 @@
 # - Mean support dot plot (the earlier Figure 1, still in the draft) -> Plots/solution_house_price_increase.png
 # - Figure 1, differences in predicted probability of support  -> Plots/CPP_plot.png
 # - The Figure 1 estimates quoted in the text                  -> Tables/cpp_study1_estimates.csv
+# - Figure 1 on the 0-1 scaled support items                   -> Plots/CPP_plot_scaled.png
+# - Its estimates                                              -> Tables/cpp_study1_estimates_scaled.csv
 source("R_Scripts/2_recodes.R")
 pacman::p_load(srvyr,
                gt)
@@ -125,7 +127,8 @@ on22 <- on22 %>%
                 \(x) recode_values(x, "Support" ~ 1, "Not Support" ~ 0),
                 .names = "{.col}_b"))
 
-OUTCOME_VARS <- c(paste0("Q33a_", 1:6, "_y_b"), paste0("Q80_", 1:6, "_y_b"))
+ITEMS        <- c(paste0("Q33a_", 1:6), paste0("Q80_", 1:6))
+OUTCOME_VARS <- paste0(ITEMS, "_y_b")
 CONTROLS     <- c("age", "gender", "Degree")
 
 # Not_PC compares PC partisans with all other partisans; non-partisans and weak partisans are NA in
@@ -134,92 +137,112 @@ on22 <- on22 %>%
   mutate(Degree = relevel(factor(Degree), ref = "No degree"),
          Not_PC = ifelse(partisanship != "PC", 1, 0))
 
-# Weighted linear probability models with HC3 errors: partisanship (ref. PC) and housing status
-# (ref. Homeowner) in separate models for each of the 12 items
-Study1_estimates <- data.frame()
-for (outcome in OUTCOME_VARS) {
-  mod_partisan <- lm_robust(reformulate(c("Not_PC", CONTROLS), response = outcome),
-                            data    = on22,
-                            se_type = "HC3",
-                            weights = weight)
-  mod_housing  <- lm_robust(reformulate(c("Housing_Status", CONTROLS), response = outcome),
-                            data    = on22,
-                            se_type = "HC3",
-                            weights = weight)
-  Study1_estimates <- bind_rows(Study1_estimates,
-                                tidy(mod_partisan, conf.int = TRUE) %>%
-                                  filter(term == "Not_PC") %>%
-                                  mutate(Outcome = outcome),
-                                tidy(mod_housing, conf.int = TRUE) %>%
-                                  filter(term %in% c("Housing_StatusNot aspiring homeowner",
-                                                     "Housing_StatusAspiring homeowner",
-                                                     "Housing_StatusLandlord")) %>%
-                                  mutate(Outcome = outcome))
-}
-
-nrow(Study1_estimates)
-# 48 tests: 4 contrasts x 12 items
-
-# Benjamini-Hochberg adjustment across the 48 tests, with matching step-up critical values for the CIs
-ALPHA <- 0.05
-Study1_estimates <- Study1_estimates %>%
-  mutate(adj.p_value = p.adjust(p.value, method = "BH"),
-         adjusted_Z  = qnorm(1 - (rank(p.value) * ALPHA / n()) / 2),
-         significant = adj.p_value < ALPHA)
-
 # Whether each estimate came out consistent with the Table 2 prediction (1) or not (0); drawn as triangles
 # and circles in Figure 1
 Hypotheses <- data.frame(term       = rep(c("Not_PC",
                                             "Housing_StatusNot aspiring homeowner",
                                             "Housing_StatusAspiring homeowner",
                                             "Housing_StatusLandlord"), each = 12),
-                         Outcome    = rep(OUTCOME_VARS, 4),
+                         Item_code  = rep(ITEMS, 4),
                          Hypothesis = c(0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1,   # Not PC
                                         0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1,   # Satisfied renter
                                         0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1,   # Aspiring homeowner
                                         0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0))  # Landlord
 
-Study1_estimates <- Study1_estimates %>%
-  left_join(Hypotheses, by = c("term", "Outcome"))
-
-ITEM_LABELS <- c("Q33a_1_y_b" = "Increased public investment in affordable housing (1)",
-                 "Q33a_2_y_b" = "Introduce a tax on vacant and second homes (2)",
-                 "Q33a_3_y_b" = "Increase the non-resident speculation tax on foreign buyers of homes (3)",
-                 "Q33a_4_y_b" = "Abolish municipal rules that only allow single family homes (4)",
-                 "Q33a_5_y_b" = "Require developers to build 1 affordable home for every 5 new houses or condominium units (5)",
-                 "Q33a_6_y_b" = "Make it easier for individual property owners to add housing units (6)",
-                 "Q80_1_y_b"  = "Weaken heritage designation rules in municipalities (7)",
-                 "Q80_2_y_b"  = "Eliminate density and height restrictions close to transit stations (8)",
-                 "Q80_3_y_b"  = "Increasing the supply of housing by building new homes in the next 10 years (9)",
-                 "Q80_4_y_b"  = "Establish government loans to help new buyers afford a down payment (10)",
-                 "Q80_5_y_b"  = "Eliminate the land transfer tax on home sales (11)",
-                 "Q80_6_y_b"  = "Expand rent control (12)")
+ITEM_LABELS <- c("Q33a_1" = "Increased public investment in affordable housing (1)",
+                 "Q33a_2" = "Introduce a tax on vacant and second homes (2)",
+                 "Q33a_3" = "Increase the non-resident speculation tax on foreign buyers of homes (3)",
+                 "Q33a_4" = "Abolish municipal rules that only allow single family homes (4)",
+                 "Q33a_5" = "Require developers to build 1 affordable home for every 5 new houses or condominium units (5)",
+                 "Q33a_6" = "Make it easier for individual property owners to add housing units (6)",
+                 "Q80_1"  = "Weaken heritage designation rules in municipalities (7)",
+                 "Q80_2"  = "Eliminate density and height restrictions close to transit stations (8)",
+                 "Q80_3"  = "Increasing the supply of housing by building new homes in the next 10 years (9)",
+                 "Q80_4"  = "Establish government loans to help new buyers afford a down payment (10)",
+                 "Q80_5"  = "Eliminate the land transfer tax on home sales (11)",
+                 "Q80_6"  = "Expand rent control (12)")
 CONTRAST_LABELS <- c("Not_PC"                               = "Not PC - PC",
                      "Housing_StatusNot aspiring homeowner" = "Satisfied Renter - Homeowner",
                      "Housing_StatusAspiring homeowner"     = "Aspiring homeowner - Homeowner",
                      "Housing_StatusLandlord"               = "Landlord - Homeowner")
 
-Study1_estimates <- Study1_estimates %>%
-  mutate(Item     = factor(ITEM_LABELS[Outcome], levels = rev(ITEM_LABELS)),
-         Contrast = factor(CONTRAST_LABELS[term], levels = CONTRAST_LABELS))
+# Weighted linear models with HC3 errors: partisanship (ref. PC) and housing status (ref. Homeowner) in
+# separate models for each of the 12 items, then a Benjamini-Hochberg adjustment across the 48 tests with
+# matching step-up critical values for the CIs
+ALPHA <- 0.05
+estimate_study1 <- function(outcome_vars, data = on22) {
+  estimates <- data.frame()
+  for (outcome in outcome_vars) {
+    mod_partisan <- lm_robust(reformulate(c("Not_PC", CONTROLS), response = outcome),
+                              data    = data,
+                              se_type = "HC3",
+                              weights = weight)
+    mod_housing  <- lm_robust(reformulate(c("Housing_Status", CONTROLS), response = outcome),
+                              data    = data,
+                              se_type = "HC3",
+                              weights = weight)
+    estimates <- bind_rows(estimates,
+                           tidy(mod_partisan, conf.int = TRUE) %>%
+                             filter(term == "Not_PC") %>%
+                             mutate(Outcome = outcome),
+                           tidy(mod_housing, conf.int = TRUE) %>%
+                             filter(term %in% c("Housing_StatusNot aspiring homeowner",
+                                                "Housing_StatusAspiring homeowner",
+                                                "Housing_StatusLandlord")) %>%
+                             mutate(Outcome = outcome))
+  }
+  estimates <- estimates %>%
+    mutate(adj.p_value = p.adjust(p.value, method = "BH"),
+           adjusted_Z  = qnorm(1 - (rank(p.value) * ALPHA / n()) / 2),
+           significant = adj.p_value < ALPHA,
+           Item_code   = str_remove(Outcome, "_y_b$|_x$")) %>%
+    left_join(Hypotheses, by = c("term", "Item_code")) %>%
+    mutate(Item     = factor(ITEM_LABELS[Item_code], levels = rev(ITEM_LABELS)),
+           Contrast = factor(CONTRAST_LABELS[term], levels = CONTRAST_LABELS))
+  return(estimates)
+}
+
+# Dark points are significant after the BH correction; triangles are consistent with the hypothesis
+plot_study1 <- function(estimates, x_label = "Difference in Predicted Probability") {
+  plot <- estimates %>%
+    ggplot(aes(x      = estimate,
+               y      = Item,
+               xmin   = estimate - (std.error * adjusted_Z),
+               xmax   = estimate + (std.error * adjusted_Z),
+               shape  = as.factor(Hypothesis),
+               colour = significant)) +
+    facet_wrap(~Contrast, nrow = 1) +
+    geom_point(size = 3) +
+    geom_linerange(linewidth = 1) +
+    scale_colour_manual(values = c("TRUE" = "black", "FALSE" = "grey40")) +
+    geom_vline(xintercept = 0, col = "grey20", linetype = 4) +
+    labs(x = x_label, y = NULL) +
+    theme_bw() +
+    theme(legend.position = "none")
+  return(plot)
+}
+
+Study1_estimates <- estimate_study1(OUTCOME_VARS)
+
+nrow(Study1_estimates)
+# 48 tests: 4 contrasts x 12 items
 
 write_csv(Study1_estimates, "Tables/cpp_study1_estimates.csv")
 
-# Dark points are significant after the BH correction; triangles are consistent with the hypothesis
-CPP_plot <- Study1_estimates %>%
-  ggplot(aes(x      = estimate,
-             y      = Item,
-             xmin   = estimate - (std.error * adjusted_Z),
-             xmax   = estimate + (std.error * adjusted_Z),
-             shape  = as.factor(Hypothesis),
-             colour = significant)) +
-  facet_wrap(~Contrast, nrow = 1) +
-  geom_point(size = 3) +
-  geom_linerange(linewidth = 1) +
-  scale_colour_manual(values = c("TRUE" = "black", "FALSE" = "grey40")) +
-  geom_vline(xintercept = 0, col = "grey20", linetype = 4) +
-  labs(x = "Difference in Predicted Probability", y = NULL) +
-  theme_bw() +
-  theme(legend.position = "none")
-
+CPP_plot <- plot_study1(Study1_estimates)
 ggsave("Plots/CPP_plot.png", CPP_plot, width = 14, height = 5)
+
+#### Figure 1, 0-1 Scaled Support ####
+
+# Same models on the 0-10 support scale rescaled to 0-1 (*_x, R_Scripts/2_recodes.R), with don't know
+# set to the midpoint (0.5); estimates are differences in mean support
+OUTCOME_VARS_SCALED <- paste0(ITEMS, "_x")
+
+Study1_estimates_scaled <- estimate_study1(OUTCOME_VARS_SCALED)
+
+nrow(Study1_estimates_scaled)
+
+write_csv(Study1_estimates_scaled, "Tables/cpp_study1_estimates_scaled.csv")
+
+CPP_plot_scaled <- plot_study1(Study1_estimates_scaled, x_label = "Difference in Support (0-1 Scale)")
+ggsave("Plots/CPP_plot_scaled.png", CPP_plot_scaled, width = 14, height = 5)

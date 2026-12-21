@@ -203,6 +203,9 @@ data.1i <- data.1f %>%
 
 
 ## The whole shebang
+# Missing sex and age are filled in at random for the weighting below, so fix the seed to keep the weights
+# reproducible
+set.seed(1998)
 data.2 <- data.1a %>%
   filter(is.na(Y) == FALSE | is.na(X) == FALSE) %>%
   bind_rows(data.1e) %>%
