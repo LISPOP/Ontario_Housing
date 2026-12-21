@@ -5,6 +5,9 @@
 # - Table 1, demographics of the experimental groups              -> Tables/Descriptives.png
 # - H1 by development type: treatment effects for each type        -> Tables/cpp_study2_h1_by_development.csv
 # - Appendix Tables A1-A4, editable in Word                        -> Tables/cpp_study2_appendix_tables.docx
+# - The paper's tables for H1b, H2a and H2a2                       -> Tables/cpp_study2_paper_tables.docx
+# - Their figures                                                  -> Plots/cpp_study2_h1b.png, _h2a.png, _h2a2.png
+# - The effects plotted                                            -> Tables/cpp_study2_paper_effects.csv
 # The paper's hypotheses map to these models: H1 = mod_h1b (all types) and mod_h1_by_type (each type),
 # H2 (treatment x party ID) = mod_h2a, H3 (adding homeownership) = mod_h2a2.
 # Compared with the tables in the CPSA 2025 paper, the appendix tables:
@@ -18,7 +21,8 @@
 source("R_Scripts/0_Functions.R")
 source("R_Scripts/2_recodes.R")
 pacman::p_load(flextable,
-               officer)
+               officer,
+               ggcustom)
 
 OUTPUT_FILE <- "Tables/cpp_study2_appendix_tables.docx"
 
@@ -121,7 +125,7 @@ DEVELOPMENTS <- c(semi_detached    = "Semi-Detached House",
                   condo_15_storey  = "15 Storey Condos",
                   rental_15_storey = "15 Storey Rentals")
 PARTIES      <- c(Liberal = "Liberal",
-                  Other   = "Green/Non-Partisan",
+                  Other   = "Green/Other",
                   PC      = "PC")
 TREATMENTS   <- c(Individual = "Individual Benefits",
                   Community  = "Community Benefits",
@@ -129,7 +133,7 @@ TREATMENTS   <- c(Individual = "Individual Benefits",
 
 coef_labels <- c("(Intercept)"         = "Intercept",
                  "partisanshipLiberal" = "Liberal Partisan (Ref. NDP)",
-                 "partisanshipOther"   = "Green/Non-Partisan",
+                 "partisanshipOther"   = "Green/Other",
                  "partisanshipPC"      = "PC Partisan",
                  "Experimental_GroupIndividual" = "Individual Benefits (Ref. Control)",
                  "Experimental_GroupCommunity"  = "Community Benefits",
@@ -264,29 +268,125 @@ style_table <- function(table, width) {
 
 #### Word Document ####
 
-doc <- read_docx()
-for (i in seq_along(TABLES)) {
-  spec  <- TABLES[[i]]
-  table <- modelsummary(spec$models,
-                        output    = "flextable",
-                        stars     = TRUE,
-                        fmt       = 3,
-                        coef_map  = coef_labels,
-                        gof_map   = GOF_MAP,
-                        notes     = spec$notes)
-  table <- style_table(table, width = ifelse(spec$landscape, 9, 6.5))
+# One table per page; a landscape table gets its own section
+write_tables <- function(tables, file) {
+  doc <- read_docx()
+  for (i in seq_along(tables)) {
+    spec  <- tables[[i]]
+    table <- modelsummary(spec$models,
+                          output    = "flextable",
+                          stars     = TRUE,
+                          fmt       = 3,
+                          coef_map  = coef_labels,
+                          gof_map   = GOF_MAP,
+                          notes     = spec$notes)
+    table <- style_table(table, width = ifelse(spec$landscape, 9, 6.5))
 
-  doc <- doc %>%
-    body_add_fpar(fpar(ftext(spec$caption, fp_text(bold = TRUE, font.family = "Times New Roman", font.size = 11)))) %>%
-    body_add_flextable(table)
+    doc <- doc %>%
+      body_add_fpar(fpar(ftext(spec$caption, fp_text(bold = TRUE, font.family = "Times New Roman", font.size = 11)))) %>%
+      body_add_flextable(table)
 
-  # A landscape table gets its own section; the others are separated by page breaks
-  if (spec$landscape) {
-    doc <- body_end_block_section(doc, block_section(prop_section(page_size = page_size(orient = "landscape"),
-                                                                  type      = "nextPage")))
-  } else if (i < length(TABLES)) {
-    doc <- body_add_break(doc)
+    if (spec$landscape) {
+      doc <- body_end_block_section(doc, block_section(prop_section(page_size = page_size(orient = "landscape"),
+                                                                    type      = "nextPage")))
+    } else if (i < length(tables)) {
+      doc <- body_add_break(doc)
+    }
   }
+  print(doc, target = file)
+  return(invisible(file))
 }
 
-print(doc, target = OUTPUT_FILE)
+write_tables(TABLES, OUTPUT_FILE)
+
+#### Paper Tables: H1b, H2a and H2a2 ####
+
+# The three models the paper reports, one table each
+PAPER_TABLES <- list(
+  list(caption = "Effect of benefit framing on support for development (H1b).",
+       models  = list("H1b" = mod_h1b),
+       notes   = NOTE_OLS,
+       landscape = FALSE),
+  list(caption = "Effect of benefit framing on support for development by partisanship (H2a).",
+       models  = list("H2a" = mod_h2a),
+       notes   = c(NOTE_OLS, NOTE_PARTY),
+       landscape = FALSE),
+  list(caption = "Effect of benefit framing on support for development by partisanship and renter status (H2a2).",
+       models  = list("H2a2" = mod_h2a2),
+       notes   = c(NOTE_OLS, NOTE_PARTY),
+       landscape = FALSE))
+
+write_tables(PAPER_TABLES, "Tables/cpp_study2_paper_tables.docx")
+
+#### Paper Figures: H1b, H2a and H2a2 ####
+
+# Treatment effects (each frame minus control) on the 0-1 support scale, with 95% CIs from the CR2 errors.
+# The models are linear and the effects only vary by the grouping variables, so these equal the coefficients
+TREATMENT_CONTRASTS <- c("Individual - Control" = "Individual Benefits",
+                         "Community - Control"  = "Community Benefits",
+                         "National - Control"   = "National Benefits")
+PARTY_LABELS        <- c(NDP = "NDP", Liberal = "Liberal", Other = "Green/Other", PC = "PC")
+
+effects_h1b  <- avg_comparisons(mod_h1b, variables = "Experimental_Group") %>%
+  as.data.frame()
+effects_h2a  <- avg_comparisons(mod_h2a, variables = "Experimental_Group", by = "partisanship") %>%
+  as.data.frame()
+effects_h2a2 <- avg_comparisons(mod_h2a2, variables = "Experimental_Group", by = c("partisanship", "Renter")) %>%
+  as.data.frame()
+
+effects_h1b <- effects_h1b %>%
+  mutate(Treatment = factor(TREATMENT_CONTRASTS[contrast], levels = rev(TREATMENT_CONTRASTS)))
+effects_h2a <- effects_h2a %>%
+  mutate(Treatment    = factor(TREATMENT_CONTRASTS[contrast], levels = TREATMENT_CONTRASTS),
+         partisanship = factor(partisanship, levels = rev(names(PARTY_LABELS))))
+effects_h2a2 <- effects_h2a2 %>%
+  mutate(Treatment    = factor(TREATMENT_CONTRASTS[contrast], levels = TREATMENT_CONTRASTS),
+         partisanship = factor(partisanship, levels = rev(names(PARTY_LABELS))),
+         Renter       = recode_values(Renter, "Renter" ~ "Renter", "Other" ~ "Non-Renter"))
+
+bind_rows(effects_h1b %>% mutate(Model = "H1b"),
+          effects_h2a %>% mutate(Model = "H2a"),
+          effects_h2a2 %>% mutate(Model = "H2a2")) %>%
+  select(Model, contrast, partisanship, Renter, estimate, std.error, conf.low, conf.high, p.value) %>%
+  write_csv("Tables/cpp_study2_paper_effects.csv")
+
+X_LABEL <- "Effect on Support for Development (0-1 Scale)"
+
+h1b_plot <- effects_h1b %>%
+  ggplot(aes(x = estimate, y = Treatment, xmin = conf.low, xmax = conf.high)) +
+  geom_pointrange(colour = "darkblue", size = 0.6, linewidth = 1) +
+  ref_vline() +
+  labs(x = X_LABEL, y = NULL) +
+  theme_custom() +
+  theme(legend.position = "bottom")
+
+save_plot("Plots/cpp_study2_h1b.png", h1b_plot, width = 6.5, height = 3)
+
+h2a_plot <- effects_h2a %>%
+  ggplot(aes(x = estimate, y = partisanship, xmin = conf.low, xmax = conf.high, colour = partisanship)) +
+  facet_wrap(~Treatment, nrow = 1) +
+  geom_pointrange(size = 0.6, linewidth = 1) +
+  ref_vline() +
+  scale_colour_party(guide = "none") +
+  scale_y_discrete(labels = PARTY_LABELS) +
+  labs(x = X_LABEL, y = NULL) +
+  theme_custom() +
+  theme(legend.position = "bottom",
+        panel.spacing   = unit(1.5, "lines"))
+
+save_plot("Plots/cpp_study2_h2a.png", h2a_plot, width = 9, height = 3.5)
+
+h2a2_plot <- effects_h2a2 %>%
+  ggplot(aes(x = estimate, y = partisanship, xmin = conf.low, xmax = conf.high,
+             colour = partisanship, shape = Renter)) +
+  facet_wrap(~Treatment, nrow = 1) +
+  geom_pointrange(size = 0.6, linewidth = 1, position = position_dodge(width = 0.6)) +
+  ref_vline() +
+  scale_colour_party(guide = "none") +
+  scale_y_discrete(labels = PARTY_LABELS) +
+  labs(x = X_LABEL, y = NULL, shape = NULL) +
+  theme_custom() +
+  theme(legend.position = "bottom",
+        panel.spacing   = unit(1.5, "lines"))
+
+save_plot("Plots/cpp_study2_h2a2.png", h2a2_plot, width = 9, height = 4.5)

@@ -181,15 +181,26 @@ estimate_study1 <- function(outcome_vars, data = on22) {
                               data    = data,
                               se_type = "HC3",
                               weights = weight)
+    # Weighted average predicted support in the comparison group of each contrast (Table 3)
+    pred_partisan <- avg_predictions(mod_partisan, by = "Not_PC", wts = "weight") %>%
+      as.data.frame() %>%
+      filter(Not_PC == 1) %>%
+      transmute(term = "Not_PC", prediction = estimate)
+    pred_housing  <- avg_predictions(mod_housing, by = "Housing_Status", wts = "weight") %>%
+      as.data.frame() %>%
+      filter(Housing_Status != "Homeowner") %>%
+      transmute(term = paste0("Housing_Status", Housing_Status), prediction = estimate)
     estimates <- bind_rows(estimates,
                            tidy(mod_partisan, conf.int = TRUE) %>%
                              filter(term == "Not_PC") %>%
-                             mutate(Outcome = outcome),
+                             mutate(Outcome = outcome) %>%
+                             left_join(pred_partisan, by = "term"),
                            tidy(mod_housing, conf.int = TRUE) %>%
                              filter(term %in% c("Housing_StatusNot aspiring homeowner",
                                                 "Housing_StatusAspiring homeowner",
                                                 "Housing_StatusLandlord")) %>%
-                             mutate(Outcome = outcome))
+                             mutate(Outcome = outcome) %>%
+                             left_join(pred_housing, by = "term"))
   }
   estimates <- estimates %>%
     mutate(adj.p_value = p.adjust(p.value, method = "BH"),
@@ -231,6 +242,28 @@ write_csv(Study1_estimates, "Tables/cpp_study1_estimates.csv")
 
 CPP_plot <- plot_study1(Study1_estimates)
 ggsave("Plots/CPP_plot.png", CPP_plot, width = 14, height = 5)
+
+#### Table 3: Predicted Support and Differences by Group ####
+
+# Same estimates as Figure 1 in table form: predicted % support in each comparison group and the
+# difference from its reference group, with stars from the BH-adjusted p-values (ND = no difference)
+Table3 <- Study1_estimates %>%
+  mutate(Support    = paste0(sprintf("%.1f", prediction * 100), "%"),
+         stars      = case_when(adj.p_value < 0.001 ~ "***",
+                                adj.p_value < 0.01  ~ "**",
+                                adj.p_value < 0.05  ~ "*",
+                                TRUE                ~ ""),
+         Difference = ifelse(significant,
+                             paste0(sprintf("%+.1f", estimate * 100), "%", stars),
+                             "ND")) %>%
+  select(Item_code, Item, Contrast, Support, Difference, Hypothesis) %>%
+  arrange(Item_code, Contrast)
+
+Table3 %>%
+  select(Item, Contrast, Support, Difference) %>%
+  pivot_wider(names_from = Contrast, values_from = c(Support, Difference))
+
+write_csv(Table3, "Tables/cpp_study1_table3.csv")
 
 #### Figure 1, 0-1 Scaled Support ####
 
